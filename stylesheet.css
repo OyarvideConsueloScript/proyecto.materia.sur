@@ -1,0 +1,1259 @@
+/* ==========================================================================
+   MATERIA SUR · stylesheet.css  (versión 16.12)
+   00 Paleta y roles de color   01 Base   02 Barra y pie simple   03 Secciones por sector
+   10 Home   11 Galería   12 Fichas (producto · empresa · diseñador)
+   30 Línea de tiempo   40 Mapa interactivo
+
+   TODA la paleta vive en el bloque 00. Para cambiar un color, se cambia ahí y
+   nada más: ninguna otra regla de este archivo tiene un hex suelto.
+
+   Hex tomados de la paleta cromática del 16.12 (nombres y funciones).
+   Contrastes WCAG verificados con estos valores (texto normal ≥ 4,5 · grande y gráficos ≥ 3):
+     cal sobre noche 15,0 · barro 12,5 · pasto 6,8 · granate 6,5 · ladrillo 6,1 · mar 6,0 · lavanda 5,5
+     barro sobre cal 12,5 · noche sobre maíz 9,6 · maíz sobre noche 9,6 · maíz sobre barro 8,0
+     pasto sobre cal 6,8 · granate sobre cal 6,5 · lavanda sobre cal 5,5
+     mandarina sobre noche 6,0 · mandarina sobre barro 4,9 · barro sobre mandarina 4,9
+     maíz sobre pasto 4,3 (AA pide 4,5: solo estados hover y foco, con subrayado que se mantiene)
+   Pares que NO llegan y por eso solo se usan en detalles decorativos o estados:
+     lavanda · ladrillo · mar · granate sobre barro (1,9 a 2,3) · mandarina sobre cal 2,5
+     granate · lavanda sobre pasto (1,0 y 1,2: son las barras decorativas de "Citas y lecturas")
+   ========================================================================== */
+
+/* 00 · PALETA Y ROLES ----------------------------------------------------- */
+:root {
+  /* Paleta (nombres de Guada) */
+  --noche:     #24140D;  /* fondo alternativo: pie y panel de título de las fichas */
+  --barro:     #3A2216;  /* fondo general; tinta sobre cal; activo en países, décadas y diseñadores */
+  --cal:       #F4EBDC;  /* letras sobre oscuro; fondo claro */
+  --ladrillo:  #953A21;  /* listados: países y mapa */
+  --lavanda:   #624ABA;  /* sector empresas */
+  --maiz:      #F2B439;  /* sector galería (y productos); acento de hover y foco */
+  --mandarina: #F26D39;  /* sector contacto y políticas públicas */
+  --granate:   #A3173E;  /* sector diseñadores */
+  --mar:       #1758A3;  /* sector línea de tiempo */
+  --pasto:     #1F5B42;  /* sector manifiesto; panel "Citas y lecturas" de las fichas */
+
+  /* Color de cada sector */
+  --sec-galeria:     var(--maiz);
+  --sec-producto:    var(--maiz);      /* ficha de producto: cuelga de la galería */
+  --sec-tiempo:      var(--mar);
+  --sec-mapa:        var(--ladrillo);
+  --sec-paises:      var(--ladrillo);
+  --sec-politicas:   var(--mandarina);
+  --sec-disenadores: var(--granate);   /* tira del home y ficha de diseñador */
+  --sec-empresas:    var(--lavanda);   /* sección del home y ficha de empresa */
+  --sec-manifiesto:  var(--pasto);
+  --sec-contacto:    var(--mandarina);
+
+  /* Roles generales */
+  --fondo:      var(--barro);
+  --fondo-alt:  var(--noche);
+  --letras:     var(--cal);        /* texto sobre fondos oscuros */
+  --tinta:      var(--barro);      /* texto sobre cal */
+  --letras-suave: #C0B3A5;         /* cal al 72 % sobre barro: 7,2 */
+  --tinta-suave:  #634E42;         /* barro al 78 % sobre cal: 6,6 */
+  --linea:      rgba(244, 235, 220, 0.25);  /* divisores decorativos sobre oscuro */
+  --acento:     var(--maiz);       /* hover y foco por defecto sobre oscuro */
+  --hover:      var(--granate);    /* hover y activo de toda la página: granate al 100 % (decisión 16.12) */
+  /* Velo de los sectores al 35 % (valor fijo: el color del sector con 35 % de opacidad) */
+  --velo-maiz:      rgba(242, 180, 57, 0.35);
+  --velo-lavanda:   rgba(98, 74, 186, 0.35);
+  --velo-mandarina: rgba(242, 109, 57, 0.35);
+  --activo-barra: var(--granate);  /* letra de la barra al activarse, en granate al 100 %. OJO: granate sobre barro da 1,9 (AA pide 4,5). */
+  --activo-paises: var(--barro); /* países al activarse: marrón (barro) al 100 %. OJO: barro sobre ladrillo da 2,1 (AA pide 4,5). */
+  --activo-decadas: var(--barro); /* décadas al activarse: marrón (barro) al 100 %. OJO: barro sobre mar da 2,1 (AA pide 4,5). */
+  --activo-disenadores: var(--barro); /* parpadeo de la tira de diseñadores, en marrón (barro) al 100 %. OJO: barro sobre granate da 1,9 (AA pide 4,5). No usa maíz para no confundir con la galería. */
+
+  /* Alias para las páginas que todavía usan los nombres anteriores
+     (línea de tiempo). Se pueden borrar cuando esa página migre. */
+  --bg: var(--fondo);  --ink: var(--letras);  --muted: var(--letras-suave);
+  --line: var(--linea);  --soft: var(--fondo-alt);
+  --red: var(--acento);  --red-text: var(--acento);
+
+  /* Tipografía y medidas */
+  --f-display: 'Archivo', system-ui, sans-serif;
+  --f-body:    'Archivo', system-ui, sans-serif;
+  --f-serif:   'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  --max-width: 1280px; --measure: 70ch; --gutter: 24px;
+}
+
+/* 01 · BASE --------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--fondo); color: var(--letras); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+
+/* Foco visible: cada superficie define su --foco para que se vea (≥ 3:1) */
+:focus-visible { outline: 3px solid var(--foco, var(--acento)); outline-offset: 3px; }
+
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 60; padding: 8px 12px; background: var(--cal); color: var(--tinta); font-weight: 600; }
+.skip-link:focus { left: 8px; }
+
+/* 02 · BARRA SUPERIOR FIJA Y PIE SIMPLE ----------------------------------- */
+/* Barra: fondo barro, textos y casita en cal. Al pasar el mouse o enfocar,
+   la letra pasa a --activo-barra, sin relleno ni línea. La casita no cambia.
+   --activo-barra es granate puro (1,9 sobre barro; ver la nota en el bloque 00).
+   El foco de teclado va en cal porque el granate no se distingue del barro. */
+.ms-barra { --foco: var(--letras); color: var(--letras); position: sticky; top: 0; z-index: 50; background: var(--fondo); border-bottom: 1px solid var(--linea); font-family: var(--f-display); }
+.ms-barra-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px clamp(var(--gutter), 3.2vw, 80px); } /* barra a todo el ancho, como en las maquetas */
+.ms-icono { display: block; }
+.ms-inicio { display: grid; place-items: center; width: 40px; height: 40px; color: var(--letras); border-radius: 50%; }
+.ms-nombre { margin: 0; font: 800 18px/1 var(--f-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.ms-nav { margin-left: auto; }
+.ms-nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.ms-nav a { display: block; padding: 8px 12px; border-radius: 2px; color: var(--letras); text-decoration: none; font: 600 14px var(--f-display); }
+.ms-buscar { display: flex; align-items: center; gap: 8px; }
+.ms-buscar summary { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 2px; color: var(--letras); list-style: none; cursor: pointer; }
+.ms-buscar summary::-webkit-details-marker { display: none; }
+.ms-buscar form { display: flex; }
+.ms-buscar input { width: 180px; padding: 6px 2px; background: transparent; border: 0; border-bottom: 2px solid var(--letras); color: var(--letras); font: 500 14px var(--f-display); }
+
+/* Estados activos de la barra: solo cambia el color de la letra (la casita no cambia) */
+.ms-nav a:hover, .ms-nav a:focus-visible,
+.ms-buscar summary:hover, .ms-buscar summary:focus-visible,
+.ms-menu-toggle:hover { color: var(--activo-barra); }
+.ms-buscar input:focus { outline: none; border-bottom-width: 4px; }
+.ms-menu-toggle { display: none; margin-left: auto; padding: 6px 12px; border: 1px solid var(--letras); border-radius: 2px; font: 600 13px var(--f-display); cursor: pointer; user-select: none; }
+#menu-check:focus-visible ~ .ms-menu-toggle { outline: 3px solid var(--foco); outline-offset: 2px; }
+@media (max-width: 800px) {
+  .ms-menu-toggle { display: block; }
+  .ms-nav { display: none; order: 3; width: 100%; margin-left: 0; }
+  #menu-check:checked ~ .ms-nav { display: block; }
+  .ms-nav ul { flex-direction: column; gap: 0; }
+  .ms-nav a { padding: 12px; border-bottom: 1px solid var(--linea); }
+  .ms-buscar { order: 4; width: 100%; }
+  .ms-buscar input { flex: 1; width: 100%; }
+  .ms-buscar form { flex: 1; }
+}
+
+/* Pie simple (páginas interiores) */
+.ms-pie { color: var(--letras); margin-top: 48px; background: var(--fondo-alt); border-top: 1px solid var(--linea); font-family: var(--f-display); }
+.ms-pie-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); gap: 24px 48px; max-width: var(--max-width); margin-inline: auto; padding: 32px var(--gutter) 16px; }
+.ms-pie-titulo { margin: 0 0 8px; color: var(--sec-contacto); font: 600 12px var(--f-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.ms-pie-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.ms-pie a { color: inherit; }
+.ms-pie a:hover { color: var(--hover); }
+.ms-pie-copy { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter) 24px; color: var(--letras-suave); font-size: 13px; }
+@media (max-width: 800px) { .ms-pie-inner { grid-template-columns: 1fr; } }
+
+/* 03 · SECCIONES POR SECTOR ------------------------------------------------
+   Componente que se repite en todo el sitio: encabezado con cubo de color,
+   título y filo granate.
+
+   <section class="sec sec--galeria">
+     <header class="sec-cab"><span class="sec-cubo"></span><div class="sec-cab-in">
+       <h2 class="sec-titulo">…</h2><a class="sec-ver">…</a></div></header>
+     <div class="sec-cuerpo">…</div>
+   </section>
+
+   REGLA: el encabezado va SIEMPRE sobre barro, con el título en cal (12,5) y el color del sector
+   solo en el cubo y en el subrayado de "ver más". Única excepción: Manifiesto, que va sobre cal con
+   el título en pasto (6,8), porque su cuerpo también es cal.
+   Para sumar un sector: definir --sec-… en el bloque 00 y una clase .sec--… acá. */
+.sec { --sec: var(--acento); --cab-fondo: var(--barro); --cab-titulo: var(--cal); --cab-link: var(--letras); --cab-foco: var(--cal); }
+.sec--galeria    { --sec: var(--sec-galeria); }
+.sec--mapa       { --sec: var(--sec-mapa); }
+.sec--politicas  { --sec: var(--sec-politicas); }
+.sec--empresas   { --sec: var(--sec-empresas); }
+.sec--contacto   { --sec: var(--sec-contacto); }
+.sec--tiempo     { --sec: var(--sec-tiempo); }
+.sec--disenadores { --sec: var(--sec-disenadores); }
+.sec--manifiesto { --sec: var(--sec-manifiesto); --cab-fondo: var(--cal); --cab-titulo: var(--sec-manifiesto); --cab-link: var(--tinta); --cab-foco: var(--barro); }
+
+.sec-cab { --foco: var(--cab-foco); display: flex; align-items: stretch; background: var(--cab-fondo); border-bottom: 4px solid var(--granate); /* filo granate igual en todos los sectores */ }
+.sec-cubo { flex: none; width: clamp(44px, 6vw, 72px); background: var(--sec); }
+.sec-cab-in { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 18px var(--gutter); }
+.sec-titulo { margin: 0; color: var(--cab-titulo); font: 800 1.2rem/1 var(--f-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.sec-ver { color: var(--cab-link); font: 600 14px var(--f-display); text-decoration: underline; text-decoration-color: var(--sec); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.sec-ver:hover { text-decoration-thickness: 4px; }
+
+.sec-cuerpo { background: var(--cuerpo-fondo, var(--fondo)); color: var(--cuerpo-texto, var(--letras)); }
+.sec-cuerpo-in { max-width: var(--max-width); margin-inline: auto; padding: clamp(32px, 5vw, 64px) var(--gutter); }
+
+
+/* ==========================================================================
+   10 · HOME (index.html) — solo HTML + CSS, sin JavaScript
+
+   Orden de la página (cada sector con su color, ver bloque 00 de este mismo archivo):
+     section.hero               portada: panel pasto con título + bajada granate
+     section.sec--galeria       maíz      · tira de productos en movimiento
+     section.decadas            mar       · tira de décadas 1930-2020 en movimiento (enlaces)
+     section.sec--mapa          ladrillo  · ilustración del mapa (botón) + listado de países
+     section.paises             ladrillo  · tira de países de Latinoamérica en movimiento (enlaces)
+     section.sec--politicas     mandarina · tira de portadas de diario con políticas públicas
+     section.disenadores        granate   · tira con los nombres de los diseñadores (enlaces a su ficha)
+     section.sec--empresas      lavanda   · tira de fotos de empresas (enlaces a su ficha)
+     section.sec--manifiesto    pasto     · lema + texto
+     footer.home-pie            noche     · contacto (cubo mandarina), mail, legales, volver arriba
+
+   Ladrillo y granate no quedan contiguos (casi igual luminosidad: se confunden).
+   No hay ningún color suelto: todo sale de las variables del stylesheet.css.
+   Las clases propias empiezan con hero-, disenadores-, galeria-, producto, decadas-,
+   paises-, mapa-, politica, diario-, empresa, manifiesto- o home-.
+   ========================================================================== */
+
+/* ---- Portada ----
+   La ilustración (img/portada.jpg) trae el collage en tres tintas sobre papel cal.
+   Encima va un panel pasto con el título y la bajada como TEXTO real (así se lee en
+   cualquier tamaño y lo leen los lectores de pantalla). El panel tapa el título que
+   la imagen trae horneado. Su posición sale de medir la imagen, ya sin el marco
+   blanco (recortada y escalada al doble: 2212 × 1226 px):
+     panel  x 97–957 · y 207–592 (de 1106 × 613)  →  8,8 % · 33,8 % · 77,8 % de ancho · 62,7 % de alto
+     (el panel original llegaba de y 232 a 539; se agrandó hacia arriba y hacia abajo
+      para que el título sea lo más grande posible, sin tapar los íconos ni llegar al borde)
+     banda granate de la bajada: 42 px de alto = 3,8 % del ancho
+   Si se cambia el archivo por otro de distinta proporción, hay que volver a medir. */
+.hero { position: relative; container-type: inline-size; background: var(--noche); }
+.hero-marco { overflow: hidden; }
+.hero-arte { display: block; width: 100%; height: auto; }
+
+.hero-panel {
+  position: absolute;
+  left: 8.8%; top: 33.8%;
+  width: 77.8%; height: 62.7%;
+  display: flex;
+  flex-direction: column;
+  background: var(--pasto);
+  color: var(--cal);
+}
+
+/* Título apilado: "SUR" se agranda hasta ocupar el mismo ancho que "MATERIA".
+   Archivo 800 en su ancho normal (las letras no se deforman). Medidas de la TINTA
+   (sin el aire lateral de las letras), con letter-spacing -0,02 em:
+     MATERIA = 4,5982 × su tamaño de fuente  → font-size = ancho de la caja ÷ 4,5982
+     SUR     = MATERIA ÷ 2,1456              → su fuente es 2,1456 veces la de MATERIA
+     aire a la izquierda de la M: 0,0625 em · de la S: 0,03125 em (los márgenes negativos lo quitan)
+   El tamaño lo manda la ALTURA del panel: la caja (.hero-marca) mide 54 cqw para que
+   las dos líneas entren en el alto disponible. Si cambia el alto del panel, recalcular:
+     ancho de la caja ≈ (alto del panel − banda − aire) ÷ 2,5165 × 4,5982
+   Si se cambia la tipografía del título, hay que volver a medir estas cifras. */
+.hero-marca {
+  container-type: inline-size;
+  flex: 1;
+  min-height: 0;
+  width: 54cqw;
+  padding: 1.2cqw 0 0 1.4cqw;
+}
+.hero-titulo {
+  margin: 0;
+  font: 800 calc(100cqw / 4.5982)/1 var(--f-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.hero-materia,
+.hero-sur { display: block; white-space: nowrap; }
+.hero-materia { margin-left: -0.0625em; line-height: 0.8; }
+.hero-sur { margin-left: -0.03125em; font-size: 2.1456em; line-height: 0.8; transition: color 0.3s; }
+/* Interacción: al pasar el mouse, SUR se vacía y queda solo el contorno */
+.hero-marca:hover .hero-sur { color: transparent; -webkit-text-stroke: 0.012em var(--cal); }
+
+.hero-bajada {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 3.8cqw;
+  margin: 0;
+  padding-inline: 1.4cqw;
+  background: var(--granate);
+  color: var(--cal);
+  font: 600 clamp(11px, 2.05cqw, 30px)/1 var(--f-serif);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* Celular: la ilustración se recorta a la fila de íconos (con zoom) y el panel
+   pasa debajo, a todo el ancho, con la bajada en su tamaño legible. */
+@media (max-width: 700px) {
+  .hero-marco { aspect-ratio: 2.87; }
+  .hero-arte { width: 170%; max-width: none; margin-left: -35%; }
+  .hero-panel { position: static; width: auto; height: auto; }
+  .hero-marca { width: auto; padding: 24px var(--gutter) 16px; }
+  .hero-bajada { height: auto; padding: 14px var(--gutter); white-space: normal; font-size: 16px; line-height: 1.3; }
+}
+
+/* ---- Tiras en movimiento (diseñadores, décadas y países) ----
+   Cada grupo mide lo mismo: al correr -50 % la pista vuelve exacta al inicio.
+   Para sumar un elemento: agregarlo en AMBOS grupos, en el mismo lugar.
+   El grupo repetido va con aria-hidden y sus enlaces con tabindex="-1". */
+@keyframes home-desplazar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.disenadores-pista,
+.decadas-pista,
+.paises-pista { display: flex; width: max-content; animation: home-desplazar var(--tira-duracion) linear infinite; }
+.disenadores:hover .disenadores-pista,
+.disenadores:focus-within .disenadores-pista,
+.decadas:hover .decadas-pista,
+.decadas:focus-within .decadas-pista,
+.paises:hover .paises-pista,
+.paises:focus-within .paises-pista { animation-play-state: paused; }
+
+.disenadores-grupo,
+.decadas-grupo,
+.paises-grupo { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+.disenadores-grupo li,
+.decadas-grupo li,
+.paises-grupo li { display: flex; flex: none; align-items: center; }
+.disenadores-grupo li::after,
+.decadas-grupo li::after,
+.paises-grupo li::after { content: ''; width: 8px; height: 8px; margin-inline: 32px; border-radius: 50%; background: currentColor; }
+
+.disenadores a,
+.decadas a,
+.paises a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.disenadores a:focus-visible, .decadas a:focus-visible, .paises a:focus-visible { outline-offset: -4px; }
+
+/* Diseñadores: cada nombre abre la ficha de esa persona (fichas-disenadores.html#<nombre>). Al pasar el mouse
+   la tira se frena y el nombre PARPADEA tres veces entre marrón y cal (sin línea abajo) y
+   queda en marrón. El color de activación es --activo-disenadores (barro al 100 %): NO es
+   maíz, para no confundir estos botones con la galería de productos.
+   Con el teclado no parpadea: queda en marrón y con el anillo de foco en cal. Con "menos
+   movimiento" tampoco parpadea. Barro sobre granate da 1,9 (AA pide 4,5). */
+.disenadores a { cursor: pointer; }
+.disenadores a:hover { color: var(--activo-disenadores); animation: home-parpadeo 0.9s steps(1) 3; }
+.disenadores a:focus-visible { color: var(--activo-disenadores); }
+/* Décadas: mismo comportamiento de color pero sin parpadeo; marrón (barro) al 100 %, sin línea abajo. */
+.decadas a, .paises a { cursor: pointer; }
+.decadas a:hover, .decadas a:focus-visible { color: var(--activo-decadas); }
+/* Países: igual que décadas, marrón (barro) al 100 %, sin línea abajo ni parpadeo. */
+.paises a:hover, .paises a:focus-visible { color: var(--activo-paises); }
+@keyframes home-parpadeo {
+  0%   { color: var(--activo-disenadores); }
+  50%  { color: var(--cal); }
+}
+
+/* Diseñadores: granate, texto cal (6,5). La tira lleva 4 grupos (como las décadas) porque con pocos
+   nombres un grupo no alcanza a cubrir una pantalla ancha. Cada grupo mide G: el recorrido es 2 G (-50 %)
+   y la duración se calcula a ~49 px/s: --tira-duracion = 2 G ÷ 49. */
+.disenadores {
+  --tira-duracion: 50s;
+  --foco: var(--cal);
+  overflow: hidden;
+  background: var(--sec-disenadores);
+  color: var(--cal);
+}
+.disenadores a { padding-block: 22px; font: 800 clamp(19px, 1.8vw, 24px)/1 var(--f-display); letter-spacing: 0.02em; }
+
+/* Décadas: mar, texto cal (6,0). Misma tipografía y mismos círculos que la tira de diseñadores. */
+.decadas {
+  --tira-duracion: 54s; /* misma velocidad que diseñadores (~49 px/s) */
+  --foco: var(--cal);
+  overflow: hidden;
+  background: var(--mar);
+  color: var(--cal);
+}
+.decadas a { padding-block: 22px; font: 800 clamp(19px, 1.8vw, 24px)/1 var(--f-display); letter-spacing: 0.02em; }
+
+/* Países: ladrillo, texto cal (6,1). Misma tipografía y círculos que diseñadores y décadas. */
+.paises {
+  --tira-duracion: 86s; /* misma velocidad que diseñadores (~49 px/s) */
+  --foco: var(--cal);
+  overflow: hidden;
+  background: var(--ladrillo);
+  color: var(--cal);
+}
+.paises a { padding-block: 22px; font: 800 clamp(19px, 1.8vw, 24px)/1 var(--f-display); letter-spacing: 0.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .disenadores-pista, .decadas-pista, .paises-pista { width: auto; animation: none; }
+  .disenadores-grupo, .decadas-grupo, .paises-grupo { flex-wrap: wrap; padding: 8px var(--gutter); }
+  .disenadores-grupo[aria-hidden="true"], .decadas-grupo[aria-hidden="true"], .paises-grupo[aria-hidden="true"] { display: none; }
+  .disenadores a, .decadas a, .paises a { padding-block: 10px; }
+  .disenadores a:hover { animation: none; }
+  .hero-sur { transition: none; }
+}
+
+/* ---- Galería (maíz): tira de productos en movimiento ----
+   Corre igual que la de diseñadores: se frena al pasar el mouse o enfocar con el teclado,
+   y con "menos movimiento" queda quieta y se recorre a mano. Cada foto es un botón a su ficha.
+
+   Un MÓDULO es la grilla de la referencia, irregular pero simétrica (alto · bloque partido · alto):
+        ┌──────┬────────────┬─────┬───────────┐
+        │      │  p02 banco │ p03 │           │
+        │ p01  ├────────────┴─────┤    p05    │
+        │      │    p04 reposera  │           │
+        └──────┴──────────────────┴───────────┘
+   Medidas de la referencia (918 × 281 px): columnas 222 · 274 · 97 · 300, filas 121 · 154.
+   El módulo se escala con --alto; el ancho sale de la proporción. Cada grupo lleva un módulo de 5 y uno de 3
+   (8 productos) y es más ancho que cualquier pantalla, así que la tira no deja huecos. */
+.galeria {
+  --alto: clamp(220px, 29vw, 420px);
+  --g: clamp(5px, 0.7vw, 10px);
+  --tira-duracion: 79s;
+  overflow: hidden;
+  padding-block: clamp(24px, 4vw, 56px);
+}
+.galeria-pista { display: flex; width: max-content; animation: home-desplazar var(--tira-duracion) linear infinite; }
+.galeria:hover .galeria-pista,
+.galeria:focus-within .galeria-pista { animation-play-state: paused; }
+.galeria-grupo { display: flex; flex: none; gap: var(--g); padding-right: var(--g); }
+
+.galeria-modulo {
+  flex: none;
+  display: grid;
+  grid-template-columns: 222fr 274fr 97fr 300fr;
+  grid-template-rows: 121fr 154fr;
+  grid-template-areas:
+    "a b c d"
+    "a e e d";
+  gap: var(--g);
+  height: var(--alto);
+  aspect-ratio: 918 / 281;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.galeria-modulo li { min-width: 0; min-height: 0; }
+.galeria-modulo .p01 { grid-area: a; }
+.galeria-modulo .p02 { grid-area: b; }
+.galeria-modulo .p03 { grid-area: c; }
+.galeria-modulo .p04 { grid-area: e; }
+.galeria-modulo .p05 { grid-area: d; }
+
+/* Módulo de 3: una fila, retrato · apaisado · apaisado, a la misma altura que el de 5 */
+.galeria-modulo--tres {
+  grid-template-columns: 220fr 366fr 412fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "a b c";
+  aspect-ratio: 1014 / 275;
+}
+.galeria-modulo--tres .p06 { grid-area: a; }
+.galeria-modulo--tres .p07 { grid-area: b; }
+.galeria-modulo--tres .p08 { grid-area: c; }
+
+.producto { display: block; width: 100%; height: 100%; cursor: pointer; }
+.producto img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* Interacción: marco maíz entero (el color de la galería), sin transparencias */
+.producto:hover img { outline: 4px solid var(--maiz); outline-offset: -4px; }
+.producto:focus-visible { outline-offset: -4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria { overflow-x: auto; }
+  .galeria-pista { width: max-content; animation: none; }
+  .galeria-grupo[aria-hidden="true"] { display: none; }
+}
+
+/* ---- Manifiesto (pasto): fondo cal, texto barro (12,5) ---- */
+.sec--manifiesto { --cuerpo-fondo: var(--cal); --cuerpo-texto: var(--tinta); --foco: var(--barro); }
+.manifiesto-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); }
+.manifiesto-lema { margin: 0; color: var(--noche); /* más oscuro que el resto del texto (barro): 15,0 sobre cal */ font: 800 clamp(32px, 5vw, 64px)/1.05 var(--f-display); text-wrap: balance; }
+.manifiesto-texto { max-width: 56ch; }
+.manifiesto-texto p { margin: 0 0 1.1em; font: 500 clamp(16px, 1.5vw, 18px)/1.6 var(--f-body); }
+.manifiesto-texto p:last-child { margin-bottom: 0; }
+@media (max-width: 800px) { .manifiesto-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Aparición al desplazarse (solo donde el navegador lo permite) ---- */
+@keyframes home-aparecer {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Mismo efecto del home en las fichas: cita destacada, bloques de citas, bandas del país */
+    .manifiesto-lema, .manifiesto-texto p,
+    .ficha-cita figure, .ficha-bloque, .ficha-cuerpo > h2, .ficha-cuerpo > p,
+    .pais-banda > h2, .pais-tarjetas, .pais-productos, .pais-diarios, .pais-circulos, .pais-datos {
+      animation: home-aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+/* ---- Pie grande (home): sección Contacto ----
+   Encabezado igual al de los demás sectores (barro, cubo mandarina, título en cal); el cuerpo va en
+   noche (fondo alternativo) con el mail en cal (15,0). Al activarse: maíz al 100 % (9,6 sobre noche). */
+.home-pie { background: var(--noche); color: var(--cal); font-family: var(--f-display); --foco: var(--maiz); }
+.home-pie .sec-cab { --foco: var(--cal); }
+.home-pie-inner { max-width: var(--max-width); margin-inline: auto; padding: clamp(40px, 6vw, 80px) var(--gutter) 0; }
+.home-pie-etiqueta { margin: 0 0 12px; color: var(--cal); font: 600 12px var(--f-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.home-pie-contacto {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--cal);
+  font: 800 clamp(20px, 3.6vw, 48px)/1.1 var(--f-display);
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+  text-decoration: none; /* el mail nunca se subraya */
+  transition: color 0.2s;
+}
+.home-pie-contacto:hover,
+.home-pie-contacto:focus-visible { color: var(--hover); text-decoration: none; }
+
+.home-pie-columnas { margin-top: 20px; }
+.home-pie-lista { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; font: 500 16px/1.4 var(--f-display); }
+.home-pie-lista a {
+  color: var(--cal);
+  text-decoration: none; /* sin línea al activar: solo cambia el color */
+  transition: color 0.2s;
+}
+.home-pie-lista a:hover,
+.home-pie-lista a:focus-visible { color: var(--hover); text-decoration: none; }
+
+.home-pie-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--max-width);
+  margin: clamp(32px, 5vw, 56px) auto 0;
+  padding: 20px var(--gutter) 28px;
+  border-top: 1px solid var(--linea);
+}
+.home-pie-copy { margin: 0; color: var(--letras-suave); font-size: 13px; }
+/* Volver arriba: solo la flecha. Ancla a #inicio (id del <body>), sin JavaScript.
+   Al activarse: maíz al 100 % con la flecha en noche. */
+.home-pie-subir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--cal);
+  border-radius: 50%;
+  color: var(--cal);
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.home-pie-subir:hover,
+.home-pie-subir:focus-visible { background: var(--hover); border-color: var(--hover); color: var(--cal); }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-pie-contacto, .home-pie-lista a, .home-pie-subir { transition: none; }
+}
+
+/* ---- Líneas de sector (home): el filo de abajo de cada encabezado va en granate, 4 px, en todos
+   los sectores (galería, mapa, políticas, empresas, manifiesto y contacto), y otra igual separa la
+   línea de tiempo del Mapa, la barra de países de Políticas y la tira de diseñadores de Empresas.
+   Es el mismo filo del bloque 03; acá se repite solo para dejar a la vista las líneas de arriba. */
+.sec-cab { border-bottom: 4px solid var(--granate); }
+.sec--politicas, .sec--empresas, .sec--mapa { border-top: 4px solid var(--granate); } /* países | políticas | empresas y línea de tiempo | mapa */
+.sec--manifiesto, .home-pie { border-top: 4px solid var(--granate); } /* empresas | manifiesto y manifiesto | contacto */
+
+/* ---- Mapa (ladrillo): el botón es SOLO el dibujo del mapa ----
+   Fondo marrón (barro) y el mapa en cal (países con datos) y en el tono del dibujo (el resto);
+   el dibujo es un SVG con sus propios colores.
+   Latinoamérica con el sur arriba (como la portada), dibujada a partir del .kml: un punto
+   granate por sitio. A la derecha de la página, UNA lista con los países y su cantidad de
+   sitios (texto, no es botón). Al activar el dibujo solo cambian los puntos: pasan a marrón
+   (barro) al 100 % y crecen; el mapa no se pinta de marrón. */
+.sec--mapa { --cuerpo-fondo: var(--barro); --cuerpo-texto: var(--cal); --foco: var(--cal); }
+.mapa-ilustracion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "lista mapa";
+  align-items: center;
+  gap: 16px clamp(24px, 5vw, 80px);
+  padding: clamp(16px, 3vw, 40px);
+  background: var(--barro);
+  color: var(--cal);
+}
+.mapa-boton { grid-area: mapa; justify-self: end; display: grid; color: inherit; text-decoration: none; cursor: pointer; }
+.mapa-boton:focus-visible { outline-offset: 6px; }
+/* el dibujo es un archivo SVG; las dos versiones se apilan y el hover/foco muestra la de puntos en marrón 100 %, sin JavaScript */
+.mapa-dibujo { grid-area: 1 / 1; display: block; height: clamp(400px, 62vw, 800px); width: auto; }
+.mapa-dibujo--activo { opacity: 0; }
+.mapa-boton:hover .mapa-dibujo--activo, .mapa-boton:focus-visible .mapa-dibujo--activo { opacity: 1; }
+.mapa-lista { grid-area: lista; justify-self: start; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; width: clamp(250px, 24vw, 340px); font: 800 clamp(15px, 1.7vw, 22px)/1.1 var(--f-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.mapa-lista li { display: flex; align-items: center; gap: 12px; }
+.mapa-lista li span { flex: 1; }
+.mapa-bandera { flex: none; display: block; width: 32px; height: 24px; }
+.mapa-lista b { font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) {
+  .mapa-ilustracion { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mapa" "lista"; }
+  .mapa-boton { justify-self: center; }
+  .mapa-dibujo { height: clamp(300px, 90vw, 460px); }
+  .mapa-lista { justify-self: stretch; width: auto; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+}
+
+/* ---- Políticas públicas (mandarina): portadas de diario en movimiento ----
+   Cada portada es un botón a su ficha, recta (sin giro). Al pasar el mouse o enfocar con el
+   teclado la tira se frena y la portada toma un marco ladrillo al 100 % (así está en la maqueta).
+   Con "menos movimiento" la tira queda quieta y se recorre a mano. Solo HTML y CSS. */
+.politicas {
+  --ancho: clamp(280px, 26vw, 360px);
+  --g: clamp(28px, 3.2vw, 56px); /* misma distancia entre todas las portadas */
+  --tira-duracion: 75s;
+  --foco: var(--cal);
+  overflow: hidden;
+  padding-block: clamp(32px, 5vw, 64px);
+}
+.politicas-pista { display: flex; width: max-content; animation: home-desplazar var(--tira-duracion) linear infinite; }
+.politicas:hover .politicas-pista,
+.politicas:focus-within .politicas-pista { animation-play-state: paused; }
+.politicas-grupo { display: flex; flex: none; gap: var(--g); padding-right: var(--g); list-style: none; margin: 0; }
+.politicas-grupo li { flex: none; display: flex; width: var(--ancho); }
+.politica { display: flex; width: 100%; min-width: 0; color: var(--noche); text-decoration: none; cursor: pointer; }
+.politica:focus-visible { outline-offset: 6px; }
+/* Portada de diario antiguo: papel envejecido (cal + manchas cálidas suaves + grano + borde oscurecido,
+   todo en CSS), doble filete arriba, titular en serif pesada y texto alineado a la izquierda con capitular. */
+.diario {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 20px;
+  color: var(--noche);
+  background-color: var(--cal);
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(186, 119, 74, 0.20), transparent 55%),
+    radial-gradient(ellipse at 88% 92%, rgba(149, 58, 33, 0.14), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .13 0 0 0 0 .05 0 0 0 .30 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 34px rgba(58, 34, 22, 0.28);
+  border-top: 6px double var(--noche);
+}
+.politica:hover .diario { outline: 4px solid var(--ladrillo); }
+/* antetítulo: bandera + país a la izquierda, año a la derecha, filete fino debajo */
+.diario-cab {
+  display: flex; align-items: center; gap: 10px; margin: 0; padding-bottom: 10px;
+  border-bottom: 1px solid var(--noche);
+  font: 800 clamp(15px, 1.4vw, 18px)/1 var(--f-display); text-transform: uppercase;
+}
+.diario-bandera { flex: none; display: block; width: 28px; height: 21px; border-radius: 3px; }
+.diario-cab span:last-child { margin-left: auto; }
+.diario-titular {
+  margin: 0; padding-bottom: 10px; border-bottom: 3px solid var(--noche);
+  font: 900 clamp(20px, 2.05vw, 28px)/1.05 var(--f-serif); text-transform: uppercase; hyphens: none; overflow-wrap: break-word;
+}
+.diario-texto { margin: 0; font: 400 14px/1.4 var(--f-serif); text-align: left; hyphens: manual; }
+.diario-texto::first-letter { float: left; margin: 0.04em 0.08em 0 0; font: 900 3.1em/0.8 var(--f-serif); }
+@media (prefers-reduced-motion: reduce) {
+  .politicas { overflow-x: auto; }
+  .politicas-pista { width: max-content; animation: none; }
+  .politicas-grupo[aria-hidden="true"] { display: none; }
+}
+
+/* ---- Empresas (lavanda): tira de fotos en movimiento, igual que Galería ----
+   Todas las fotos miden lo mismo (4:3, alto --alto). Al pasar el mouse o enfocar con el
+   teclado la tira se frena; con "menos movimiento" queda quieta y se recorre a mano.
+   Cada grupo lleva 6 fotos (las 3 reales y sus 3 copias ocultas) para que no quede un hueco
+   a la derecha en pantallas anchas. */
+.empresas {
+  --alto: clamp(180px, 22vw, 320px);
+  --g: clamp(5px, 0.7vw, 10px);
+  --tira-duracion: 70s;
+  overflow: hidden;
+  padding-block: clamp(24px, 4vw, 56px);
+}
+.empresas-pista { display: flex; width: max-content; animation: home-desplazar var(--tira-duracion) linear infinite; }
+.empresas:hover .empresas-pista,
+.empresas:focus-within .empresas-pista { animation-play-state: paused; }
+.empresas-grupo { display: flex; flex: none; gap: var(--g); padding-right: var(--g); list-style: none; margin: 0; }
+.empresas-grupo li { flex: none; height: var(--alto); aspect-ratio: 4 / 3; }
+.empresa { display: block; width: 100%; height: 100%; cursor: pointer; }
+.empresa img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* Al activarse: marco lavanda (color del sector) al 100 %, sin línea abajo. */
+.empresa:hover img { outline: 4px solid var(--lavanda); outline-offset: -4px; }
+.empresa:focus-visible { outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) {
+  .empresas { overflow-x: auto; }
+  .empresas-pista { width: max-content; animation: none; }
+  .empresas-grupo[aria-hidden="true"] { display: none; }
+}
+
+
+/* ==========================================================================
+   11 · GALERÍA (galeria.html) — solo HTML + CSS, sin JavaScript
+   ========================================================================== */
+/* ---- Galería (galeria.html): fotos a su proporción real, en columnas ----
+   Fondo maíz en toda la página (barra superior y pie siguen en barro y noche).
+   Cada foto es un botón a su ficha; al pasar el mouse o enfocar con el teclado aparece el
+   nombre del producto y la industria centrados sobre un velo barro al 70 % que cubre toda la foto;
+   el título se subraya al pasar el mouse. En pantallas táctiles el nombre queda como franja inferior. */
+.pagina-galeria { background: var(--sec-galeria); color: var(--noche); }
+.galeria-main { --foco: var(--noche); max-width: var(--max-width); margin-inline: auto; padding: clamp(32px, 5vw, 64px) var(--gutter); }
+.galeria-cabecera h1 { margin: 0 0 12px; font: 800 clamp(32px, 5vw, 56px)/1 var(--f-display); text-transform: uppercase; }
+.galeria-intro { max-width: 60ch; margin: 0 0 clamp(24px, 4vw, 40px); font: 400 clamp(17px, 1.6vw, 20px)/1.5 var(--f-serif); }
+.galeria-grid { --galeria-sep: 12px; list-style: none; margin: 0; padding: 0; columns: 3; column-gap: var(--galeria-sep); }
+.galeria-item { break-inside: avoid; margin: 0 0 var(--galeria-sep); }
+.galeria-link { position: relative; display: block; color: var(--cal); text-decoration: none; }
+.galeria-link:focus-visible { outline-offset: 2px; }
+.galeria-link img { display: block; width: 100%; height: auto; }
+
+/* Capa con el nombre: oculta hasta el hover o el foco; cubre toda la foto */
+.galeria-nombre {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; padding: 16px; text-align: center;
+  background: var(--velo-maiz); color: var(--cal); text-shadow: 0 1px 10px var(--noche), 0 0 2px var(--noche);
+  opacity: 0; transition: opacity 0.3s linear; pointer-events: none;
+}
+.galeria-link:hover .galeria-nombre, .galeria-link:focus-visible .galeria-nombre { opacity: 1; }
+.galeria-titulo { font: 800 clamp(16px, 1.7vw, 22px)/1.2 var(--f-display); text-transform: uppercase; text-wrap: balance; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.galeria-link:hover .galeria-titulo, .galeria-link:focus-visible .galeria-titulo { text-decoration-line: underline; }
+.galeria-link:active .galeria-titulo { opacity: 0.6; }
+.galeria-industria { font: 500 13px var(--f-display); }
+
+@media (max-width: 900px) { .galeria-grid { columns: 2; } }
+@media (max-width: 560px) { .galeria-grid { columns: 1; } }
+
+/* Pantallas táctiles (sin hover): el nombre queda siempre visible como franja inferior */
+@media (hover: none) {
+  .galeria-link .galeria-nombre { inset: auto 0 0 0; padding: 10px 12px; place-content: start; text-align: left; opacity: 1; }
+  /* al tocar la foto, antes de entrar a la ficha, el velo cubre toda la foto */
+  .galeria-link:hover .galeria-nombre, .galeria-link:active .galeria-nombre { inset: 0; padding: 16px; place-content: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .galeria-nombre { transition: none; } }
+
+
+/* ==========================================================================
+   12 · FICHAS: PRODUCTO · EMPRESA · DISEÑADOR — solo HTML + CSS, sin JavaScript
+
+   Las tres fichas son LA MISMA pieza con un solo cambio: el color del sector.
+   Cuatro bandas a todo el ancho, con la división 38 % / 62 %:
+
+     1 · PORTADA       panel noche con título y datos clave  |  mosaico de imágenes
+     2 · CITA          banda en el color del sector, cita destacada
+     3 · CITAS Y LECTURAS (pasto, con barras en el color del sector)  |  CUERPO (barro)
+
+   Cada tipo de ficha pone su color en una clase del <article>:
+     .ficha--producto    maíz      (--sec-producto)     cita en noche
+     .ficha--empresa     lavanda   (--sec-empresas)     cita en cal
+     .ficha--disenador   granate   (--sec-disenadores)  cita en cal
+   Para sumar un tipo de ficha: una línea más en el bloque "Color del sector".
+
+   Medida fluida: --u es 1 vw hasta 1920 px de ancho y se congela ahí. Todo lo de las fichas
+   (tamaños de letra, márgenes, alto de la portada) se escribe en múltiplos de --u, como salen
+   de medir las maquetas, y tiene un mínimo en px para el celular.
+
+   Los textos entre corchetes son lugares por completar. */
+
+/* Color del sector */
+.ficha--producto  { --f-acento: var(--sec-producto);    --f-acento-texto: var(--noche); }
+.ficha--empresa   { --f-acento: var(--sec-empresas);    --f-acento-texto: var(--cal); }
+.ficha--disenador { --f-acento: var(--sec-disenadores); --f-acento-texto: var(--cal); }
+
+.ficha-main { padding: 0; }
+.ficha { --u: min(1vw, 19.2px); }
+
+/* ---- 1 · Portada ---- */
+.ficha-hero { display: grid; grid-template-columns: 38fr 62fr; min-height: max(420px, calc(var(--u) * 46)); background: var(--noche); color: var(--cal); }
+.ficha-hero-texto {
+  --foco: var(--cal);
+  container-type: inline-size;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 2.75);
+  background: var(--noche); color: var(--cal);
+}
+.ficha-volver { margin: 0; }
+/* solo la flecha (el nombre accesible va en aria-label); maíz al 100 % al activarse */
+.ficha-volver a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -8px 0 0 -12px; color: var(--cal); text-decoration: none; font: 800 30px/1 var(--f-display); }
+.ficha-volver a:hover, .ficha-volver a:focus-visible { color: var(--hover); }
+
+/* Título: 5,58 vw (≈ 80 px a 1440), Archivo 800 en su ancho normal. Si la palabra más larga
+   no entra en el panel, el tamaño baja solo: --n es la cantidad de letras de esa palabra
+   (se escribe en el HTML: style="--n:8"). 0,74 em es el ancho medio de una mayúscula de Archivo 800. */
+.ficha-titulo {
+  margin: 0;
+  font: 800 min(max(32px, calc(var(--u) * 5.58)), calc(100cqw / (var(--n, 8) * 0.74)))/0.98 var(--f-display);
+  text-transform: uppercase; overflow-wrap: break-word; hyphens: manual;
+}
+.ficha-meta { margin: calc(var(--u) * 1.2) 0 0; font: 400 max(13px, calc(var(--u) * 1.2))/1.7 var(--f-mono); overflow-wrap: anywhere; }
+
+/* Mosaico: cada <figure> llena su celda; la imagen va absoluta para que su tamaño propio
+   nunca cambie el alto de la portada. Sin separaciones entre fotos. */
+.ficha-mosaico { position: relative; display: grid; min-height: 0; min-width: 0; background: var(--noche); }
+.ficha-mosaico figure { position: relative; margin: 0; min-height: 0; min-width: 0; overflow: hidden; background: var(--cal); }
+.ficha-mosaico img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+
+/* 1 imagen. Con --contiene la foto se ve entera sobre cal (fotos verticales o muy cuadradas). */
+.ficha-mosaico--unica { grid-template: 1fr / 1fr; }
+.ficha-mosaico--contiene img { inset: calc(var(--u) * 3); width: calc(100% - var(--u) * 6); height: calc(100% - var(--u) * 6); object-fit: contain; }
+/* 2 imágenes: una grande y una angosta, a todo el alto */
+.ficha-mosaico--dos { grid-template: 1fr / 62fr 38fr; }
+/* 3 imágenes: una grande a la izquierda y dos apiladas a la derecha */
+.ficha-mosaico--tres { grid-template: 1fr 1fr / 64fr 36fr; }
+.ficha-mosaico--tres figure:first-child { grid-row: 1 / 3; }
+/* 4 imágenes · empresa: dos columnas escalonadas (47 / 53 %; 41 / 59 y 59 / 41) */
+.ficha-mosaico--cuatro-a { grid-template-columns: 47fr 53fr; grid-template-rows: repeat(100, 1fr); }
+.ficha-mosaico--cuatro-a figure:nth-child(1) { grid-column: 1; grid-row: 1 / 42; }
+.ficha-mosaico--cuatro-a figure:nth-child(2) { grid-column: 1; grid-row: 42 / 101; }
+.ficha-mosaico--cuatro-a figure:nth-child(3) { grid-column: 2; grid-row: 1 / 60; }
+.ficha-mosaico--cuatro-a figure:nth-child(4) { grid-column: 2; grid-row: 60 / 101; }
+/* 4 imágenes · diseñador: retrato o pieza principal (72 %) y tres apiladas (28 %) */
+.ficha-mosaico--cuatro-b { grid-template-columns: 72fr 28fr; grid-template-rows: 30fr 26fr 44fr; }
+.ficha-mosaico--cuatro-b figure:first-child { grid-row: 1 / 4; }
+
+/* ---- 2 · Cita destacada ---- */
+.ficha-cita { --foco: var(--f-acento-texto); padding: calc(var(--u) * 4.4) calc(var(--u) * 4.8); background: var(--f-acento); color: var(--f-acento-texto); }
+.ficha-cita figure { margin: 0; }
+.ficha-cita blockquote { margin: 0; }
+.ficha-cita blockquote p { max-width: min(100%, calc(var(--u) * 76)); margin: 0 0 calc(var(--u) * 1.6); font: italic 600 max(22px, calc(var(--u) * 3.54))/1.2 var(--f-serif); }
+.ficha-cita figcaption { font: 400 max(12px, calc(var(--u) * 1.25))/1.5 var(--f-mono); }
+
+/* ---- 3 · Citas y lecturas | Cuerpo ---- */
+.ficha-cols { display: grid; grid-template-columns: 38fr 62fr; }
+
+.ficha-citas { --foco: var(--maiz); padding: calc(var(--u) * 3.6) calc(var(--u) * 3.4) calc(var(--u) * 4); background: var(--pasto); color: var(--cal); }
+.ficha-citas h2, .ficha-cuerpo > h2 { margin: 0; font: 800 max(20px, calc(var(--u) * 1.9))/1.2 var(--f-display); }
+/* Cada bloque abre con una barra gruesa del color del sector (decorativa) */
+.ficha-bloque { margin-top: calc(var(--u) * 1.5); padding-top: calc(var(--u) * 1.25); border-top: max(6px, calc(var(--u) * 0.8)) solid var(--f-acento); }
+.ficha-bloque + .ficha-bloque { margin-top: calc(var(--u) * 1.45); }
+.ficha-etiqueta { margin: 0 0 calc(var(--u) * 0.9); font: 600 max(12px, calc(var(--u) * 1.05))/1.2 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.ficha-etiqueta sup { font-size: 0.8em; }
+.ficha-citas blockquote { margin: 0; }
+.ficha-citas blockquote p { margin: 0 0 calc(var(--u) * 0.6); font: 400 max(17px, calc(var(--u) * 1.45))/1.35 var(--f-serif); }
+.ficha-fuente { margin: 0; font: 500 max(13px, calc(var(--u) * 1.05))/1.35 var(--f-display); }
+.ficha-enlaces { display: grid; gap: calc(var(--u) * 0.55); list-style: none; margin: 0; padding: 0; font: 500 max(16px, calc(var(--u) * 1.5))/1.3 var(--f-display); }
+.ficha-enlaces a { color: var(--cal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ficha-enlaces a:hover, .ficha-enlaces a:focus-visible { color: var(--hover); }
+
+.ficha-cuerpo { --foco: var(--maiz); display: flex; flex-direction: column; padding: calc(var(--u) * 3.6) calc(var(--u) * 3.4) calc(var(--u) * 2.4); background: var(--barro); color: var(--cal); }
+.ficha-cuerpo > h2 { margin-bottom: calc(var(--u) * 1.6); }
+.ficha-cuerpo h3 { margin: calc(var(--u) * 2.2) 0 calc(var(--u) * 0.8); font: 800 max(17px, calc(var(--u) * 1.4))/1.2 var(--f-display); }
+.ficha-cuerpo p { max-width: 60ch; margin: 0 0 calc(var(--u) * 1.2); font: 400 max(17px, calc(var(--u) * 1.5))/1.55 var(--f-serif); text-align: left; }
+.ficha-cuerpo a { color: var(--maiz); text-decoration: underline; text-underline-offset: 4px; }
+.ficha-cuerpo a:hover, .ficha-cuerpo a:focus-visible { color: var(--hover); }
+/* [nota]: llamada a nota, en maíz, como superíndice */
+.nota { color: var(--maiz); font: 400 0.6em/1 var(--f-serif); vertical-align: super; white-space: nowrap; }
+
+.ficha-datos { margin: 0; display: grid; }
+.ficha-datos div { display: grid; grid-template-columns: minmax(110px, 0.35fr) 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--linea); }
+.ficha-datos dt { font: 600 max(12px, calc(var(--u) * 0.95))/1.5 var(--f-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.ficha-datos dd { margin: 0; font: 400 max(16px, calc(var(--u) * 1.3))/1.5 var(--f-serif); }
+.ficha-lecturas { list-style: none; margin: 0; padding: 0; }
+.ficha-lecturas li { display: flex; flex-direction: column; gap: 2px; padding: calc(var(--u) * 0.9) 0; border-top: 1px solid var(--linea); }
+.ficha-lecturas a { font: 500 max(16px, calc(var(--u) * 1.4))/1.35 var(--f-display); }
+.ficha-lecturas span { font: 500 max(14px, calc(var(--u) * 1.1))/1.4 var(--f-display); }
+
+/* Registro al pie del cuerpo (empresa y diseñador): cuántas piezas hay en el archivo y de dónde salen */
+.ficha-registro { margin: auto 0 0; padding-top: calc(var(--u) * 3); }
+.ficha-registro > :first-child { padding-top: calc(var(--u) * 1); border-top: 2px solid var(--letras-suave); }
+.ficha-registro p { max-width: none; margin: 0; font: 500 max(13px, calc(var(--u) * 1.05))/1.8 var(--f-mono); }
+.ficha-main + .ms-pie { margin-top: 0; }
+
+@media (max-width: 800px) {
+  .ficha { --u: 3.6vw; }
+  .ficha-hero, .ficha-cols { grid-template-columns: 1fr; }
+  .ficha-hero { min-height: 0; }
+  .ficha-mosaico { order: -1; min-height: 72vw; }
+  .ficha-hero-texto { gap: 20px; padding: 24px var(--gutter) 32px; }
+  .ficha-titulo { font-size: min(44px, calc(100cqw / (var(--n, 8) * 0.74))); }
+  .ficha-meta { font-size: 14px; }
+  .ficha-cita { padding: 32px var(--gutter); }
+  .ficha-cita blockquote p { font-size: 24px; }
+  .ficha-citas, .ficha-cuerpo { padding: 32px var(--gutter); }
+  .ficha-citas h2, .ficha-cuerpo > h2 { font-size: 22px; }
+  .ficha-etiqueta { font-size: 13px; }
+  .ficha-bloque { border-top-width: 8px; padding-top: 16px; margin-top: 20px; }
+  .ficha-bloque + .ficha-bloque { margin-top: 24px; }
+  .ficha-cuerpo { order: -1; }
+  .ficha-datos div { grid-template-columns: 1fr; gap: 2px; }
+  .ficha-registro { padding-top: 32px; }
+}
+
+
+/* ==========================================================================
+   Páginas interiores restantes: línea de tiempo (30) y mapa interactivo (40)
+   Mismos selectores de lineadetiempo.html y mapainteractivo.html; colores tomados de
+   la paleta. Línea de tiempo = color del sector "tiempo" (--sec-tiempo, mar).
+   ========================================================================== */
+/* ==========================================================================
+   30 · LÍNEA DE TIEMPO (lineadetiempo.html) — solo HTML + CSS, de 1930 a 2020
+
+   Cada década es un círculo mar. Al tocarlo se agranda y despliega todos los países en arco;
+   al elegir un país aparecen sus datos cronológicos con la bandera; su nombre lleva a la ficha del país. Todo es estado de casillas
+   ocultas. Solo se activan cuando la persona toca; al seguir bajando, animaciones.js
+   (único script del sitio) cierra la década que salió de la pantalla y borra el país elegido.
+
+   Estructura:
+   ol.timeline-decadas
+     li.decada#<año>.decada--izq|der   zigzag: izquierda / derecha, una por década (1930 … 2020)
+       input.decada-abre (checkbox)    abre o cierra la década (su etiqueta es el círculo)
+       input × 21 (radio)              "ninguno" + un radio por país (name = d1950…)
+       div.decada-rueda                línea + nodo, label.decada-circulo y label.pais × 20
+       div.decada-panel                section.grupo[data-p]: h3 (bandera, país, año) + entradas
+
+   Colores: página en cal; letras en barro; año en mar; nombre del país en ladrillo;
+   círculo mar con el año en cal (siempre azul, sin hover); hover granate solo en textos.
+   Para cambiar el paso entre países en el arco, editar el 8deg de .pais.
+   ========================================================================== */
+/* ---- Marco de la página ---- */
+.pagina-tiempo { background: var(--cal); color: var(--barro); }
+.site-main { max-width: var(--max-width); margin-inline: auto; padding: 40px var(--gutter) 24px; }
+.page-header { margin-bottom: 32px; }
+.page-header h1 { margin: 0 0 8px; font: 800 clamp(30px, 5vw, 48px)/1.05 var(--f-display); }
+.page-lead { margin: 0; max-width: var(--measure); color: var(--muted); }
+.pagina-tiempo .page-lead { color: var(--barro); }
+.pagina-tiempo .ms-pie { margin-top: 0; }
+
+.timeline-decadas {
+  --linea-color: var(--sec-tiempo);
+  --ink: var(--barro); --muted: var(--barro);
+  --f-linea: 'Archivo', system-ui, sans-serif;
+  --f-meta: 'Montserrat', system-ui, sans-serif;
+  list-style: none; margin: 0; padding: 0; font-family: var(--f-linea); color: var(--barro);
+}
+.decada { --d: 196px; --cx: 210px; --paso: 0.5s; position: relative; display: flex; align-items: center; gap: 24px; padding-block: 28px; scroll-margin-top: 80px; }
+.decada--der { flex-direction: row-reverse; }
+.radio-oculto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; opacity: 0; }
+
+/* Rueda: caja fija (la altura se anima al abrir) con el círculo, la línea con su nodo y los países */
+.decada-rueda { position: relative; flex: 0 0 560px; height: 260px; transition: height var(--paso) ease; }
+.decada-rueda::before { content: ''; position: absolute; top: 50%; height: 3px; margin-top: -1.5px; background: var(--linea-color); }
+.decada-rueda::after { content: ''; position: absolute; top: 50%; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; background: var(--linea-color); }
+.decada--izq .decada-rueda::before { left: 0; width: var(--cx); }
+.decada--izq .decada-rueda::after  { left: 0; }
+.decada--der .decada-rueda::before { right: 0; width: var(--cx); }
+.decada--der .decada-rueda::after  { right: 0; }
+
+.decada-circulo {
+  position: absolute; top: 50%; z-index: 1; display: grid; place-items: center; width: var(--d); height: var(--d);
+  border-radius: 50%; background: var(--linea-color); color: var(--cal); cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: width var(--paso) ease, height var(--paso) ease;
+}
+.decada--izq .decada-circulo { left: var(--cx); }
+.decada--der .decada-circulo { left: auto; right: var(--cx); transform: translate(50%, -50%); }
+.decada-anio { color: var(--cal); font: 800 clamp(34px, 4vw, 48px)/1 var(--f-linea); letter-spacing: 2px; transition: font-size var(--paso) ease; }
+.decada-abre:focus-visible ~ .decada-rueda .decada-circulo { outline: 3px solid var(--barro); outline-offset: 4px; }
+
+/* Abierta: círculo de 340 px, rueda más alta, países a la vista */
+.decada-abre:checked ~ .decada-rueda { height: 560px; }
+.decada-abre:checked ~ .decada-rueda .decada-circulo { --d: 340px; width: 340px; height: 340px; }
+.decada-abre:checked ~ .decada-rueda .decada-anio { font-size: 64px; }
+
+/* Países en arco (izquierda: a la derecha del círculo; derecha: a la izquierda, espejado) */
+.pais {
+  position: absolute; top: 50%; display: flex; align-items: center; min-height: 22px; padding: 0 4px;
+  color: var(--ink); font: 500 13px/1.05 var(--f-linea); white-space: nowrap; cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease, transform var(--paso) ease, color 0.2s;
+  transition-delay: calc(var(--i) * 14ms);
+}
+.decada--izq .pais { left: var(--cx); transform-origin: 0 50%; transform: rotate(calc((var(--i) - 10) * 8deg)) translate(110px, -50%); }
+.decada--der .pais { right: var(--cx); transform-origin: 100% 50%; text-align: right; transform: rotate(calc((10 - var(--i)) * 8deg)) translate(-110px, -50%); }
+.decada-abre:checked ~ .decada-rueda .pais { opacity: 1; pointer-events: auto; }
+.decada--izq .decada-abre:checked ~ .decada-rueda .pais { transform: rotate(calc((var(--i) - 10) * 8deg)) translate(196px, -50%); }
+.decada--der .decada-abre:checked ~ .decada-rueda .pais { transform: rotate(calc((10 - var(--i)) * 8deg)) translate(-196px, -50%); }
+.pais:hover { color: var(--ladrillo); } /* en la línea de tiempo el hover del país es ladrillo; el círculo no cambia (siempre mar) */
+
+/* Panel con los datos del país elegido */
+.decada-panel { flex: 1 1 300px; min-width: 0; }
+.grupo { display: none; }
+.grupo-titulo { margin: 0; color: var(--ladrillo); font: 800 28px/1.1 var(--f-linea); }
+.grupo-titulo span { color: var(--mar); }
+/* el nombre del país lleva a su ficha (ficha-pais-<país>.html) */
+.grupo-pais { color: var(--ladrillo); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.grupo-pais:hover, .grupo-pais:focus-visible { color: var(--ladrillo); text-decoration-thickness: 3px; }
+.bandera { display: inline-block; width: 36px; height: 27px; margin-right: 6px; vertical-align: -3px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(58, 34, 22, 0.25); }
+.grupo-cerrar { display: inline-block; margin-top: 6px; color: var(--barro); font-size: 13px; text-decoration: underline; cursor: pointer; }
+.grupo-cerrar:hover { color: var(--ladrillo); }
+
+.entradas { list-style: none; margin: 0; padding: 0; }
+.entrada { margin-top: 24px; padding-left: 20px; border-left: 1px solid var(--barro); }
+.entrada-meta { margin: 0; color: var(--barro); font: 500 12px var(--f-meta); letter-spacing: 0.08em; text-transform: uppercase; }
+.entrada-titulo { margin: 2px 0 6px; color: var(--barro); font: 800 22px/1.2 var(--f-linea); }
+.entrada p:last-child { margin: 0; max-width: 56ch; font-size: 14px; color: var(--barro); }
+.entrada--vacia p { font-style: italic; }
+
+/* ---- Lógica por país (una línea por país, igual para todas las décadas) ---- */
+/* país elegido → su nombre se marca en ladrillo */
+.decada input[value="argentina"]:checked ~ .decada-rueda .pais[data-p="argentina"],
+.decada input[value="bolivia"]:checked ~ .decada-rueda .pais[data-p="bolivia"],
+.decada input[value="brasil"]:checked ~ .decada-rueda .pais[data-p="brasil"],
+.decada input[value="chile"]:checked ~ .decada-rueda .pais[data-p="chile"],
+.decada input[value="colombia"]:checked ~ .decada-rueda .pais[data-p="colombia"],
+.decada input[value="costa-rica"]:checked ~ .decada-rueda .pais[data-p="costa-rica"],
+.decada input[value="cuba"]:checked ~ .decada-rueda .pais[data-p="cuba"],
+.decada input[value="ecuador"]:checked ~ .decada-rueda .pais[data-p="ecuador"],
+.decada input[value="el-salvador"]:checked ~ .decada-rueda .pais[data-p="el-salvador"],
+.decada input[value="guatemala"]:checked ~ .decada-rueda .pais[data-p="guatemala"],
+.decada input[value="haiti"]:checked ~ .decada-rueda .pais[data-p="haiti"],
+.decada input[value="honduras"]:checked ~ .decada-rueda .pais[data-p="honduras"],
+.decada input[value="mexico"]:checked ~ .decada-rueda .pais[data-p="mexico"],
+.decada input[value="nicaragua"]:checked ~ .decada-rueda .pais[data-p="nicaragua"],
+.decada input[value="panama"]:checked ~ .decada-rueda .pais[data-p="panama"],
+.decada input[value="paraguay"]:checked ~ .decada-rueda .pais[data-p="paraguay"],
+.decada input[value="peru"]:checked ~ .decada-rueda .pais[data-p="peru"],
+.decada input[value="puerto-rico"]:checked ~ .decada-rueda .pais[data-p="puerto-rico"],
+.decada input[value="republica-dominicana"]:checked ~ .decada-rueda .pais[data-p="republica-dominicana"],
+.decada input[value="uruguay"]:checked ~ .decada-rueda .pais[data-p="uruguay"],
+.decada input[value="venezuela"]:checked ~ .decada-rueda .pais[data-p="venezuela"] {
+  color: var(--ladrillo); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+.decada input[value]:checked ~ .decada-rueda .pais:hover { color: var(--ladrillo); } /* en la línea de tiempo el hover del país es ladrillo; el círculo no cambia (siempre mar) */
+/* foco de teclado sobre un país */
+.decada input[value="argentina"]:focus-visible ~ .decada-rueda .pais[data-p="argentina"],
+.decada input[value="bolivia"]:focus-visible ~ .decada-rueda .pais[data-p="bolivia"],
+.decada input[value="brasil"]:focus-visible ~ .decada-rueda .pais[data-p="brasil"],
+.decada input[value="chile"]:focus-visible ~ .decada-rueda .pais[data-p="chile"],
+.decada input[value="colombia"]:focus-visible ~ .decada-rueda .pais[data-p="colombia"],
+.decada input[value="costa-rica"]:focus-visible ~ .decada-rueda .pais[data-p="costa-rica"],
+.decada input[value="cuba"]:focus-visible ~ .decada-rueda .pais[data-p="cuba"],
+.decada input[value="ecuador"]:focus-visible ~ .decada-rueda .pais[data-p="ecuador"],
+.decada input[value="el-salvador"]:focus-visible ~ .decada-rueda .pais[data-p="el-salvador"],
+.decada input[value="guatemala"]:focus-visible ~ .decada-rueda .pais[data-p="guatemala"],
+.decada input[value="haiti"]:focus-visible ~ .decada-rueda .pais[data-p="haiti"],
+.decada input[value="honduras"]:focus-visible ~ .decada-rueda .pais[data-p="honduras"],
+.decada input[value="mexico"]:focus-visible ~ .decada-rueda .pais[data-p="mexico"],
+.decada input[value="nicaragua"]:focus-visible ~ .decada-rueda .pais[data-p="nicaragua"],
+.decada input[value="panama"]:focus-visible ~ .decada-rueda .pais[data-p="panama"],
+.decada input[value="paraguay"]:focus-visible ~ .decada-rueda .pais[data-p="paraguay"],
+.decada input[value="peru"]:focus-visible ~ .decada-rueda .pais[data-p="peru"],
+.decada input[value="puerto-rico"]:focus-visible ~ .decada-rueda .pais[data-p="puerto-rico"],
+.decada input[value="republica-dominicana"]:focus-visible ~ .decada-rueda .pais[data-p="republica-dominicana"],
+.decada input[value="uruguay"]:focus-visible ~ .decada-rueda .pais[data-p="uruguay"],
+.decada input[value="venezuela"]:focus-visible ~ .decada-rueda .pais[data-p="venezuela"] {
+  outline: 2px solid var(--barro); outline-offset: 2px;
+}
+/* país elegido (con la década abierta) → se muestra su grupo de entradas */
+.decada-abre:checked ~ input[value="argentina"]:checked ~ .decada-panel .grupo[data-p="argentina"],
+.decada-abre:checked ~ input[value="bolivia"]:checked ~ .decada-panel .grupo[data-p="bolivia"],
+.decada-abre:checked ~ input[value="brasil"]:checked ~ .decada-panel .grupo[data-p="brasil"],
+.decada-abre:checked ~ input[value="chile"]:checked ~ .decada-panel .grupo[data-p="chile"],
+.decada-abre:checked ~ input[value="colombia"]:checked ~ .decada-panel .grupo[data-p="colombia"],
+.decada-abre:checked ~ input[value="costa-rica"]:checked ~ .decada-panel .grupo[data-p="costa-rica"],
+.decada-abre:checked ~ input[value="cuba"]:checked ~ .decada-panel .grupo[data-p="cuba"],
+.decada-abre:checked ~ input[value="ecuador"]:checked ~ .decada-panel .grupo[data-p="ecuador"],
+.decada-abre:checked ~ input[value="el-salvador"]:checked ~ .decada-panel .grupo[data-p="el-salvador"],
+.decada-abre:checked ~ input[value="guatemala"]:checked ~ .decada-panel .grupo[data-p="guatemala"],
+.decada-abre:checked ~ input[value="haiti"]:checked ~ .decada-panel .grupo[data-p="haiti"],
+.decada-abre:checked ~ input[value="honduras"]:checked ~ .decada-panel .grupo[data-p="honduras"],
+.decada-abre:checked ~ input[value="mexico"]:checked ~ .decada-panel .grupo[data-p="mexico"],
+.decada-abre:checked ~ input[value="nicaragua"]:checked ~ .decada-panel .grupo[data-p="nicaragua"],
+.decada-abre:checked ~ input[value="panama"]:checked ~ .decada-panel .grupo[data-p="panama"],
+.decada-abre:checked ~ input[value="paraguay"]:checked ~ .decada-panel .grupo[data-p="paraguay"],
+.decada-abre:checked ~ input[value="peru"]:checked ~ .decada-panel .grupo[data-p="peru"],
+.decada-abre:checked ~ input[value="puerto-rico"]:checked ~ .decada-panel .grupo[data-p="puerto-rico"],
+.decada-abre:checked ~ input[value="republica-dominicana"]:checked ~ .decada-panel .grupo[data-p="republica-dominicana"],
+.decada-abre:checked ~ input[value="uruguay"]:checked ~ .decada-panel .grupo[data-p="uruguay"],
+.decada-abre:checked ~ input[value="venezuela"]:checked ~ .decada-panel .grupo[data-p="venezuela"] {
+  display: block; animation: lt-aparecer 0.45s ease both;
+}
+@keyframes lt-aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .decada-rueda, .decada-circulo, .decada-anio, .pais { transition: none; }
+  .grupo { animation: none !important; }
+}
+
+/* Celular: la rueda se reduce y el panel va debajo */
+@media (max-width: 820px) {
+  .decada, .decada--der { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .decada--der { align-items: flex-end; }
+  .decada-rueda { zoom: 0.62; }
+  .decada-panel { width: 100%; flex: none; }
+}
+
+/* ==========================================================================
+   40 · MAPA INTERACTIVO (mapainteractivo.html) — solo HTML + CSS
+   Mapa de Google My Maps incrustado (iframe) a todo el ancho, bajo la barra.
+   Para cambiar el mapa: editar el mid= del src del iframe en el HTML.
+   ========================================================================== */
+.mapa-main { margin: 0; }
+.mapa-marco { width: 100%; height: calc(100vh - 118px); height: calc(100svh - 118px); min-height: 480px; background: var(--fondo-alt); } /* deja a la vista el enlace de alternativa */
+.mapa-iframe { display: block; width: 100%; height: 100%; border: 0; }
+.mapa-main + .ms-pie { margin-top: 0; }
+
+/* ==========================================================================
+   14 · FICHA PAÍS (fichas-paises.html#<país>) — ladrillo, el color de Países
+   Misma portada que las otras fichas (38 % / 62 %), pero el panel de texto va en ladrillo y
+   lleva el mapa de Latinoamérica con el país en maíz. Debajo, dos columnas 38 / 62:
+     izquierda  Citas y lecturas (pasto) · Empresas (lavanda) · Diseñadores/as (granate)
+     derecha    Estado actual · Datos relevantes · Diseñadores y empresas emblemáticos ·
+                Productos emblemáticos · Acontecimientos · Noticias por década
+   Los mapas son img/paises/<país>.svg (generados con Natural Earth, dominio público).
+   ========================================================================== */
+.ficha--pais { --f-acento: var(--maiz); --f-acento-texto: var(--noche); }
+.ficha--pais .ficha-hero-texto { background: var(--ladrillo); }
+.ficha--pais .ficha-hero { background: var(--ladrillo); }
+.ficha--pais .ficha-hero-texto { --foco: var(--cal); justify-content: flex-start; }
+.pais-mapa { display: block; align-self: flex-start; height: calc(var(--u) * 24); width: auto; max-width: 70%; margin: calc(var(--u) * 1.4) 0 auto calc(var(--u) * 1.6); }
+.ficha--pais .ficha-meta { text-transform: uppercase; letter-spacing: 0.04em; }
+.ficha--pais .ficha-titulo { margin-top: calc(var(--u) * 2); }
+
+/* Mosaico del país: dos fotos arriba y una panorámica abajo */
+.ficha-mosaico--pais { grid-template-columns: 53fr 47fr; grid-template-rows: 41fr 59fr; }
+.ficha-mosaico--pais figure:nth-child(3) { grid-column: 1 / 3; }
+.ficha-mosaico .ph { display: grid; place-items: center; font: 500 max(13px, calc(var(--u) * 1.1))/1 var(--f-mono); color: var(--noche); background: var(--cal); }
+
+.pais-cols { display: grid; grid-template-columns: 38fr 62fr; }
+.pais-izq, .pais-der { display: flex; flex-direction: column; min-width: 0; }
+.pais-izq > .ficha-citas { flex: none; }
+.pais-lista { flex: 1 1 auto; padding: calc(var(--u) * 3.4); }
+.pais-lista--empresas { background: var(--sec-empresas); color: var(--cal); --foco: var(--cal); }
+.pais-lista--disenadores { background: var(--sec-disenadores); color: var(--cal); --foco: var(--cal); }
+.pais-lista summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font: 400 max(22px, calc(var(--u) * 2))/1.2 var(--f-serif); }
+.pais-lista summary::-webkit-details-marker { display: none; }
+.pais-lista summary::after { content: "+"; font: 500 max(22px, calc(var(--u) * 2))/1 var(--f-mono); }
+.pais-lista[open] summary::after { content: "−"; }
+.pais-lista summary:hover, .pais-lista summary:focus-visible { color: var(--hover); }
+.pais-lista ul { list-style: none; margin: calc(var(--u) * 1.4) 0 0; padding: 0 0 0 calc(var(--u) * 2.4); display: grid; gap: calc(var(--u) * 0.7); font: 400 max(20px, calc(var(--u) * 1.8))/1.25 var(--f-serif); }
+.pais-lista a { color: var(--cal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.pais-lista a:hover, .pais-lista a:focus-visible { color: var(--hover); }
+.pais-lista li.vacio { font-size: max(16px, calc(var(--u) * 1.3)); }
+
+.pais-banda { padding: calc(var(--u) * 3.4); color: var(--cal); --foco: var(--maiz); }
+.pais-banda > h2 { margin: 0 0 calc(var(--u) * 1.8); font: 800 max(22px, calc(var(--u) * 1.9))/1.2 var(--f-display); }
+.pais-banda a { color: var(--cal); }
+.pais-banda a:hover, .pais-banda a:focus-visible { color: var(--hover); }
+.pais-mas { display: inline-block; margin-top: calc(var(--u) * 1.6); font: 500 max(16px, calc(var(--u) * 1.3))/1.3 var(--f-display); text-decoration: underline; text-underline-offset: 4px; }
+.pais-banda--estado { background: var(--barro); }
+.pais-banda--estado p { max-width: 60ch; margin: 0 0 calc(var(--u) * 1.2); font: 400 max(17px, calc(var(--u) * 1.5))/1.55 var(--f-serif); }
+.pais-banda--estado .pais-sello { margin: calc(var(--u) * 1.6) 0 0; font: 500 max(12px, calc(var(--u) * 0.95))/1.5 var(--f-mono); }
+
+/* Datos relevantes: ladrillo, cuatro cifras con regla maíz */
+.pais-banda--datos { background: var(--ladrillo); }
+.pais-datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 1.6); margin: 0; }
+.pais-datos div { padding-top: calc(var(--u) * 0.6); border-top: max(3px, calc(var(--u) * 0.3)) solid var(--maiz); }
+.pais-datos dt { font: 500 max(26px, calc(var(--u) * 2.5))/1.2 var(--f-mono); }
+.pais-datos dd { margin: calc(var(--u) * 0.4) 0 0; font: 400 max(14px, calc(var(--u) * 1.1))/1.35 var(--f-display); }
+.pais-fuente { margin: calc(var(--u) * 1.8) 0 0; font: 500 max(12px, calc(var(--u) * 0.95))/1.5 var(--f-mono); }
+
+/* Emblemáticos: tarjetas sobre noche con barra superior del color del tipo */
+.pais-banda--emblemas { background: var(--barro); }
+.pais-tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 1.6); list-style: none; margin: 0; padding: 0; }
+.pais-banda .pais-tarjeta { display: block; height: 100%; padding: calc(var(--u) * 1.2) calc(var(--u) * 1.4) calc(var(--u) * 1.4); background: var(--noche); border-top: max(6px, calc(var(--u) * 0.6)) solid var(--tipo); text-decoration: none; color: var(--cal); }
+.pais-tarjeta--disenador { --tipo: var(--sec-disenadores); }
+.pais-tarjeta--empresa { --tipo: var(--sec-empresas); }
+.pais-tarjeta small { display: block; font: 500 max(11px, calc(var(--u) * 0.9))/1.4 var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.pais-tarjeta strong { display: block; margin: calc(var(--u) * 0.6) 0; font: 800 max(20px, calc(var(--u) * 1.8))/1.2 var(--f-display); }
+.pais-tarjeta span { font: 500 max(12px, calc(var(--u) * 1))/1.4 var(--f-mono); }
+.pais-banda .pais-tarjeta:hover, .pais-banda .pais-tarjeta:focus-visible { background: var(--hover); color: var(--cal); }
+
+/* Productos emblemáticos */
+.pais-banda--productos { background: var(--noche); }
+.pais-productos { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 1.6); list-style: none; margin: 0; padding: 0; }
+.pais-producto { display: block; text-decoration: none; color: var(--cal); }
+.pais-producto figure { position: relative; aspect-ratio: 1; margin: 0 0 calc(var(--u) * 0.9); overflow: hidden; background: var(--cal); }
+.pais-producto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pais-producto .ph { position: absolute; inset: 0; display: grid; place-items: center; font: 500 max(12px, calc(var(--u) * 1))/1 var(--f-mono); }
+.pais-producto .ph--maiz { background: var(--maiz); color: var(--noche); }
+.pais-producto .ph--mar { background: var(--mar); color: var(--cal); }
+.pais-producto .ph--cal { background: var(--cal); color: var(--noche); }
+.pais-producto .ph--granate { background: var(--granate); color: var(--cal); }
+.pais-producto strong { display: block; font: 800 max(17px, calc(var(--u) * 1.5))/1.2 var(--f-display); }
+.pais-producto span { font: 500 max(11px, calc(var(--u) * 0.9))/1.5 var(--f-mono); }
+.pais-producto:hover strong, .pais-producto:focus-visible strong { color: var(--hover); }
+
+/* Acontecimientos: "portadas de diario" */
+.pais-banda--acontecimientos { background: var(--barro); }
+.pais-diarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 1.6); list-style: none; margin: 0; padding: 0; }
+.pais-diario { display: flex; flex-direction: column; height: 100%; padding: calc(var(--u) * 1) calc(var(--u) * 1) 0; background: var(--cal); color: var(--noche); text-decoration: none; border-bottom: max(8px, calc(var(--u) * 0.7)) solid var(--mandarina); }
+.pais-banda .pais-diario { color: var(--noche); }
+.pais-diario > p:first-child { display: flex; justify-content: space-between; margin: 0; font: 500 max(11px, calc(var(--u) * 0.9))/1.4 var(--f-mono); text-transform: uppercase; }
+.pais-diario .cab { margin: calc(var(--u) * 0.5) 0; padding-bottom: calc(var(--u) * 0.4); border-bottom: 2px solid var(--noche); text-align: center; font: 900 max(18px, calc(var(--u) * 1.7))/1.2 var(--f-serif); text-transform: uppercase; }
+.pais-diario h3 { margin: 0 0 calc(var(--u) * 0.8); font: 900 max(16px, calc(var(--u) * 1.35))/1.2 var(--f-serif); }
+.pais-diario .img { display: grid; place-items: center; height: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 0.8); font: 500 max(11px, calc(var(--u) * 0.9))/1 var(--f-mono); color: var(--cal); background: var(--mar); }
+.pais-diario .txt { margin: 0 0 calc(var(--u) * 1); font: 400 max(13px, calc(var(--u) * 1.05))/1.4 var(--f-serif); }
+.pais-banda .pais-diario:hover, .pais-banda .pais-diario:focus-visible { background: var(--hover); color: var(--cal); }
+
+/* Noticias por década: círculos que abren la línea de tiempo en esa década */
+.pais-banda--decadas { background: var(--sec-tiempo); }
+.pais-circulos { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(var(--u) * 1.4) calc(var(--u) * 2.4); list-style: none; margin: 0; padding: 0 0 calc(var(--u) * 3); }
+.pais-circulos li:nth-child(4n+1) { margin-top: calc(var(--u) * 2.2); }
+.pais-circulos li:nth-child(4n+2) { margin-top: 0; }
+.pais-circulos li:nth-child(4n+3) { margin-top: calc(var(--u) * 3.2); }
+.pais-circulos li:nth-child(4n) { margin-top: calc(var(--u) * 1.2); }
+.pais-banda .pais-decada { display: grid; place-items: center; width: calc(var(--u) * 7.6); height: calc(var(--u) * 7.6); min-width: 72px; min-height: 72px; border-radius: 50%; background: var(--cal); color: var(--noche); text-decoration: none; font: 500 max(18px, calc(var(--u) * 1.7))/1 var(--f-display); transition: background-color 0.2s, color 0.2s; }
+.pais-banda .pais-decada:hover, .pais-banda .pais-decada:focus-visible { background: var(--hover); color: var(--cal); }
+
+.pais-registro { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: calc(var(--u) * 1.2) calc(var(--u) * 2.2); background: var(--noche); color: var(--cal); font: 500 max(12px, calc(var(--u) * 0.95))/1.5 var(--f-mono); }
+.pais-registro p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .pais-decada { transition: none; } }
+@media (max-width: 800px) {
+  .pais-cols { grid-template-columns: 1fr; }
+  .pais-izq { order: 2; }
+  .pais-mapa { height: 40vw; margin-left: 0; }
+  .pais-lista, .pais-banda { padding: 32px var(--gutter); }
+  .pais-datos, .pais-tarjetas, .pais-diarios { grid-template-columns: 1fr 1fr; }
+  .pais-productos { grid-template-columns: 1fr 1fr; }
+  .pais-decada { width: 80px; height: 80px; }
+}
+@media (max-width: 480px) { .pais-datos, .pais-tarjetas, .pais-diarios { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   15 · ESTADOS DE ERROR Y ALTERNATIVAS (404, mapa que no carga) — ver proyecto/SEGURIDAD.md (sección 8)
+   ========================================================================== */
+.mapa-alternativa { margin: 0; padding: 12px var(--gutter); background: var(--barro); color: var(--cal); font: 500 15px/1.4 var(--f-display); }
+.mapa-alternativa a { color: var(--cal); text-decoration: underline; }
+.mapa-alternativa a:hover, .mapa-alternativa a:focus-visible { color: var(--hover); }
+.error-main { max-width: 760px; margin: 0 auto; padding: 96px var(--gutter) 120px; color: var(--cal); }
+.error-main h1 { margin: 0 0 16px; font: 800 clamp(36px, 6vw, 64px)/1.05 var(--f-display); }
+.error-main p { margin: 0 0 16px; font: 400 20px/1.5 var(--f-serif); }
+.error-main a { color: var(--cal); text-decoration: underline; text-underline-offset: 4px; }
+.error-main a:hover, .error-main a:focus-visible { color: var(--hover); }
+
+/* ==========================================================================
+   16 · VIEWER (visor interno, fuera del repo) — herramienta interna para recorrer las páginas
+   ========================================================================== */
+.vw { display: flex; flex-direction: column; height: 100vh; margin: 0; background: var(--noche); color: var(--cal); }
+.vw-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 10px 20px; background: var(--barro); border-bottom: 1px solid var(--cal); }
+.vw-titulo { margin: 0; font: 800 16px/1.2 var(--f-display); }
+.vw-titulo span { margin-left: 8px; font: 500 13px/1 var(--f-mono); }
+.vw-anchos { display: flex; gap: 8px; margin-left: auto; }
+.vw-anchos label { padding: 8px 14px; border: 1px solid var(--cal); cursor: pointer; font: 500 14px/1 var(--f-display); }
+.vw-anchos label:hover { background: var(--hover); border-color: var(--hover); color: var(--cal); }
+#vw-d:checked ~ .vw-barra label[for="vw-d"], #vw-t:checked ~ .vw-barra label[for="vw-t"], #vw-m:checked ~ .vw-barra label[for="vw-m"] { background: var(--cal); color: var(--noche); }
+#vw-d:focus-visible ~ .vw-barra label[for="vw-d"], #vw-t:focus-visible ~ .vw-barra label[for="vw-t"], #vw-m:focus-visible ~ .vw-barra label[for="vw-m"] { outline: 3px solid var(--maiz); outline-offset: 2px; }
+.vw-salir { color: var(--cal); font: 500 14px/1 var(--f-display); text-decoration: underline; text-underline-offset: 4px; }
+.vw-salir:hover, .vw-salir:focus-visible { color: var(--hover); }
+.vw-cuerpo { display: grid; grid-template-columns: 280px 1fr; flex: 1; min-height: 0; }
+.vw-lista { overflow-y: auto; padding: 12px 0 40px; background: var(--barro); border-right: 1px solid var(--cal); }
+.vw-grupo h2 { display: flex; justify-content: space-between; margin: 0; padding: 14px 20px 6px; font: 600 12px/1.2 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.vw-grupo ul { list-style: none; margin: 0; padding: 0; }
+.vw-grupo li { display: flex; align-items: stretch; }
+.vw-grupo li > a:first-child { flex: 1; padding: 8px 8px 8px 20px; color: var(--cal); text-decoration: none; font: 500 15px/1.3 var(--f-display); }
+.vw-ext { padding: 8px 16px; color: var(--cal); text-decoration: none; font: 500 15px/1.3 var(--f-mono); }
+.vw-grupo a:hover, .vw-grupo a:focus-visible { background: var(--hover); color: var(--cal); }
+.vw-escena { display: flex; justify-content: center; min-width: 0; overflow: auto; background: var(--noche); }
+.vw-marco { width: 100%; height: 100%; border: 0; background: var(--barro); }
+#vw-t:checked ~ .vw-cuerpo .vw-marco { width: 820px; flex: none; border-inline: 1px solid var(--cal); }
+#vw-m:checked ~ .vw-cuerpo .vw-marco { width: 390px; flex: none; border-inline: 1px solid var(--cal); }
+@media (max-width: 800px) {
+  .vw { height: auto; min-height: 100vh; }
+  .vw-cuerpo { grid-template-columns: 1fr; }
+  .vw-lista { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--cal); }
+  .vw-marco { height: 80vh; }
+}
+
+
+/* ==========================================================================
+   17 · VELO DE SECTOR AL 35 % + BARRA CON COLOR DE SECCIÓN + HOVER GRANATE
+   ========================================================================== */
+/* Al pasar el mouse, enfocar o tocar una foto (galería, empresas) o una portada (políticas) aparece un
+   velo del color del sector al 35 %: maíz (galería), lavanda (empresas), mandarina (políticas). */
+.producto, .empresa { position: relative; }
+.producto .galeria-nombre, .empresa .galeria-nombre { padding: 8%; }
+.producto .galeria-titulo, .empresa .galeria-titulo { font-size: clamp(13px, 1.5vw, 20px); }
+.producto .galeria-industria, .empresa .galeria-industria { font-size: clamp(11px, 1vw, 13px); }
+.producto:hover .galeria-nombre, .producto:focus-visible .galeria-nombre,
+.empresa:hover .galeria-nombre, .empresa:focus-visible .galeria-nombre { opacity: 1; }
+.producto:hover .galeria-titulo, .producto:focus-visible .galeria-titulo,
+.empresa:hover .galeria-titulo, .empresa:focus-visible .galeria-titulo { text-decoration-line: underline; }
+.galeria-nombre--empresa { background: var(--velo-lavanda); }
+
+/* Políticas: velo mandarina sobre la portada y titular subrayado */
+.diario { position: relative; }
+.diario::after { content: ""; position: absolute; inset: 0; background: var(--velo-mandarina); opacity: 0; transition: opacity 0.3s linear; pointer-events: none; }
+.politica:hover .diario::after, .politica:focus-visible .diario::after { opacity: 1; }
+.politica:hover .diario-titular, .politica:focus-visible .diario-titular { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .diario::after { transition: none; } }
+
+/* Barra fija: cada sección toma su color de paleta al activarse y cuando es la página actual.
+   Galería = maíz, Línea de tiempo = mar, Mapa interactivo = ladrillo. */
+.ms-nav a[href^="galeria"]:hover, .ms-nav a[href^="galeria"]:focus-visible, .ms-nav a[href^="galeria"][aria-current="page"] { color: var(--sec-galeria); }
+.ms-nav a[href^="lineadetiempo"]:hover, .ms-nav a[href^="lineadetiempo"]:focus-visible, .ms-nav a[href^="lineadetiempo"][aria-current="page"] { color: var(--sec-tiempo); }
+.ms-nav a[href$="mapainteractivo.html"]:hover, .ms-nav a[href$="mapainteractivo.html"]:focus-visible, .ms-nav a[href$="mapainteractivo.html"][aria-current="page"],
+.ms-nav a[href="#mapa"]:hover, .ms-nav a[href="#mapa"]:focus-visible { color: var(--sec-mapa); }
+
+/* Lista de diseñadores del país (fondo granate): el hover granate se invierte para que se vea */
+.pais-lista--disenadores summary:hover, .pais-lista--disenadores summary:focus-visible,
+.pais-lista--disenadores a:hover, .pais-lista--disenadores a:focus-visible { background: var(--cal); color: var(--hover); }
+
+/* Home: la interacción de color es granate al 100 % */
+.sec-ver:hover, .sec-ver:focus-visible { color: var(--hover); text-decoration-color: var(--hover); }
+.ms-inicio:hover, .ms-inicio:focus-visible { color: var(--hover); }
+
+/* ==========================================================================
+   18 · FICHAS AGRUPADAS (fichas-paises / -productos / -empresas / -disenadores .html)
+   Cada <article class="ficha" id="<slug>"> es una subpágina: se ve la que coincide con la
+   URL (fichas-paises.html#chile). Sin ancla, se ve la primera. Sin JavaScript: solo :target.
+   Para sumar una ficha: agregar otro <article> con su id dentro del <main> del grupo.
+   ========================================================================== */
+.ficha-main--grupo > .ficha:not(:target):not(:first-of-type) { display: none; }
+.ficha-main--grupo:has(> .ficha:target) > .ficha:first-of-type:not(:target) { display: none; }

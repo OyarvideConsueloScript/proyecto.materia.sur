@@ -1,0 +1,3121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Seguridad (ver proyecto/SEGURIDAD.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#3A2216">
+  <title>Países — fichas — Materia Sur</title>
+  <meta name="description" content="Fichas de países: estado del diseño y la producción, diseñadores, empresas, productos emblemáticos y acontecimientos por década.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Serif+4:ital,wght@0,400;0,600;0,900;1,400;1,600&amp;display=swap">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+<!-- ==========================================================================
+  BARRA SUPERIOR FIJA — pegar igual en TODAS las páginas (index.html, galeria.html, etc.)
+  Solo HTML + CSS. Estilos: stylesheet.css, bloque 02.
+  Marcar la página actual con aria-current="page" en su enlace (en las fichas de producto, "Galería";
+  en las de empresa y diseñador no se marca ninguno: cuelgan de secciones del home).
+  ========================================================================== -->
+  <header id="masthead" class="ms-barra">
+    <div class="ms-barra-inner">
+      <a class="ms-inicio" href="index.html" aria-label="Ir al inicio">
+        <svg class="ms-icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="ms-nombre">Materia Sur</p>
+
+      <!-- Menú móvil: casilla oculta + label (van antes de la navegación) -->
+      <input type="checkbox" id="menu-check" class="screen-reader-text">
+      <label class="ms-menu-toggle" for="menu-check">Menú</label>
+
+      <nav class="ms-nav" aria-label="Secciones">
+        <ul>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+          <li><a href="mapainteractivo.html">Mapa interactivo</a></li>
+        </ul>
+      </nav>
+
+      <!-- Buscador: lupa que despliega el campo de escritura (details/summary) -->
+      <details class="ms-buscar">
+        <summary aria-label="Buscar"><svg class="ms-icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <form role="search" action="index.html" method="get">
+          <label class="screen-reader-text" for="s">Buscar</label>
+          <input id="s" type="search" name="s" placeholder="Buscar…" minlength="2" maxlength="80" autocomplete="off" spellcheck="false">
+        </form>
+      </details>
+    </div>
+  </header>
+
+  <main id="contenido" class="ficha-main ficha-main--grupo">
+    <article class="ficha ficha--pais" id="argentina" data-slug="argentina">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/argentina.svg" width="616" height="759" alt="Mapa de América Latina con Argentina resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:9">Argentina</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-argentina">
+            <h2 id="citas-argentina">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li><a href="fichaempresas.html#ypf">YPF</a></li>
+          <li><a href="fichaempresas.html#siam-di-tella">SIAM Di Tella</a></li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-argentina">
+            <h2 id="estado-argentina">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-argentina">
+            <h2 id="datos-argentina">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>2</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-argentina">
+            <h2 id="emb-argentina">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><a class="pais-tarjeta pais-tarjeta--empresa" href="fichaempresas.html#ypf"><small>Empresa</small><strong>YPF</strong><span>[AÑO] – [AÑO]</span></a></li>
+          <li><a class="pais-tarjeta pais-tarjeta--empresa" href="fichaempresas.html#siam-di-tella"><small>Empresa</small><strong>SIAM Di Tella</strong><span>[AÑO] – [AÑO]</span></a></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-argentina">
+            <h2 id="prod-argentina">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Argentina →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-argentina">
+            <h2 id="acon-argentina">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=ley-19640-argentina"><p><span>Argentina</span><span>1972</span></p><p class="cab">Materia Sur</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3><p class="txt">Régimen de promoción que llevó a Tierra del Fuego el ensamblado de productos electrónicos.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-argentina">
+            <h2 id="dec-argentina">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Argentina</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="bolivia" data-slug="bolivia">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/bolivia.svg" width="616" height="759" alt="Mapa de América Latina con Bolivia resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:7">Bolivia</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: [IDIOMA]
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-bolivia">
+            <h2 id="citas-bolivia">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-bolivia">
+            <h2 id="estado-bolivia">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-bolivia">
+            <h2 id="datos-bolivia">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-bolivia">
+            <h2 id="emb-bolivia">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-bolivia">
+            <h2 id="prod-bolivia">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Bolivia →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-bolivia">
+            <h2 id="acon-bolivia">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-bolivia">
+            <h2 id="dec-bolivia">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Bolivia</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="brasil" data-slug="brasil">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/brasil.svg" width="616" height="759" alt="Mapa de América Latina con Brasil resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:6">Brasil</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Portugués
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure><img src="img/paises/brasil-01.jpg" width="766" height="426" alt="Cerro cubierto de selva bajo un cielo nublado."></figure>
+        <figure><img src="img/paises/brasil-02.jpg" width="685" height="426" alt="Puente atirantado y edificios altos junto a una autopista y un río."></figure>
+        <figure><img src="img/paises/brasil-03.jpg" width="1467" height="610" alt="Ladera densamente construida con casas de ladrillo a la vista, con montañas al fondo."></figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-brasil">
+            <h2 id="citas-brasil">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li><a href="fichaempresas.html#unilabor">Unilabor</a></li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li><a href="fichas-disenadores.html#joaquim-tenreiro">Joaquim Tenreiro</a></li>
+          <li><a href="fichas-disenadores.html#geraldo-de-barros">Geraldo de Barros</a></li>
+          <li><a href="fichas-disenadores.html#lina-bo-bardi">Lina Bo Bardi</a></li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-brasil">
+            <h2 id="estado-brasil">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-brasil">
+            <h2 id="datos-brasil">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>4</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-brasil">
+            <h2 id="emb-brasil">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><a class="pais-tarjeta pais-tarjeta--disenador" href="fichas-disenadores.html#joaquim-tenreiro"><small>Diseñador/a</small><strong>Joaquim Tenreiro</strong><span>[AÑO] – [AÑO]</span></a></li>
+          <li><a class="pais-tarjeta pais-tarjeta--empresa" href="fichaempresas.html#unilabor"><small>Empresa</small><strong>Unilabor</strong><span>[AÑO] – [AÑO]</span></a></li>
+          <li><a class="pais-tarjeta pais-tarjeta--disenador" href="fichas-disenadores.html#geraldo-de-barros"><small>Diseñador/a</small><strong>Geraldo de Barros</strong><span>[AÑO] – [AÑO]</span></a></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-brasil">
+            <h2 id="prod-brasil">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><a class="pais-producto" href="fichas-productos.html#cadeira-tres-pes"><figure><img src="img/galeria/cadeira-tres-pes.jpg" alt="Poltrona baja de madera laminada en franjas de tonos claros y oscuros, con respaldo alto y tres patas cónicas." loading="lazy"></figure><strong>Cadeira de Três Pés</strong><span>MS-0001 · 1947</span></a></li>
+          <li><a class="pais-producto" href="fichas-productos.html#chaise-longue-balanco"><figure><img src="img/galeria/chaise-longue-balanco.webp" alt="Chaise longue con base curva de madera oscura que permite balancearse, y paneles de rejilla de paja, uno de ellos levantado como respaldo." loading="lazy"></figure><strong>Chaise longue de balanço</strong><span>MS-0002 · c. 1947</span></a></li>
+          <li><a class="pais-producto" href="fichas-productos.html#banco-de-telefone"><figure><img src="img/galeria/banco-de-telefone.jpg" alt="Banco bajo con estructura de varilla metálica negra, un cajón blanco y negro con tirador dorado, asiento tapizado bordó y estante de varillas." loading="lazy"></figure><strong>Banco de teléfono</strong><span>MS-0003 · 1956</span></a></li>
+          <li><a class="pais-producto" href="fichas-productos.html#bowl-chair"><figure><img src="img/galeria/bowl-chair.jpg" alt="Sillón semiesférico tapizado en cuero negro, con almohadones, apoyado sobre un aro de varilla de acero y cuatro patas finas; detrás, una fotografía en blanco y negro de una mujer de pie que lee." loading="lazy"></figure><strong>Bowl Chair</strong><span>MS-0008 · 1951</span></a></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Brasil →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-brasil">
+            <h2 id="acon-brasil">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=plano-de-metas-brasil"><p><span>Brasil</span><span>1956</span></p><p class="cab">Materia Sur</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3><p class="txt">Programa de gobierno de Juscelino Kubitschek que impulsó la industria automotriz y la de bienes de capital.</p></a></li>
+          <li><a class="pais-diario" href="politicas.html?p=zona-franca-manaus-brasil"><p><span>Brasil</span><span>1967</span></p><p class="cab">Materia Sur</p><h3>Zona Franca de Manaus: la industria llega a la Amazonía</h3><p class="txt">Área de incentivos fiscales creada para instalar un polo industrial en plena selva amazónica.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-brasil">
+            <h2 id="dec-brasil">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Brasil</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="chile" data-slug="chile">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/chile.svg" width="616" height="759" alt="Mapa de América Latina con Chile resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:5">Chile</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-chile">
+            <h2 id="citas-chile">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-chile">
+            <h2 id="estado-chile">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-chile">
+            <h2 id="datos-chile">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-chile">
+            <h2 id="emb-chile">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-chile">
+            <h2 id="prod-chile">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Chile →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-chile">
+            <h2 id="acon-chile">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=corfo-chile"><p><span>Chile</span><span>1939</span></p><p class="cab">Materia Sur</p><h3>Se crea la CORFO para fomentar la producción nacional</h3><p class="txt">La Corporación de Fomento de la Producción financió y puso en marcha industrias estratégicas.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-chile">
+            <h2 id="dec-chile">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Chile</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="colombia" data-slug="colombia">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/colombia.svg" width="616" height="759" alt="Mapa de América Latina con Colombia resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:8">Colombia</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-colombia">
+            <h2 id="citas-colombia">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-colombia">
+            <h2 id="estado-colombia">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-colombia">
+            <h2 id="datos-colombia">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-colombia">
+            <h2 id="emb-colombia">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-colombia">
+            <h2 id="prod-colombia">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Colombia →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-colombia">
+            <h2 id="acon-colombia">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=plan-vallejo-colombia"><p><span>Colombia</span><span>1967</span></p><p class="cab">Materia Sur</p><h3>Plan Vallejo: insumos sin aranceles para exportar</h3><p class="txt">Régimen que exime de aranceles las importaciones destinadas a producir para la exportación.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-colombia">
+            <h2 id="dec-colombia">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Colombia</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="costa-rica" data-slug="costa-rica">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/costa-rica.svg" width="616" height="759" alt="Mapa de América Latina con Costa Rica resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:5">Costa Rica</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-costa-rica">
+            <h2 id="citas-costa-rica">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-costa-rica">
+            <h2 id="estado-costa-rica">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-costa-rica">
+            <h2 id="datos-costa-rica">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-costa-rica">
+            <h2 id="emb-costa-rica">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-costa-rica">
+            <h2 id="prod-costa-rica">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Costa Rica →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-costa-rica">
+            <h2 id="acon-costa-rica">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-costa-rica">
+            <h2 id="dec-costa-rica">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Costa Rica</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="cuba" data-slug="cuba">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/cuba.svg" width="616" height="759" alt="Mapa de América Latina con Cuba resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:4">Cuba</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-cuba">
+            <h2 id="citas-cuba">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li><a href="fichas-disenadores.html#clara-porset">Clara Porset</a></li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-cuba">
+            <h2 id="estado-cuba">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-cuba">
+            <h2 id="datos-cuba">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>1</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-cuba">
+            <h2 id="emb-cuba">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><a class="pais-tarjeta pais-tarjeta--disenador" href="fichas-disenadores.html#clara-porset"><small>Diseñador/a</small><strong>Clara Porset</strong><span>[AÑO] – [AÑO]</span></a></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-cuba">
+            <h2 id="prod-cuba">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Cuba →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-cuba">
+            <h2 id="acon-cuba">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-cuba">
+            <h2 id="dec-cuba">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Cuba</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="ecuador" data-slug="ecuador">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/ecuador.svg" width="616" height="759" alt="Mapa de América Latina con Ecuador resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:7">Ecuador</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-ecuador">
+            <h2 id="citas-ecuador">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-ecuador">
+            <h2 id="estado-ecuador">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-ecuador">
+            <h2 id="datos-ecuador">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-ecuador">
+            <h2 id="emb-ecuador">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-ecuador">
+            <h2 id="prod-ecuador">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Ecuador →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-ecuador">
+            <h2 id="acon-ecuador">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-ecuador">
+            <h2 id="dec-ecuador">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Ecuador</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="el-salvador" data-slug="el-salvador">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/el-salvador.svg" width="616" height="759" alt="Mapa de América Latina con El Salvador resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:8">El Salvador</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-el-salvador">
+            <h2 id="citas-el-salvador">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-el-salvador">
+            <h2 id="estado-el-salvador">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-el-salvador">
+            <h2 id="datos-el-salvador">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-el-salvador">
+            <h2 id="emb-el-salvador">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-el-salvador">
+            <h2 id="prod-el-salvador">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de El Salvador →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-el-salvador">
+            <h2 id="acon-el-salvador">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-el-salvador">
+            <h2 id="dec-el-salvador">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · El Salvador</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="guatemala" data-slug="guatemala">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/guatemala.svg" width="616" height="759" alt="Mapa de América Latina con Guatemala resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:9">Guatemala</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: [IDIOMA]
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-guatemala">
+            <h2 id="citas-guatemala">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-guatemala">
+            <h2 id="estado-guatemala">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-guatemala">
+            <h2 id="datos-guatemala">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-guatemala">
+            <h2 id="emb-guatemala">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-guatemala">
+            <h2 id="prod-guatemala">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Guatemala →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-guatemala">
+            <h2 id="acon-guatemala">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-guatemala">
+            <h2 id="dec-guatemala">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Guatemala</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="haiti" data-slug="haiti">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/haiti.svg" width="616" height="759" alt="Mapa de América Latina con Haití resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:5">Haití</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: [IDIOMA]
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-haiti">
+            <h2 id="citas-haiti">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-haiti">
+            <h2 id="estado-haiti">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-haiti">
+            <h2 id="datos-haiti">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-haiti">
+            <h2 id="emb-haiti">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-haiti">
+            <h2 id="prod-haiti">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Haití →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-haiti">
+            <h2 id="acon-haiti">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-haiti">
+            <h2 id="dec-haiti">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Haití</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="honduras" data-slug="honduras">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/honduras.svg" width="616" height="759" alt="Mapa de América Latina con Honduras resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:8">Honduras</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-honduras">
+            <h2 id="citas-honduras">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-honduras">
+            <h2 id="estado-honduras">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-honduras">
+            <h2 id="datos-honduras">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-honduras">
+            <h2 id="emb-honduras">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-honduras">
+            <h2 id="prod-honduras">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Honduras →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-honduras">
+            <h2 id="acon-honduras">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-honduras">
+            <h2 id="dec-honduras">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Honduras</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="mexico" data-slug="mexico">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/mexico.svg" width="616" height="759" alt="Mapa de América Latina con México resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:6">México</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-mexico">
+            <h2 id="citas-mexico">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li><a href="fichas-disenadores.html#clara-porset">Clara Porset</a></li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-mexico">
+            <h2 id="estado-mexico">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-mexico">
+            <h2 id="datos-mexico">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>1</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-mexico">
+            <h2 id="emb-mexico">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><a class="pais-tarjeta pais-tarjeta--disenador" href="fichas-disenadores.html#clara-porset"><small>Diseñador/a</small><strong>Clara Porset</strong><span>[AÑO] – [AÑO]</span></a></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-mexico">
+            <h2 id="prod-mexico">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><a class="pais-producto" href="fichas-productos.html#porset-chaise"><figure><img src="img/galeria/porset-chaise.jpg" alt="Sillón de cuerda trenzada sobre estructura de varilla negra." loading="lazy"></figure><strong>Porset Chaise</strong><span>MS-0010 · [AÑO DEL ORIGINAL]</span></a></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de México →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-mexico">
+            <h2 id="acon-mexico">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=industrializacion-fronteriza-mexico"><p><span>México</span><span>1965</span></p><p class="cab">Materia Sur</p><h3>Nace el Programa de Industrialización Fronteriza</h3><p class="txt">Permitió instalar plantas de ensamblado en la frontera norte, base del sistema maquilador.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-mexico">
+            <h2 id="dec-mexico">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · México</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="nicaragua" data-slug="nicaragua">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/nicaragua.svg" width="616" height="759" alt="Mapa de América Latina con Nicaragua resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:9">Nicaragua</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-nicaragua">
+            <h2 id="citas-nicaragua">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-nicaragua">
+            <h2 id="estado-nicaragua">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-nicaragua">
+            <h2 id="datos-nicaragua">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-nicaragua">
+            <h2 id="emb-nicaragua">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-nicaragua">
+            <h2 id="prod-nicaragua">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Nicaragua →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-nicaragua">
+            <h2 id="acon-nicaragua">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-nicaragua">
+            <h2 id="dec-nicaragua">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Nicaragua</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="panama" data-slug="panama">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/panama.svg" width="616" height="759" alt="Mapa de América Latina con Panamá resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:6">Panamá</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-panama">
+            <h2 id="citas-panama">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-panama">
+            <h2 id="estado-panama">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-panama">
+            <h2 id="datos-panama">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-panama">
+            <h2 id="emb-panama">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-panama">
+            <h2 id="prod-panama">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Panamá →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-panama">
+            <h2 id="acon-panama">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-panama">
+            <h2 id="dec-panama">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Panamá</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="paraguay" data-slug="paraguay">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/paraguay.svg" width="616" height="759" alt="Mapa de América Latina con Paraguay resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:8">Paraguay</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: [IDIOMA]
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-paraguay">
+            <h2 id="citas-paraguay">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-paraguay">
+            <h2 id="estado-paraguay">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-paraguay">
+            <h2 id="datos-paraguay">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-paraguay">
+            <h2 id="emb-paraguay">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-paraguay">
+            <h2 id="prod-paraguay">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Paraguay →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-paraguay">
+            <h2 id="acon-paraguay">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=ley-de-maquila-paraguay"><p><span>Paraguay</span><span>1997</span></p><p class="cab">Materia Sur</p><h3>Paraguay aprueba la Ley de Maquila</h3><p class="txt">Régimen que permite ensamblar y producir en el país para exportar, con un tributo único.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-paraguay">
+            <h2 id="dec-paraguay">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Paraguay</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="peru" data-slug="peru">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/peru.svg" width="616" height="759" alt="Mapa de América Latina con Perú resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:4">Perú</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: [IDIOMA]
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-peru">
+            <h2 id="citas-peru">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-peru">
+            <h2 id="estado-peru">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-peru">
+            <h2 id="datos-peru">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-peru">
+            <h2 id="emb-peru">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-peru">
+            <h2 id="prod-peru">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Perú →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-peru">
+            <h2 id="acon-peru">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=promocion-industrial-peru"><p><span>Perú</span><span>1959</span></p><p class="cab">Materia Sur</p><h3>Perú promueve su industria con beneficios tributarios</h3><p class="txt">Ley que otorgó beneficios impositivos para instalar y ampliar establecimientos industriales.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-peru">
+            <h2 id="dec-peru">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Perú</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="puerto-rico" data-slug="puerto-rico">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/puerto-rico.svg" width="616" height="759" alt="Mapa de América Latina con Puerto Rico resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:6">Puerto Rico</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: [IDIOMA]
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-puerto-rico">
+            <h2 id="citas-puerto-rico">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-puerto-rico">
+            <h2 id="estado-puerto-rico">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-puerto-rico">
+            <h2 id="datos-puerto-rico">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-puerto-rico">
+            <h2 id="emb-puerto-rico">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-puerto-rico">
+            <h2 id="prod-puerto-rico">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Puerto Rico →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-puerto-rico">
+            <h2 id="acon-puerto-rico">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-puerto-rico">
+            <h2 id="dec-puerto-rico">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Puerto Rico</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="republica-dominicana" data-slug="republica-dominicana">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/republica-dominicana.svg" width="616" height="759" alt="Mapa de América Latina con República Dominicana resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:10">República Dominicana</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-republica-dominicana">
+            <h2 id="citas-republica-dominicana">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-republica-dominicana">
+            <h2 id="estado-republica-dominicana">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-republica-dominicana">
+            <h2 id="datos-republica-dominicana">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-republica-dominicana">
+            <h2 id="emb-republica-dominicana">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-republica-dominicana">
+            <h2 id="prod-republica-dominicana">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de República Dominicana →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-republica-dominicana">
+            <h2 id="acon-republica-dominicana">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-republica-dominicana">
+            <h2 id="dec-republica-dominicana">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · República Dominicana</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="uruguay" data-slug="uruguay">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/uruguay.svg" width="616" height="759" alt="Mapa de América Latina con Uruguay resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:7">Uruguay</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-uruguay">
+            <h2 id="citas-uruguay">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-uruguay">
+            <h2 id="estado-uruguay">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-uruguay">
+            <h2 id="datos-uruguay">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-uruguay">
+            <h2 id="emb-uruguay">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-uruguay">
+            <h2 id="prod-uruguay">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Uruguay →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-uruguay">
+            <h2 id="acon-uruguay">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=promocion-industrial-uruguay"><p><span>Uruguay</span><span>1974</span></p><p class="cab">Materia Sur</p><h3>Uruguay lanza su ley de promoción industrial</h3><p class="txt">Régimen de incentivos y exoneraciones para proyectos industriales, con foco en la exportación.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-uruguay">
+            <h2 id="dec-uruguay">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Uruguay</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+
+    <article class="ficha ficha--pais" id="venezuela" data-slug="venezuela">
+
+      <!-- 1 · Portada: panel ladrillo con mapa, nombre y datos | mosaico de fotos -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="index.html#paises" aria-label="Volver a Países" title="Volver a Países">←</a></p>
+          <img class="pais-mapa" src="img/paises/venezuela.svg" width="616" height="759" alt="Mapa de América Latina con Venezuela resaltado">
+          <div>
+            <h1 class="ficha-titulo" style="--n:9">Venezuela</h1>
+            <p class="ficha-meta">
+          Habitantes: [000.000.000]<br>
+          Idioma: Español
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--pais">
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+        <figure class="ph" aria-hidden="true">[FOTO]</figure>
+      </div>
+      </header>
+
+      <div class="pais-cols">
+        <!-- Columna izquierda -->
+        <div class="pais-izq">
+          <aside class="ficha-citas" aria-labelledby="citas-venezuela">
+            <h2 id="citas-venezuela">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve sobre el diseño o la industria del país.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>2</sup></p>
+          <blockquote><p>«[Otro fragmento relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="index.html#politicas">Políticas públicas del país</a></li>
+            <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Archivo, museo o biblioteca]</a></li>
+            <li><a href="#">[Artículo o investigación]</a></li>
+            <li><a href="#">[Libro o catálogo]</a></li>
+          </ul>
+        </div>
+          </aside>
+
+          <!-- Listados desplegables, enlazados a las fichas -->
+          <details class="pais-lista pais-lista--empresas" open>
+            <summary>Empresas</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+          <details class="pais-lista pais-lista--disenadores" open>
+            <summary>Diseñadores/as</summary>
+            <ul>
+          <li class="vacio">[Aún no hay fichas cargadas]</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="pais-der">
+          <section class="pais-banda pais-banda--estado" aria-labelledby="estado-venezuela">
+            <h2 id="estado-venezuela">Estado actual</h2>
+            <p>[Texto editorial sobre la situación actual del diseño y la producción en el país: industrias activas, políticas vigentes, desafíos y cambios recientes.]</p>
+            <p>[Segundo párrafo. Indicar fecha de actualización y fuentes.]</p>
+            <p class="pais-sello">Actualizado: [MES AÑO] · Autoría: [NOMBRE]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--datos" aria-labelledby="datos-venezuela">
+            <h2 id="datos-venezuela">Datos relevantes</h2>
+            <dl class="pais-datos">
+              <div><dt>[000]</dt><dd>[Población]</dd></div>
+              <div><dt>[000]</dt><dd>[Industria en el PIB, %]</dd></div>
+              <div><dt>[AAAA]</dt><dd>[Primera política industrial]</dd></div>
+              <div><dt>[000]</dt><dd>Empresas y diseñadores en el archivo</dd></div>
+            </dl>
+            <p class="pais-fuente">Fuente de los datos: [ORGANISMO, AÑO]</p>
+          </section>
+
+          <section class="pais-banda pais-banda--emblemas" aria-labelledby="emb-venezuela">
+            <h2 id="emb-venezuela">Diseñadores y empresas emblemáticos</h2>
+            <ul class="pais-tarjetas">
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--empresa"><small>Empresa</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+          <li><div class="pais-tarjeta pais-tarjeta--disenador"><small>Diseñador/a</small><strong>[Nombre]</strong><span>[AÑO] – [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#empresas">Ver todos los diseñadores y empresas →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--productos" aria-labelledby="prod-venezuela">
+            <h2 id="prod-venezuela">Productos emblemáticos</h2>
+            <ul class="pais-productos">
+          <li><div class="pais-producto"><figure><span class="ph ph--maiz" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--mar" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--cal" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+          <li><div class="pais-producto"><figure><span class="ph ph--granate" aria-hidden="true">[FOTO]</span></figure><strong>[Producto]</strong><span>MS-0000 · [AÑO]</span></div></li>
+            </ul>
+            <a class="pais-mas" href="galeria.html">Ver la galería de Venezuela →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--acontecimientos" aria-labelledby="acon-venezuela">
+            <h2 id="acon-venezuela">Acontecimientos</h2>
+            <ul class="pais-diarios">
+          <li><a class="pais-diario" href="politicas.html?p=cvf-venezuela"><p><span>Venezuela</span><span>1946</span></p><p class="cab">Materia Sur</p><h3>Nace la Corporación Venezolana de Fomento</h3><p class="txt">Organismo estatal creado para financiar y promover el desarrollo de la industria nacional.</p></a></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+          <li><div class="pais-diario"><p><span>[PAÍS]</span><span>[AÑO]</span></p><p class="cab">[Cabecera]</p><h3>[Titular del acontecimiento]</h3><div class="img" aria-hidden="true">[IMAGEN]</div><p class="txt">[Bajada breve de la nota.]</p></div></li>
+            </ul>
+            <a class="pais-mas" href="index.html#politicas">Ver todos los acontecimientos →</a>
+          </section>
+
+          <section class="pais-banda pais-banda--decadas" aria-labelledby="dec-venezuela">
+            <h2 id="dec-venezuela">Noticias por década</h2>
+            <ul class="pais-circulos">
+          <li><a class="pais-decada" href="lineadetiempo.html#1930" aria-label="Línea de tiempo, década de 1930">1930</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1940" aria-label="Línea de tiempo, década de 1940">1940</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1950" aria-label="Línea de tiempo, década de 1950">1950</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1960" aria-label="Línea de tiempo, década de 1960">1960</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1970" aria-label="Línea de tiempo, década de 1970">1970</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1980" aria-label="Línea de tiempo, década de 1980">1980</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#1990" aria-label="Línea de tiempo, década de 1990">1990</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2000" aria-label="Línea de tiempo, década de 2000">2000</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2010" aria-label="Línea de tiempo, década de 2010">2010</a></li>
+          <li><a class="pais-decada" href="lineadetiempo.html#2020" aria-label="Línea de tiempo, década de 2020">2020</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="pais-registro">
+        <p>Materia Sur · Venezuela</p>
+        <p>Fuentes y licencias: [DATOS]</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="ms-pie">
+    <div class="ms-pie-inner">
+      <div>
+        <h2 class="ms-pie-titulo">Contacto</h2>
+        <p class="ms-pie-texto"><a href="mailto:soporte.materiasur@gmail.com">soporte.materiasur@gmail.com</a></p>
+      </div>
+      <div>
+        <h2 class="ms-pie-titulo">Legales</h2>
+        <p class="ms-pie-texto">Información legal</p>
+      </div>
+    </div>
+    <p class="ms-pie-copy">© 2026 Materia Sur.</p>
+  </footer>
+</body>
+</html>

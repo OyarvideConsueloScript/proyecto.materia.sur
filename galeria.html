@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Seguridad (ver proyecto/SEGURIDAD.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#3A2216">
+  <title>Galería — Materia Sur</title>
+  <meta name="description" content="Galería de productos industriales de Latinoamérica: cada imagen lleva a su ficha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Montserrat:wght@500&display=swap">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body class="pagina-galeria">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+<!-- ==========================================================================
+  BARRA SUPERIOR FIJA — pegar igual en TODAS las páginas (index.html, galeria.html, etc.)
+  Solo HTML + CSS. Estilos: seccion-02b-cabecera-fija.css.
+  Marcar la página actual con aria-current="page" en su enlace:
+    · index.html → botón de casa   · lineadetiempo.html → "Línea de tiempo"   · etc.
+  El botón de casa va a index.html; "Línea de tiempo" va a lineadetiempo.html.
+  ========================================================================== -->
+  <header id="masthead" class="ms-barra">
+    <div class="ms-barra-inner">
+      <a class="ms-inicio" href="index.html" aria-label="Ir al inicio">
+        <svg class="ms-icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="ms-nombre">Materia Sur</p>
+
+      <!-- Menú móvil: casilla oculta + label (van antes de la navegación) -->
+      <input type="checkbox" id="menu-check" class="screen-reader-text">
+      <label class="ms-menu-toggle" for="menu-check">Menú</label>
+
+      <nav class="ms-nav" aria-label="Secciones">
+        <ul>
+          <li><a href="galeria.html" aria-current="page">Galería</a></li>
+          <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+          <li><a href="mapainteractivo.html">Mapa interactivo</a></li>
+        </ul>
+      </nav>
+
+      <!-- Buscador: lupa que despliega el campo de escritura (details/summary) -->
+      <details class="ms-buscar">
+        <summary aria-label="Buscar"><svg class="ms-icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <form role="search" action="index.html" method="get">
+          <label class="screen-reader-text" for="s">Buscar</label>
+          <input id="s" type="search" name="s" placeholder="Buscar…" minlength="2" maxlength="80" autocomplete="off" spellcheck="false">
+        </form>
+      </details>
+    </div>
+  </header>
+
+  <main id="contenido" class="galeria-main">
+    <header class="galeria-cabecera">
+      <h1>Galería</h1>
+      <p class="galeria-intro">Explorá los productos por imagen. Cada foto abre la ficha con el país, el diseñador y los datos generales de la pieza.</p>
+    </header>
+
+    <!-- Una foto = una ficha. Al pasar el mouse (o con el foco del teclado) aparece el nombre del producto. -->
+    <ul class="galeria-grid">
+      <li class="galeria-item" data-slug="cadeira-tres-pes" data-pais="BR" data-categoria="mobiliario" data-decada="1940">
+        <a class="galeria-link" href="fichas-productos.html#cadeira-tres-pes">
+          <img src="img/galeria/cadeira-tres-pes.jpg" width="1400" height="1400" alt="Poltrona baja de madera laminada en franjas de tonos claros y oscuros, con respaldo alto y tres patas cónicas." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Cadeira de Três Pés</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="chaise-longue-balanco" data-pais="BR" data-categoria="mobiliario" data-decada="1940">
+        <a class="galeria-link" href="fichas-productos.html#chaise-longue-balanco">
+          <img src="img/galeria/chaise-longue-balanco.webp" width="1400" height="935" alt="Chaise longue con base curva de madera oscura que permite balancearse, y paneles de rejilla de paja, uno de ellos levantado como respaldo." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Chaise longue de balanço</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="banco-de-telefone" data-pais="BR" data-categoria="mobiliario" data-decada="1950">
+        <a class="galeria-link" href="fichas-productos.html#banco-de-telefone">
+          <img src="img/galeria/banco-de-telefone.jpg" width="600" height="400" alt="Banco bajo con estructura de varilla metálica negra, un cajón blanco y negro con tirador dorado, asiento tapizado bordó y estante de varillas." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Banco de teléfono</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="escritorio-silla-unilabor" data-pais="BR" data-categoria="mobiliario" data-decada="1950">
+        <a class="galeria-link" href="fichas-productos.html#escritorio-silla-unilabor">
+          <img src="img/galeria/escritorio-silla-unilabor.webp" width="1400" height="1050" alt="Escritorio de tapa de madera oscura sobre estructura tubular negra con tres cajones blancos y remates de bronce, junto a una silla de varillas con asiento tapizado claro." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Escritorio con silla</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="estanteria-mf-710" data-pais="BR" data-categoria="mobiliario" data-decada="1950">
+        <a class="galeria-link" href="fichas-productos.html#estanteria-mf-710">
+          <img src="img/galeria/estanteria-mf-710.jpg" width="1024" height="681" alt="Estantería modular de estructura tubular negra con estantes de madera oscura, un módulo con puerta abatible, un nicho blanco, un bloque de cajones blancos, una puerta y un estante de varillas." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Estantería MF-710</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="cama-mf-2013" data-pais="BR" data-categoria="mobiliario" data-decada="1950">
+        <a class="galeria-link" href="fichas-productos.html#cama-mf-2013">
+          <img src="img/galeria/cama-mf-2013.webp" width="1400" height="1400" alt="Cama individual con cabecera ancha de madera oscura, mesa de luz con cajón suspendida de la cabecera, colchón gris y almohadón azul, sobre marco de madera y patas finas de metal negro." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Cama MF 2013</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="cadeira-mtf-600" data-pais="BR" data-categoria="mobiliario" data-decada="1960">
+        <a class="galeria-link" href="fichas-productos.html#cadeira-mtf-600">
+          <img src="img/galeria/cadeira-mtf-600.jpg" width="768" height="1152" alt="Dos sillas de estructura de varilla metálica pintada de color crema, con respaldo de barras verticales finas y asiento de paja trenzada." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Cadeira MTF 600</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="bowl-chair" data-pais="BR" data-categoria="mobiliario" data-decada="1950">
+        <a class="galeria-link" href="fichas-productos.html#bowl-chair">
+          <img src="img/galeria/bowl-chair.jpg" width="316" height="391" alt="Sillón semiesférico tapizado en cuero negro, con almohadones, apoyado sobre un aro de varilla de acero y cuatro patas finas; detrás, una fotografía en blanco y negro de una mujer de pie que lee." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Bowl Chair</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="sillas-jacaranda-cana" data-pais="BR" data-categoria="mobiliario">
+        <a class="galeria-link" href="fichas-productos.html#sillas-jacaranda-cana">
+          <img src="img/galeria/sillas-jacaranda-cana.jpg" width="600" height="400" alt="Seis sillas de comedor de estructura cuadrada de madera oscura con respaldo y asiento de rejilla de caña, dispuestas en arco." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Sillas de jacarandá y caña</span>
+            <span class="galeria-industria">Industria brasileña</span>
+          </span>
+        </a>
+      </li>
+      <li class="galeria-item" data-slug="porset-chaise" data-pais="MX" data-categoria="mobiliario">
+        <a class="galeria-link" href="fichas-productos.html#porset-chaise">
+          <img src="img/galeria/porset-chaise.jpg" width="1600" height="1141" alt="Sillón de asiento y respaldo curvos de cuerda trenzada, sobre una estructura de varilla negra, sobre fondo gris." loading="lazy">
+          <span class="galeria-nombre">
+            <span class="galeria-titulo">Porset Chaise</span>
+            <span class="galeria-industria">Industria mexicana</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="ms-pie">
+    <div class="ms-pie-inner">
+      <div>
+        <h2 class="ms-pie-titulo">Contacto</h2>
+        <p class="ms-pie-texto"><a href="mailto:soporte.materiasur@gmail.com">soporte.materiasur@gmail.com</a></p>
+      </div>
+      <div>
+        <h2 class="ms-pie-titulo">Legales</h2>
+        <p class="ms-pie-texto">Información legal</p>
+      </div>
+    </div>
+    <p class="ms-pie-copy">© 2026 Materia Sur.</p>
+  </footer>
+</body>
+</html>

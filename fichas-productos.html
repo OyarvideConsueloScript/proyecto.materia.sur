@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Seguridad (ver proyecto/SEGURIDAD.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#3A2216">
+  <title>Productos — fichas — Materia Sur</title>
+  <meta name="description" content="Fichas de productos de diseño latinoamericano: autoría, empresa, año, materiales y contexto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Serif+4:ital,wght@0,400;0,600;0,900;1,400;1,600&amp;display=swap">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+<!-- ==========================================================================
+  BARRA SUPERIOR FIJA — pegar igual en TODAS las páginas (index.html, galeria.html, etc.)
+  Solo HTML + CSS. Estilos: stylesheet.css, bloque 02.
+  Marcar la página actual con aria-current="page" en su enlace (en las fichas de producto, "Galería";
+  en las de empresa y diseñador no se marca ninguno: cuelgan de secciones del home).
+  ========================================================================== -->
+  <header id="masthead" class="ms-barra">
+    <div class="ms-barra-inner">
+      <a class="ms-inicio" href="index.html" aria-label="Ir al inicio">
+        <svg class="ms-icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="ms-nombre">Materia Sur</p>
+
+      <!-- Menú móvil: casilla oculta + label (van antes de la navegación) -->
+      <input type="checkbox" id="menu-check" class="screen-reader-text">
+      <label class="ms-menu-toggle" for="menu-check">Menú</label>
+
+      <nav class="ms-nav" aria-label="Secciones">
+        <ul>
+          <li><a href="galeria.html" aria-current="page">Galería</a></li>
+          <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+          <li><a href="mapainteractivo.html">Mapa interactivo</a></li>
+        </ul>
+      </nav>
+
+      <!-- Buscador: lupa que despliega el campo de escritura (details/summary) -->
+      <details class="ms-buscar">
+        <summary aria-label="Buscar"><svg class="ms-icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <form role="search" action="index.html" method="get">
+          <label class="screen-reader-text" for="s">Buscar</label>
+          <input id="s" type="search" name="s" placeholder="Buscar…" minlength="2" maxlength="80" autocomplete="off" spellcheck="false">
+        </form>
+      </details>
+    </div>
+  </header>
+
+  <main id="contenido" class="ficha-main ficha-main--grupo">
+    <article class="ficha ficha--producto" id="banco-de-telefone" data-slug="banco-de-telefone">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:8">Banco de teléfono</h1>
+            <p class="ficha-meta">
+          MS-0003<br>
+          Diseño: Geraldo de Barros<br>
+          Brasil · 1956
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica">
+        <figure><img src="img/galeria/banco-de-telefone.jpg" width="600" height="400" alt="Banco bajo con estructura de varilla metálica negra, un cajón blanco y negro con tirador dorado, asiento tapizado bordó y estante de varillas."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-banco-de-telefone">
+          <h2 id="citas-banco-de-telefone">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
+            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Título de la lectura]</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Mueble de recibidor que combina un cajón y un asiento tapizado sobre una estructura de varilla, con un estante inferior para guardar objetos.</p>
+<h3>Contexto</h3>
+<p>Identificación a validar: el nombre sale de un listado de venta del “asiento telefónico” de Geraldo de Barros (Unilabor, 1956), que coincide en tipo de pieza y materiales.</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Geraldo de Barros</dd></div>
+            <div><dt>Año</dt><dd>1956</dd></div>
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Empresa / producción</dt><dd>Unilabor</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Estructura de varilla de acero pintada de negro; caja con frente de cajón blanco; asiento tapizado bordó; estante de varillas.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a href="#">[Título de la lectura]</a><span>[Fuente · Tema]</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="bowl-chair" data-slug="bowl-chair">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:5">Bowl Chair</h1>
+            <p class="ficha-meta">
+          MS-0008<br>
+          Diseño: Lina Bo Bardi<br>
+          Brasil · 1951
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica ficha-mosaico--contiene">
+        <figure><img src="img/galeria/bowl-chair.jpg" width="316" height="391" alt="Sillón semiesférico tapizado en cuero negro, con almohadones, apoyado sobre un aro de varilla de acero y cuatro patas finas; detrás, una fotografía en blanco y negro de una mujer de pie que lee."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-bowl-chair">
+          <h2 id="citas-bowl-chair">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#lina-bo-bardi">Diseñador: Lina Bo Bardi</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a rel="noopener noreferrer" href="https://www.dezeen.com/2013/12/18/arper-to-relaunch-lina-bo-bardis-bowl-chair/amp/">Arper to relaunch Lina Bo Bardi’s Bowl Chair</a> (Dezeen)</li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Sillón en forma de cuenco: un casco semiesférico tapizado, con dos almohadones circulares, descansa sobre un aro metálico sostenido por cuatro patas. El casco puede inclinarse para cambiar la posición de descanso.</p>
+<h3>Contexto</h3>
+<p>La arquitecta ítalo-brasileña Lina Bo Bardi lo diseñó en 1951 en Brasil y amuebló con él su Casa de Vidrio, en San Pablo. En 1953 apareció en la tapa de la revista estadounidense Interiors, con ella como modelo. Desde 2012 la empresa italiana Arper lo reedita en una serie limitada de 500 unidades, junto con el Instituto Lina Bo e P. M. Bardi.</p>
+<h3>Derechos de imagen</h3>
+<p>Derechos sobre el diseño: Instituto Lina Bo e P. M. Bardi, titular de los derechos sobre la obra de la arquitecta (<a rel="noopener noreferrer" href="https://www.dezeen.com/2013/12/18/arper-to-relaunch-lina-bo-bardis-bowl-chair/amp/">Dezeen</a>).</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Lina Bo Bardi</dd></div>
+            <div><dt>Año</dt><dd>1951</dd></div>
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Cuerpo semiesférico tapizado en cuero negro, con almohadones; estructura metálica de varilla. El MoMA registra la pieza como acero y tela.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a rel="noopener noreferrer" href="https://www.dezeen.com/2013/12/18/arper-to-relaunch-lina-bo-bardis-bowl-chair/amp/">Arper to relaunch Lina Bo Bardi’s Bowl Chair</a><span>Dezeen · En inglés, sobre la reedición</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="cadeira-mtf-600" data-slug="cadeira-mtf-600">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:7">Cadeira MTF 600</h1>
+            <p class="ficha-meta">
+          MS-0007<br>
+          Diseño: Geraldo de Barros<br>
+          Brasil · c. 1960
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica ficha-mosaico--contiene">
+        <figure><img src="img/galeria/cadeira-mtf-600.jpg" width="768" height="1152" alt="Dos sillas de estructura de varilla metálica pintada de color crema, con respaldo de barras verticales finas y asiento de paja trenzada."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-cadeira-mtf-600">
+          <h2 id="citas-cadeira-mtf-600">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
+            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Título de la lectura]</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Silla de varillas finas: cuatro patas rectas, respaldo de barras verticales y asiento de paja. La pintura gastada en las patas muestra el uso de la pieza.</p>
+<h3>Contexto</h3>
+<p>Los listados de venta ubican el modelo en las décadas de 1950 y 1960, siempre como diseño de Geraldo de Barros fabricado por Unilabor; el año c. 1960 sale del nombre del archivo de la imagen.</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Geraldo de Barros</dd></div>
+            <div><dt>Año</dt><dd>c. 1960</dd></div>
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Empresa / producción</dt><dd>Unilabor</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Estructura de hierro pintado; asiento de paja trenzada.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a href="#">[Título de la lectura]</a><span>[Fuente · Tema]</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="cadeira-tres-pes" data-slug="cadeira-tres-pes">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:7">Cadeira de Três Pés</h1>
+            <p class="ficha-meta">
+          MS-0001<br>
+          Diseño: Joaquim Tenreiro<br>
+          Brasil · 1947
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica ficha-mosaico--contiene">
+        <figure><img src="img/galeria/cadeira-tres-pes.jpg" width="1400" height="1400" alt="Poltrona baja de madera laminada en franjas de tonos claros y oscuros, con respaldo alto y tres patas cónicas."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-cadeira-tres-pes">
+          <h2 id="citas-cadeira-tres-pes">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#joaquim-tenreiro">Diseñador: Joaquim Tenreiro</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Título de la lectura]</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Asiento y respaldo forman una sola pieza curva de lamas de madera pegadas de canto, de modo que el veteado se lee como un patrón de rayas. Se apoya sobre tres patas cónicas.</p>
+<h3>Contexto</h3>
+<p>Tenreiro desarrolló varias versiones de este modelo, con entre dos y cinco franjas de madera incrustadas.</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Joaquim Tenreiro</dd></div>
+            <div><dt>Año</dt><dd>1947</dd></div>
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Madera dura laminada en franjas de distintos tonos; tres patas cónicas de madera clara.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a href="#">[Título de la lectura]</a><span>[Fuente · Tema]</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="cama-mf-2013" data-slug="cama-mf-2013">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:4">Cama MF 2013</h1>
+            <p class="ficha-meta">
+          MS-0006<br>
+          Diseño: Geraldo de Barros<br>
+          Brasil · c. 1954
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica ficha-mosaico--contiene">
+        <figure><img src="img/galeria/cama-mf-2013.webp" width="1400" height="1400" alt="Cama individual con cabecera ancha de madera oscura, mesa de luz con cajón suspendida de la cabecera, colchón gris y almohadón azul, sobre marco de madera y patas finas de metal negro."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-cama-mf-2013">
+          <h2 id="citas-cama-mf-2013">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
+            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Título de la lectura]</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Cama individual con una cabecera de madera que se extiende hacia un costado y sostiene un cajón a modo de mesa de luz. El marco se apoya sobre patas finas de metal.</p>
+<h3>Contexto</h3>
+<p>Identificación a validar: el nombre sale de un listado de venta de una cama individual MF 2013 de Unilabor, c. 1954, que coincide con el nombre del archivo de la imagen.</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Geraldo de Barros</dd></div>
+            <div><dt>Año</dt><dd>c. 1954</dd></div>
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Empresa / producción</dt><dd>Unilabor</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Palisandro (jacarandá) en la cabecera y la mesa de luz; marco de madera; patas de hierro; colchón tapizado.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a href="#">[Título de la lectura]</a><span>[Fuente · Tema]</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="chaise-longue-balanco" data-slug="chaise-longue-balanco">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:7">Chaise longue de balanço</h1>
+            <p class="ficha-meta">
+          MS-0002<br>
+          Diseño: Joaquim Tenreiro<br>
+          Brasil · c. 1947
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica">
+        <figure><img src="img/galeria/chaise-longue-balanco.webp" width="1400" height="935" alt="Chaise longue con base curva de madera oscura que permite balancearse, y paneles de rejilla de paja, uno de ellos levantado como respaldo."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-chaise-longue-balanco">
+          <h2 id="citas-chaise-longue-balanco">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#joaquim-tenreiro">Diseñador: Joaquim Tenreiro</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Título de la lectura]</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Un casco curvo de madera funciona como base de balanceo. Sobre él, tres paneles de rejilla articulados forman asiento, respaldo inclinable y apoyapiés.</p>
+<h3>Contexto</h3>
+<p>Según el V&amp;A, el diseño es de hacia 1947 y la pieza fue fabricada a principios de los años 50 por Langenbach &amp; Tenreiro, en Río de Janeiro.</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Joaquim Tenreiro</dd></div>
+            <div><dt>Año</dt><dd>c. 1947</dd></div>
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Empresa / producción</dt><dd>Langenbach &amp; Tenreiro Ltda, Río de Janeiro</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Palisandro (jacarandá) y rejilla de caña tejida.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a href="#">[Título de la lectura]</a><span>[Fuente · Tema]</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="escritorio-silla-unilabor" data-slug="escritorio-silla-unilabor">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:10">Escritorio con silla</h1>
+            <p class="ficha-meta">
+          MS-0004<br>
+          Diseño: Geraldo de Barros<br>
+          Brasil · Década de 1950
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica">
+        <figure><img src="img/galeria/escritorio-silla-unilabor.webp" width="1400" height="1050" alt="Escritorio de tapa de madera oscura sobre estructura tubular negra con tres cajones blancos y remates de bronce, junto a una silla de varillas con asiento tapizado claro."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-escritorio-silla-unilabor">
+          <h2 id="citas-escritorio-silla-unilabor">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
+            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Título de la lectura]</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Escritorio de líneas ortogonales: una tapa de madera apoyada en una estructura tubular negra, arriostrada con tensores en cruz, y una cajonera suspendida de tres cajones. La silla repite el lenguaje de varillas metálicas.</p>
+<h3>Contexto</h3>
+<p>Unilabor registra escritorios de este tipo (por ejemplo, el modelo “1015”, de 1956). El modelo exacto de esta pieza está por confirmar.</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Geraldo de Barros</dd></div>
+            <div><dt>Año</dt><dd>Década de 1950</dd></div>
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Empresa / producción</dt><dd>Unilabor</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Jacarandá (palisandro) e hierro pintado de negro; frentes de cajón blancos con tiradores y regatones de bronce; asiento tapizado.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a href="#">[Título de la lectura]</a><span>[Fuente · Tema]</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="estanteria-mf-710" data-slug="estanteria-mf-710">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:10">Estantería MF-710</h1>
+            <p class="ficha-meta">
+          MS-0005<br>
+          Diseño: Geraldo de Barros<br>
+          Brasil · 1955
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica">
+        <figure><img src="img/galeria/estanteria-mf-710.jpg" width="1024" height="681" alt="Estantería modular de estructura tubular negra con estantes de madera oscura, un módulo con puerta abatible, un nicho blanco, un bloque de cajones blancos, una puerta y un estante de varillas."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-estanteria-mf-710">
+          <h2 id="citas-estanteria-mf-710">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
+            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Título de la lectura]</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Sistema de estantería de piso a techo con módulos intercambiables: cajones, puertas, un nicho abierto y un estante de varillas, todos sujetos a postes tubulares.</p>
+<h3>Contexto</h3>
+<p>Unilabor ofrecía mobiliario modular a partir de componentes diseñados por Geraldo de Barros y producidos en serie.</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Geraldo de Barros</dd></div>
+            <div><dt>Año</dt><dd>1955</dd></div>
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Empresa / producción</dt><dd>Unilabor</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Estructura tubular de metal negro; estantes y puertas de madera oscura; módulos y cajones blancos; estante de varillas.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a href="#">[Título de la lectura]</a><span>[Fuente · Tema]</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="porset-chaise" data-slug="porset-chaise">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:6">Porset Chaise</h1>
+            <p class="ficha-meta">
+          MS-0010<br>
+          Diseño: Clara Porset<br>
+          México · [AÑO DEL ORIGINAL]
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica">
+        <figure><img src="img/galeria/porset-chaise.jpg" width="1600" height="1141" alt="Sillón de asiento y respaldo curvos de cuerda trenzada, sobre una estructura de varilla negra, sobre fondo gris."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-porset-chaise">
+          <h2 id="citas-porset-chaise">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="fichas-disenadores.html#clara-porset">Diseñadora: Clara Porset</a></li>
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a rel="noopener noreferrer" href="https://www.redalyc.org/articulo.oa?id=193972950008">Clara Porset Dumas, pionera del diseño industrial en América</a> (Redalyc)</li>
+            <li><a rel="noopener noreferrer" href="https://www.scielo.org.ar/scielo.php?script=sci_arttext&pid=S2362-20242013000100004">Clarita Porset (1895-1981) y la influencia de la segunda modernidad en el diseño industrial en México</a> (SciELO)</li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+          <p>La Porset Chaise actual fue recreada a partir de unos pocos dibujos y fotografías, tras un estudio de Mexa Design con el Archivo Clara Porset de la UNAM. <sup class="nota">[nota]</sup></p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Autoría</dt><dd>Clara Porset</dd></div>
+            <div><dt>Año</dt><dd>[AÑO DEL ORIGINAL]</dd></div>
+            <div><dt>País</dt><dd>México</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a rel="noopener noreferrer" href="https://www.redalyc.org/articulo.oa?id=193972950008">Clara Porset Dumas, pionera del diseño industrial en América</a><span>Redalyc · Biografía y trayectoria</span></li>
+            <li><a rel="noopener noreferrer" href="https://www.scielo.org.ar/scielo.php?script=sci_arttext&pid=S2362-20242013000100004">Clarita Porset (1895-1981) y la influencia de la segunda modernidad en el diseño industrial en México</a><span>SciELO · Contexto</span></li>
+            <li><a rel="noopener noreferrer" href="https://contemporary.burlington.org.uk/journal/journal/chair-portraits-clara-porsets-butaque">Chair portraits: Clara Porset’s butaque</a><span>Burlington Contemporary · En inglés, sobre el butaque</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="ficha ficha--producto" id="sillas-jacaranda-cana" data-slug="sillas-jacaranda-cana">
+
+      <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
+      <header class="ficha-hero">
+        <div class="ficha-hero-texto">
+          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <div>
+            <h1 class="ficha-titulo" style="--n:9">Sillas de jacarandá y caña</h1>
+            <p class="ficha-meta">
+          MS-0009<br>
+          Brasil
+            </p>
+          </div>
+        </div>
+      <div class="ficha-mosaico ficha-mosaico--unica">
+        <figure><img src="img/galeria/sillas-jacaranda-cana.jpg" width="600" height="400" alt="Seis sillas de comedor de estructura cuadrada de madera oscura con respaldo y asiento de rejilla de caña, dispuestas en arco."></figure>
+      </div>
+      </header>
+
+      <!-- 2 · Cita destacada, en el color del sector (COMPLETAR: reemplazar los textos entre corchetes) -->
+      <section class="ficha-cita" aria-label="Cita destacada">
+        <figure>
+          <blockquote><p>«[Cita destacada: una frase breve que abra la lectura del objeto.]»</p></blockquote>
+          <figcaption>[Autoría], <i>[Título]</i>, [año], p. [00].</figcaption>
+        </figure>
+      </section>
+
+      <div class="ficha-cols">
+
+        <!-- 3 · Citas y lecturas: panel pasto, con barras del color del sector -->
+        <aside class="ficha-citas" aria-labelledby="citas-sillas-jacaranda-cana">
+          <h2 id="citas-sillas-jacaranda-cana">Citas y lecturas</h2>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Cita <sup>1</sup></p>
+          <blockquote><p>«[Fragmento breve de un texto relevante.]»</p></blockquote>
+          <p class="ficha-fuente">[Autoría, título, año, p.]</p>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">En Materia Sur</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Otra entrada relacionada]</a></li>
+          </ul>
+        </div>
+        <div class="ficha-bloque">
+          <p class="ficha-etiqueta">Para consultar</p>
+          <ul class="ficha-enlaces">
+            <li><a href="#">[Título de la lectura]</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <!-- 4 · Cuerpo sobre barro -->
+        <div class="ficha-cuerpo">
+          <h2>Historia</h2>
+<h3>Descripción</h3>
+<p>Seis sillas de comedor de líneas rectas: estructura de sección cuadrada, travesaños bajos y respaldo y asiento de rejilla de caña.</p>
+
+          <h3>Datos de la pieza</h3>
+          <dl class="ficha-datos">
+            <div><dt>Industria</dt><dd>Brasileña</dd></div>
+            <div><dt>País</dt><dd>Brasil</dd></div>
+            <div><dt>Categoría</dt><dd>Mobiliario</dd></div>
+            <div><dt>Materiales</dt><dd>Madera oscura (aspecto de jacarandá) y rejilla de caña tejida en asiento y respaldo.</dd></div>
+          </dl>
+
+          <h3>Para seguir leyendo</h3>
+          <ul class="ficha-lecturas">
+            <li><a href="#">[Título de la lectura]</a><span>[Fuente · Tema]</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="ms-pie">
+    <div class="ms-pie-inner">
+      <div>
+        <h2 class="ms-pie-titulo">Contacto</h2>
+        <p class="ms-pie-texto"><a href="mailto:soporte.materiasur@gmail.com">soporte.materiasur@gmail.com</a></p>
+      </div>
+      <div>
+        <h2 class="ms-pie-titulo">Legales</h2>
+        <p class="ms-pie-texto">Información legal</p>
+      </div>
+    </div>
+    <p class="ms-pie-copy">© 2026 Materia Sur.</p>
+  </footer>
+</body>
+</html>

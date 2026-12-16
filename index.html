@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Seguridad (ver proyecto/SEGURIDAD.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#3A2216">
+  <title>Materia Sur</title>
+  <meta name="description" content="Diseño, historia y cultura material en América Latina. Las industrias de cada país, puestas en mapa histórico, social, cultural y político.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Serif+4:ital,wght@0,400;0,600;0,900;1,400;1,600&amp;display=swap">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body id="inicio">
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+
+<!-- ======================================================================
+     BARRA SUPERIOR FIJA
+     ====================================================================== -->
+<header class="ms-barra">
+  <div class="ms-barra-inner">
+    <input type="checkbox" id="menu-check" class="screen-reader-text" aria-label="Abrir menú">
+
+    <a class="ms-inicio" href="index.html" aria-label="Inicio" aria-current="page">
+      <svg class="ms-icono" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg>
+    </a>
+    <p class="ms-nombre">Materia Sur</p>
+
+    <label class="ms-menu-toggle" for="menu-check">Menú</label>
+
+    <nav class="ms-nav" aria-label="Secciones">
+      <ul>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+        <li><a href="mapainteractivo.html">Mapa interactivo</a></li>
+      </ul>
+    </nav>
+
+    <details class="ms-buscar">
+      <summary aria-label="Buscar">
+        <svg class="ms-icono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </summary>
+      <form role="search" action="galeria.html" method="get">
+        <label class="screen-reader-text" for="s">Buscar</label>
+        <input id="s" type="search" name="s" placeholder="Buscar…" minlength="2" maxlength="80" autocomplete="off" spellcheck="false">
+      </form>
+    </details>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ====================================================================
+       PORTADA: ilustración en tres tintas (img/portada.jpg) con un panel pasto
+       encima que lleva el título y la bajada como texto real. Ver stylesheet.css, bloque 10.
+       ==================================================================== -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-marco">
+      <img class="hero-arte" src="img/portada.jpg" width="2212" height="1226" alt="Collage en tres tintas: una silla de cuerda, unas ojotas y un teleférico entre montañas, sobre una textura de tela y un mapa de Latinoamérica dibujado en azul">
+    </div>
+    <div class="hero-panel">
+      <div class="hero-marca">
+        <h1 id="hero-titulo" class="hero-titulo"><span class="hero-materia">Materia</span> <span class="hero-sur">Sur</span></h1>
+      </div>
+      <p class="hero-bajada">Diseño, historia y cultura material en América Latina</p>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       GALERÍA (maíz): tira de productos en movimiento, como la de diseñadores.
+       Cada foto es un botón a la ficha de ese producto (ficha-<producto>.html). Un grupo = un módulo de 5 productos (grilla de la referencia: alto a
+       la izquierda, bloque partido al centro, alto a la derecha) + un módulo de 3
+       (fila). Hoy hay 8 de los 10 productos (faltan cama-mf-2013 y porset-chaise). Para sumar productos: agregarlos en AMBOS grupos,
+       en el mismo lugar (con un 9.º producto, el módulo de 3 pasa a 4).
+       ==================================================================== -->
+  <section class="sec sec--galeria" id="galeria" aria-labelledby="t-galeria">
+    <header class="sec-cab">
+      <span class="sec-cubo" aria-hidden="true"></span>
+      <div class="sec-cab-in">
+        <h2 id="t-galeria" class="sec-titulo">Galería</h2>
+      </div>
+    </header>
+    <div class="sec-cuerpo">
+      <div class="galeria" role="group" aria-label="Galería de productos en movimiento">
+        <div class="galeria-pista">
+        <div class="galeria-grupo">
+          <ul class="galeria-modulo">
+            <li class="p01"><a class="producto" href="fichas-productos.html#bowl-chair"><img src="img/galeria/bowl-chair.jpg" width="316" height="391" alt="Sillón negro redondo frente a una fotografía en blanco y negro de una mujer de pie"><span class="galeria-nombre"><span class="galeria-titulo">Bowl Chair</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p02"><a class="producto" href="fichas-productos.html#banco-de-telefone"><img src="img/galeria/banco-de-telefone.jpg" width="600" height="400" alt="Banco con cajón blanco, asiento bordó y estante inferior de metal negro"><span class="galeria-nombre"><span class="galeria-titulo">Banco de teléfono</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p03"><a class="producto" href="fichas-productos.html#estanteria-mf-710"><img src="img/galeria/estanteria-mf-710.jpg" width="1024" height="681" alt="Estantería de estructura metálica negra con módulos de madera y blanco"><span class="galeria-nombre"><span class="galeria-titulo">Estantería MF-710</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p04"><a class="producto" href="fichas-productos.html#chaise-longue-balanco"><img src="img/galeria/chaise-longue-balanco.webp" width="1400" height="935" alt="Reposera de madera y rejilla, con respaldo y apoyapiés reclinables, sobre una base curva"><span class="galeria-nombre"><span class="galeria-titulo">Chaise longue de balanço</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p05"><a class="producto" href="fichas-productos.html#cadeira-tres-pes"><img src="img/galeria/cadeira-tres-pes.jpg" width="1400" height="1400" alt="Sillón bajo de madera laminada, con tres patas"><span class="galeria-nombre"><span class="galeria-titulo">Cadeira de Três Pés</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+          </ul>
+          <ul class="galeria-modulo galeria-modulo--tres">
+            <li class="p06"><a class="producto" href="fichas-productos.html#cadeira-mtf-600"><img src="img/galeria/cadeira-mtf-600.jpg" width="768" height="1152" alt="Dos sillas de estructura clara con respaldo de varillas y asiento de paja"><span class="galeria-nombre"><span class="galeria-titulo">Cadeira MTF 600</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p07"><a class="producto" href="fichas-productos.html#escritorio-silla-unilabor"><img src="img/galeria/escritorio-silla-unilabor.webp" width="1400" height="1050" alt="Escritorio de madera con patas de metal negro y cajonera blanca, junto a una silla de respaldo de varillas"><span class="galeria-nombre"><span class="galeria-titulo">Escritorio con silla</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p08"><a class="producto" href="fichas-productos.html#sillas-jacaranda-cana"><img src="img/galeria/sillas-jacaranda-cana.jpg" width="600" height="400" alt="Seis sillas de madera con respaldo y asiento de rejilla"><span class="galeria-nombre"><span class="galeria-titulo">Sillas de jacarandá y caña</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+          </ul>
+        </div>
+        <div class="galeria-grupo" aria-hidden="true">
+          <ul class="galeria-modulo">
+            <li class="p01"><a class="producto" href="fichas-productos.html#bowl-chair" tabindex="-1"><img src="img/galeria/bowl-chair.jpg" width="316" height="391" alt="" loading="lazy"><span class="galeria-nombre"><span class="galeria-titulo">Bowl Chair</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p02"><a class="producto" href="fichas-productos.html#banco-de-telefone" tabindex="-1"><img src="img/galeria/banco-de-telefone.jpg" width="600" height="400" alt="" loading="lazy"><span class="galeria-nombre"><span class="galeria-titulo">Banco de teléfono</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p03"><a class="producto" href="fichas-productos.html#estanteria-mf-710" tabindex="-1"><img src="img/galeria/estanteria-mf-710.jpg" width="1024" height="681" alt="" loading="lazy"><span class="galeria-nombre"><span class="galeria-titulo">Estantería MF-710</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p04"><a class="producto" href="fichas-productos.html#chaise-longue-balanco" tabindex="-1"><img src="img/galeria/chaise-longue-balanco.webp" width="1400" height="935" alt="" loading="lazy"><span class="galeria-nombre"><span class="galeria-titulo">Chaise longue de balanço</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p05"><a class="producto" href="fichas-productos.html#cadeira-tres-pes" tabindex="-1"><img src="img/galeria/cadeira-tres-pes.jpg" width="1400" height="1400" alt="" loading="lazy"><span class="galeria-nombre"><span class="galeria-titulo">Cadeira de Três Pés</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+          </ul>
+          <ul class="galeria-modulo galeria-modulo--tres">
+            <li class="p06"><a class="producto" href="fichas-productos.html#cadeira-mtf-600" tabindex="-1"><img src="img/galeria/cadeira-mtf-600.jpg" width="768" height="1152" alt="" loading="lazy"><span class="galeria-nombre"><span class="galeria-titulo">Cadeira MTF 600</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p07"><a class="producto" href="fichas-productos.html#escritorio-silla-unilabor" tabindex="-1"><img src="img/galeria/escritorio-silla-unilabor.webp" width="1400" height="1050" alt="" loading="lazy"><span class="galeria-nombre"><span class="galeria-titulo">Escritorio con silla</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li class="p08"><a class="producto" href="fichas-productos.html#sillas-jacaranda-cana" tabindex="-1"><img src="img/galeria/sillas-jacaranda-cana.jpg" width="600" height="400" alt="" loading="lazy"><span class="galeria-nombre"><span class="galeria-titulo">Sillas de jacarandá y caña</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       LÍNEA DE TIEMPO (mar): solo la tira de décadas, de 1930 a 2020, en movimiento
+       como la de diseñadores. Cada década abre la línea de tiempo en ese punto
+       (lineadetiempo.html#1950): hay que crear esos anclas (id="1930", …) en
+       lineadetiempo.html. Para sumar una década: agregarla en los CUATRO grupos, en el mismo lugar (son 4 para que la tira no deje huecos en pantallas anchas).
+       ==================================================================== -->
+  <section class="decadas" id="linea-de-tiempo" aria-label="Línea de tiempo: décadas de 1930 a 2020">
+    <div class="decadas-pista">
+      <ul class="decadas-grupo">
+        <li><a href="lineadetiempo.html#1930">1930</a></li>
+        <li><a href="lineadetiempo.html#1940">1940</a></li>
+        <li><a href="lineadetiempo.html#1950">1950</a></li>
+        <li><a href="lineadetiempo.html#1960">1960</a></li>
+        <li><a href="lineadetiempo.html#1970">1970</a></li>
+        <li><a href="lineadetiempo.html#1980">1980</a></li>
+        <li><a href="lineadetiempo.html#1990">1990</a></li>
+        <li><a href="lineadetiempo.html#2000">2000</a></li>
+        <li><a href="lineadetiempo.html#2010">2010</a></li>
+        <li><a href="lineadetiempo.html#2020">2020</a></li>
+      </ul>
+      <ul class="decadas-grupo" aria-hidden="true">
+        <li><a href="lineadetiempo.html#1930" tabindex="-1">1930</a></li>
+        <li><a href="lineadetiempo.html#1940" tabindex="-1">1940</a></li>
+        <li><a href="lineadetiempo.html#1950" tabindex="-1">1950</a></li>
+        <li><a href="lineadetiempo.html#1960" tabindex="-1">1960</a></li>
+        <li><a href="lineadetiempo.html#1970" tabindex="-1">1970</a></li>
+        <li><a href="lineadetiempo.html#1980" tabindex="-1">1980</a></li>
+        <li><a href="lineadetiempo.html#1990" tabindex="-1">1990</a></li>
+        <li><a href="lineadetiempo.html#2000" tabindex="-1">2000</a></li>
+        <li><a href="lineadetiempo.html#2010" tabindex="-1">2010</a></li>
+        <li><a href="lineadetiempo.html#2020" tabindex="-1">2020</a></li>
+      </ul>
+      <ul class="decadas-grupo" aria-hidden="true">
+        <li><a href="lineadetiempo.html#1930" tabindex="-1">1930</a></li>
+        <li><a href="lineadetiempo.html#1940" tabindex="-1">1940</a></li>
+        <li><a href="lineadetiempo.html#1950" tabindex="-1">1950</a></li>
+        <li><a href="lineadetiempo.html#1960" tabindex="-1">1960</a></li>
+        <li><a href="lineadetiempo.html#1970" tabindex="-1">1970</a></li>
+        <li><a href="lineadetiempo.html#1980" tabindex="-1">1980</a></li>
+        <li><a href="lineadetiempo.html#1990" tabindex="-1">1990</a></li>
+        <li><a href="lineadetiempo.html#2000" tabindex="-1">2000</a></li>
+        <li><a href="lineadetiempo.html#2010" tabindex="-1">2010</a></li>
+        <li><a href="lineadetiempo.html#2020" tabindex="-1">2020</a></li>
+      </ul>
+      <ul class="decadas-grupo" aria-hidden="true">
+        <li><a href="lineadetiempo.html#1930" tabindex="-1">1930</a></li>
+        <li><a href="lineadetiempo.html#1940" tabindex="-1">1940</a></li>
+        <li><a href="lineadetiempo.html#1950" tabindex="-1">1950</a></li>
+        <li><a href="lineadetiempo.html#1960" tabindex="-1">1960</a></li>
+        <li><a href="lineadetiempo.html#1970" tabindex="-1">1970</a></li>
+        <li><a href="lineadetiempo.html#1980" tabindex="-1">1980</a></li>
+        <li><a href="lineadetiempo.html#1990" tabindex="-1">1990</a></li>
+        <li><a href="lineadetiempo.html#2000" tabindex="-1">2000</a></li>
+        <li><a href="lineadetiempo.html#2010" tabindex="-1">2010</a></li>
+        <li><a href="lineadetiempo.html#2020" tabindex="-1">2020</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       MAPA (ladrillo): encabezado igual al de Galería (cubo en el color del
+       sector, título en cal, sobre barro). El botón es SOLO el dibujo del mapa: lleva a
+       mapainteractivo.html. La ilustración sale del .kml: un punto por sitio (182) sobre
+       el mapa de Latinoamérica con el sur arriba. Para voltearlo (norte arriba) hay que
+       regenerar el dibujo; los países con datos van en cal, el resto en marrón.
+       ==================================================================== -->
+  <section class="sec sec--mapa" id="mapa" aria-labelledby="t-mapa">
+    <header class="sec-cab">
+      <span class="sec-cubo" aria-hidden="true"></span>
+      <div class="sec-cab-in">
+        <h2 id="t-mapa" class="sec-titulo">Mapa interactivo</h2>
+      </div>
+    </header>
+    <div class="sec-cuerpo">
+      <div class="sec-cuerpo-in">
+        <div class="mapa-ilustracion">
+          <ul class="mapa-lista">
+            <li><img class="mapa-bandera" src="img/banderas/brasil.svg" width="32" height="24" alt=""><span>Brasil</span><b>25</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/chile.svg" width="32" height="24" alt=""><span>Chile</span><b>17</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/colombia.svg" width="32" height="24" alt=""><span>Colombia</span><b>29</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/cuba.svg" width="32" height="24" alt=""><span>Cuba</span><b>13</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/ecuador.svg" width="32" height="24" alt=""><span>Ecuador</span><b>22</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/mexico.svg" width="32" height="24" alt=""><span>México</span><b>23</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/paraguay.svg" width="32" height="24" alt=""><span>Paraguay</span><b>2</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/peru.svg" width="32" height="24" alt=""><span>Perú</span><b>24</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/uruguay.svg" width="32" height="24" alt=""><span>Uruguay</span><b>23</b></li>
+            <li><img class="mapa-bandera" src="img/banderas/venezuela.svg" width="32" height="24" alt=""><span>Venezuela</span><b>4</b></li>
+          </ul>
+          <a class="mapa-boton" href="mapainteractivo.html" aria-label="Abrir el mapa interactivo: 182 sitios en 10 países">
+            <img class="mapa-dibujo mapa-dibujo--base" src="img/mapa/mapa-materia-sur.svg" width="600" height="720" alt="">
+            <img class="mapa-dibujo mapa-dibujo--activo" src="img/mapa/mapa-materia-sur-activo.svg" width="600" height="720" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       PAÍSES (ladrillo): tira de todos los países de Latinoamérica, en orden
+       alfabético, en movimiento como las demás. Cada nombre abre el listado de ese
+       país (ficha-pais-….html). Para sumar un país: agregarlo en AMBOS
+       grupos, en su lugar alfabético.
+       ==================================================================== -->
+  <section class="paises" aria-label="Países de Latinoamérica">
+    <div class="paises-pista">
+      <ul class="paises-grupo">
+        <li><a href="fichas-paises.html#argentina">Argentina</a></li>
+        <li><a href="fichas-paises.html#bolivia">Bolivia</a></li>
+        <li><a href="fichas-paises.html#brasil">Brasil</a></li>
+        <li><a href="fichas-paises.html#chile">Chile</a></li>
+        <li><a href="fichas-paises.html#colombia">Colombia</a></li>
+        <li><a href="fichas-paises.html#costa-rica">Costa Rica</a></li>
+        <li><a href="fichas-paises.html#cuba">Cuba</a></li>
+        <li><a href="fichas-paises.html#ecuador">Ecuador</a></li>
+        <li><a href="fichas-paises.html#el-salvador">El Salvador</a></li>
+        <li><a href="fichas-paises.html#guatemala">Guatemala</a></li>
+        <li><a href="fichas-paises.html#haiti">Haití</a></li>
+        <li><a href="fichas-paises.html#honduras">Honduras</a></li>
+        <li><a href="fichas-paises.html#mexico">México</a></li>
+        <li><a href="fichas-paises.html#nicaragua">Nicaragua</a></li>
+        <li><a href="fichas-paises.html#panama">Panamá</a></li>
+        <li><a href="fichas-paises.html#paraguay">Paraguay</a></li>
+        <li><a href="fichas-paises.html#peru">Perú</a></li>
+        <li><a href="fichas-paises.html#puerto-rico">Puerto Rico</a></li>
+        <li><a href="fichas-paises.html#republica-dominicana">República Dominicana</a></li>
+        <li><a href="fichas-paises.html#uruguay">Uruguay</a></li>
+        <li><a href="fichas-paises.html#venezuela">Venezuela</a></li>
+      </ul>
+      <ul class="paises-grupo" aria-hidden="true">
+        <li><a href="fichas-paises.html#argentina" tabindex="-1">Argentina</a></li>
+        <li><a href="fichas-paises.html#bolivia" tabindex="-1">Bolivia</a></li>
+        <li><a href="fichas-paises.html#brasil" tabindex="-1">Brasil</a></li>
+        <li><a href="fichas-paises.html#chile" tabindex="-1">Chile</a></li>
+        <li><a href="fichas-paises.html#colombia" tabindex="-1">Colombia</a></li>
+        <li><a href="fichas-paises.html#costa-rica" tabindex="-1">Costa Rica</a></li>
+        <li><a href="fichas-paises.html#cuba" tabindex="-1">Cuba</a></li>
+        <li><a href="fichas-paises.html#ecuador" tabindex="-1">Ecuador</a></li>
+        <li><a href="fichas-paises.html#el-salvador" tabindex="-1">El Salvador</a></li>
+        <li><a href="fichas-paises.html#guatemala" tabindex="-1">Guatemala</a></li>
+        <li><a href="fichas-paises.html#haiti" tabindex="-1">Haití</a></li>
+        <li><a href="fichas-paises.html#honduras" tabindex="-1">Honduras</a></li>
+        <li><a href="fichas-paises.html#mexico" tabindex="-1">México</a></li>
+        <li><a href="fichas-paises.html#nicaragua" tabindex="-1">Nicaragua</a></li>
+        <li><a href="fichas-paises.html#panama" tabindex="-1">Panamá</a></li>
+        <li><a href="fichas-paises.html#paraguay" tabindex="-1">Paraguay</a></li>
+        <li><a href="fichas-paises.html#peru" tabindex="-1">Perú</a></li>
+        <li><a href="fichas-paises.html#puerto-rico" tabindex="-1">Puerto Rico</a></li>
+        <li><a href="fichas-paises.html#republica-dominicana" tabindex="-1">República Dominicana</a></li>
+        <li><a href="fichas-paises.html#uruguay" tabindex="-1">Uruguay</a></li>
+        <li><a href="fichas-paises.html#venezuela" tabindex="-1">Venezuela</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       POLÍTICAS PÚBLICAS (mandarina): tira de portadas de diario en
+       movimiento. Cada portada lleva, en una misma línea, la bandera del país, su nombre y el
+       año; debajo, la política pública como titular y un texto introductorio. Cada una es un
+       botón a su ficha (politicas.html?p=…, página por crear). CONTENIDO DE REFERENCIA
+       (10 políticas): verificar titulares, años y textos con la cátedra. Para sumar una:
+       agregarla en AMBOS grupos, en el mismo lugar.
+       ==================================================================== -->
+  <section class="sec sec--politicas" id="politicas" aria-labelledby="t-politicas">
+    <header class="sec-cab">
+      <span class="sec-cubo" aria-hidden="true"></span>
+      <div class="sec-cab-in">
+        <h2 id="t-politicas" class="sec-titulo">Políticas públicas</h2>
+      </div>
+    </header>
+    <div class="sec-cuerpo">
+      <div class="politicas" role="group" aria-label="Políticas públicas en movimiento">
+        <div class="politicas-pista">
+          <ul class="politicas-grupo">
+            <li><a class="politica" href="politicas.html?p=plano-de-metas-brasil">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt=""><span>Brasil</span><span>1956</span></p>
+                <h3 class="diario-titular">Plano de Metas: cincuenta años de progreso en cinco</h3>
+                <p class="diario-texto">Programa de gobierno de Juscelino Kubitschek que impulsó la industria automotriz y la de bienes de capital.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=ley-19640-argentina">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/argentina.svg" width="28" height="21" alt=""><span>Argentina</span><span>1972</span></p>
+                <h3 class="diario-titular">Ley 19.640: Tierra del Fuego será polo electrónico</h3>
+                <p class="diario-texto">Régimen de promoción que llevó a Tierra del Fuego el ensamblado de productos electrónicos.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=industrializacion-fronteriza-mexico">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/mexico.svg" width="28" height="21" alt=""><span>México</span><span>1965</span></p>
+                <h3 class="diario-titular">Nace el Programa de Industrialización Fronteriza</h3>
+                <p class="diario-texto">Permitió instalar plantas de ensamblado en la frontera norte, base del sistema maquilador.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=corfo-chile">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/chile.svg" width="28" height="21" alt=""><span>Chile</span><span>1939</span></p>
+                <h3 class="diario-titular">Se crea la CORFO para fomentar la producción nacional</h3>
+                <p class="diario-texto">La Corporación de Fomento de la Producción financió y puso en marcha industrias estratégicas.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=plan-vallejo-colombia">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/colombia.svg" width="28" height="21" alt=""><span>Colombia</span><span>1967</span></p>
+                <h3 class="diario-titular">Plan Vallejo: insumos sin aranceles para exportar</h3>
+                <p class="diario-texto">Régimen que exime de aranceles las importaciones destinadas a producir para la exportación.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=promocion-industrial-peru">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/peru.svg" width="28" height="21" alt=""><span>Perú</span><span>1959</span></p>
+                <h3 class="diario-titular">Perú promueve su industria con beneficios tributarios</h3>
+                <p class="diario-texto">Ley que otorgó beneficios impositivos para instalar y ampliar establecimientos industriales.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=promocion-industrial-uruguay">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/uruguay.svg" width="28" height="21" alt=""><span>Uruguay</span><span>1974</span></p>
+                <h3 class="diario-titular">Uruguay lanza su ley de promoción industrial</h3>
+                <p class="diario-texto">Régimen de incentivos y exoneraciones para proyectos industriales, con foco en la exportación.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=zona-franca-manaus-brasil">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt=""><span>Brasil</span><span>1967</span></p>
+                <h3 class="diario-titular">Zona Franca de Manaus: la industria llega a la Amazonía</h3>
+                <p class="diario-texto">Área de incentivos fiscales creada para instalar un polo industrial en plena selva amazónica.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=cvf-venezuela">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/venezuela.svg" width="28" height="21" alt=""><span>Venezuela</span><span>1946</span></p>
+                <h3 class="diario-titular">Nace la Corporación Venezolana de Fomento</h3>
+                <p class="diario-texto">Organismo estatal creado para financiar y promover el desarrollo de la industria nacional.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=ley-de-maquila-paraguay">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/paraguay.svg" width="28" height="21" alt=""><span>Paraguay</span><span>1997</span></p>
+                <h3 class="diario-titular">Paraguay aprueba la Ley de Maquila</h3>
+                <p class="diario-texto">Régimen que permite ensamblar y producir en el país para exportar, con un tributo único.</p>
+              </div>
+            </a></li>
+          </ul>
+          <ul class="politicas-grupo" aria-hidden="true">
+            <li><a class="politica" href="politicas.html?p=plano-de-metas-brasil" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt=""><span>Brasil</span><span>1956</span></p>
+                <h3 class="diario-titular">Plano de Metas: cincuenta años de progreso en cinco</h3>
+                <p class="diario-texto">Programa de gobierno de Juscelino Kubitschek que impulsó la industria automotriz y la de bienes de capital.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=ley-19640-argentina" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/argentina.svg" width="28" height="21" alt=""><span>Argentina</span><span>1972</span></p>
+                <h3 class="diario-titular">Ley 19.640: Tierra del Fuego será polo electrónico</h3>
+                <p class="diario-texto">Régimen de promoción que llevó a Tierra del Fuego el ensamblado de productos electrónicos.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=industrializacion-fronteriza-mexico" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/mexico.svg" width="28" height="21" alt=""><span>México</span><span>1965</span></p>
+                <h3 class="diario-titular">Nace el Programa de Industrialización Fronteriza</h3>
+                <p class="diario-texto">Permitió instalar plantas de ensamblado en la frontera norte, base del sistema maquilador.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=corfo-chile" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/chile.svg" width="28" height="21" alt=""><span>Chile</span><span>1939</span></p>
+                <h3 class="diario-titular">Se crea la CORFO para fomentar la producción nacional</h3>
+                <p class="diario-texto">La Corporación de Fomento de la Producción financió y puso en marcha industrias estratégicas.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=plan-vallejo-colombia" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/colombia.svg" width="28" height="21" alt=""><span>Colombia</span><span>1967</span></p>
+                <h3 class="diario-titular">Plan Vallejo: insumos sin aranceles para exportar</h3>
+                <p class="diario-texto">Régimen que exime de aranceles las importaciones destinadas a producir para la exportación.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=promocion-industrial-peru" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/peru.svg" width="28" height="21" alt=""><span>Perú</span><span>1959</span></p>
+                <h3 class="diario-titular">Perú promueve su industria con beneficios tributarios</h3>
+                <p class="diario-texto">Ley que otorgó beneficios impositivos para instalar y ampliar establecimientos industriales.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=promocion-industrial-uruguay" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/uruguay.svg" width="28" height="21" alt=""><span>Uruguay</span><span>1974</span></p>
+                <h3 class="diario-titular">Uruguay lanza su ley de promoción industrial</h3>
+                <p class="diario-texto">Régimen de incentivos y exoneraciones para proyectos industriales, con foco en la exportación.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=zona-franca-manaus-brasil" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt=""><span>Brasil</span><span>1967</span></p>
+                <h3 class="diario-titular">Zona Franca de Manaus: la industria llega a la Amazonía</h3>
+                <p class="diario-texto">Área de incentivos fiscales creada para instalar un polo industrial en plena selva amazónica.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=cvf-venezuela" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/venezuela.svg" width="28" height="21" alt=""><span>Venezuela</span><span>1946</span></p>
+                <h3 class="diario-titular">Nace la Corporación Venezolana de Fomento</h3>
+                <p class="diario-texto">Organismo estatal creado para financiar y promover el desarrollo de la industria nacional.</p>
+              </div>
+            </a></li>
+            <li><a class="politica" href="politicas.html?p=ley-de-maquila-paraguay" tabindex="-1">
+              <div class="diario">
+                <p class="diario-cab"><img class="diario-bandera" src="img/banderas/paraguay.svg" width="28" height="21" alt=""><span>Paraguay</span><span>1997</span></p>
+                <h3 class="diario-titular">Paraguay aprueba la Ley de Maquila</h3>
+                <p class="diario-texto">Régimen que permite ensamblar y producir en el país para exportar, con un tributo único.</p>
+              </div>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       DISEÑADORES (granate): tira con los nombres de los diseñadores, en movimiento. Cada nombre
+       abre su ficha (ficha-disenador-….html). Al pasar el mouse la tira se frena y el nombre
+       parpadea en marrón. Lleva 4 grupos, como las décadas, porque con pocos nombres un solo grupo
+       no cubre una pantalla ancha. Para sumar un diseñador: agregarlo en LOS 4 grupos, en el mismo
+       lugar (y crear su ficha a partir de ficha-disenador-clara-porset.html).
+       ==================================================================== -->
+  <section class="disenadores" id="disenadores" aria-label="Diseñadores">
+    <div class="disenadores-pista">
+      <ul class="disenadores-grupo">
+        <li><a href="fichas-disenadores.html#clara-porset">Clara Porset</a></li>
+        <li><a href="fichas-disenadores.html#geraldo-de-barros">Geraldo de Barros</a></li>
+        <li><a href="fichas-disenadores.html#joaquim-tenreiro">Joaquim Tenreiro</a></li>
+        <li><a href="fichas-disenadores.html#lina-bo-bardi">Lina Bo Bardi</a></li>
+      </ul>
+      <ul class="disenadores-grupo" aria-hidden="true">
+        <li><a href="fichas-disenadores.html#clara-porset" tabindex="-1">Clara Porset</a></li>
+        <li><a href="fichas-disenadores.html#geraldo-de-barros" tabindex="-1">Geraldo de Barros</a></li>
+        <li><a href="fichas-disenadores.html#joaquim-tenreiro" tabindex="-1">Joaquim Tenreiro</a></li>
+        <li><a href="fichas-disenadores.html#lina-bo-bardi" tabindex="-1">Lina Bo Bardi</a></li>
+      </ul>
+      <ul class="disenadores-grupo" aria-hidden="true">
+        <li><a href="fichas-disenadores.html#clara-porset" tabindex="-1">Clara Porset</a></li>
+        <li><a href="fichas-disenadores.html#geraldo-de-barros" tabindex="-1">Geraldo de Barros</a></li>
+        <li><a href="fichas-disenadores.html#joaquim-tenreiro" tabindex="-1">Joaquim Tenreiro</a></li>
+        <li><a href="fichas-disenadores.html#lina-bo-bardi" tabindex="-1">Lina Bo Bardi</a></li>
+      </ul>
+      <ul class="disenadores-grupo" aria-hidden="true">
+        <li><a href="fichas-disenadores.html#clara-porset" tabindex="-1">Clara Porset</a></li>
+        <li><a href="fichas-disenadores.html#geraldo-de-barros" tabindex="-1">Geraldo de Barros</a></li>
+        <li><a href="fichas-disenadores.html#joaquim-tenreiro" tabindex="-1">Joaquim Tenreiro</a></li>
+        <li><a href="fichas-disenadores.html#lina-bo-bardi" tabindex="-1">Lina Bo Bardi</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       EMPRESAS (lavanda): misma lógica que Galería. Encabezado con
+       cubo en el color del sector y tira de fotos en movimiento. Todas las fotos
+       tienen el mismo tamaño (4:3). Cada foto es un botón a la ficha de esa empresa
+       (ficha-empresa-….html). Los nombres salen de los archivos de las fotos:
+       confirmarlos. Para sumar una empresa: agregarla en AMBOS grupos, en el mismo lugar.
+       ==================================================================== -->
+  <section class="sec sec--empresas" id="empresas" aria-labelledby="t-empresas">
+    <header class="sec-cab">
+      <span class="sec-cubo" aria-hidden="true"></span>
+      <div class="sec-cab-in">
+        <h2 id="t-empresas" class="sec-titulo">Empresas</h2>
+      </div>
+    </header>
+    <div class="sec-cuerpo">
+      <div class="empresas" role="group" aria-label="Empresas en movimiento">
+        <div class="empresas-pista">
+          <ul class="empresas-grupo">
+            <li><a class="empresa" href="fichaempresas.html#cic"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="Fotografía histórica en blanco y negro de un taller industrial: obreros posando entre grandes estructuras metálicas apiladas, junto a un vehículo de madera"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#ypf"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="Camión cisterna de kerosene con el logo YPF, estacionado frente a dos portones con el mismo logo"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#siam-di-tella"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="Vista aérea de la fábrica S.I.A.M. Di Tella, con su techo de galpones en diente de sierra y el nombre en el frente"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+          </ul>
+          <ul class="empresas-grupo" aria-hidden="true">
+            <li><a class="empresa" href="fichaempresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichaempresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       MANIFIESTO (pasto). Borrador: se reemplaza por el texto de la cátedra.
+       ==================================================================== -->
+  <section class="sec sec--manifiesto" id="manifiesto" aria-labelledby="t-manifiesto">
+    <header class="sec-cab">
+      <span class="sec-cubo" aria-hidden="true"></span>
+      <div class="sec-cab-in">
+        <h2 id="t-manifiesto" class="sec-titulo">Manifiesto</h2>
+      </div>
+    </header>
+    <div class="sec-cuerpo">
+      <div class="sec-cuerpo-in manifiesto-grid">
+        <p class="manifiesto-lema">Conocé la industria latinoamericana que casi nunca se ve.</p>
+        <div class="manifiesto-texto">
+          <p>Materia Sur es un proyecto de investigación de cátedra. Reúne las industrias que Latinoamérica ya tiene y que casi nunca se ven, y las pone en un mapa histórico, social, cultural y político.</p>
+          <p>Pensamos el diseño desde los productos que usamos a diario y que construyen nuestra forma de ser y habitar la región.</p>
+          <p>Trabajamos en secuencia, entre estudiantes y docentes: primero relevamos, país por país, instituciones y cámaras sectoriales desde 1950; después documentamos cada producto en su propia ficha.</p>
+          <p>Luego ubicamos cada producto en su contexto, con su territorio, su época, su economía, su producción y su cultura. Así revalorizamos la producción industrial autóctona y la entendemos desde este lado sur del mundo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================================
+     CONTACTO (cubo mandarina, cuerpo noche) + PIE: mail · legales · copyright · volver arriba
+     ====================================================================== -->
+<footer class="home-pie sec sec--contacto" id="contacto">
+  <header class="sec-cab">
+    <span class="sec-cubo" aria-hidden="true"></span>
+    <div class="sec-cab-in">
+      <h2 class="sec-titulo">Contacto</h2>
+    </div>
+  </header>
+  <div class="home-pie-inner">
+    <a class="home-pie-contacto" href="mailto:soporte.materiasur@gmail.com">soporte.materiasur@gmail.com</a>
+
+    <div class="home-pie-columnas">
+      <div>
+        <ul class="home-pie-lista">
+          <li><a href="legales.html">Información legal</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="home-pie-base">
+    <p class="home-pie-copy">© 2026 Materia Sur.</p>
+    <a class="home-pie-subir" href="#inicio" aria-label="Volver arriba">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+  </div>
+</footer>
+</body>
+</html>
