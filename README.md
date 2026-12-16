@@ -2,11 +2,11 @@
 
 **Diseño, historia y cultura material en América Latina.**
 
+Acceso mediante https://oyarvideconsuelo-a11y.github.io/proyecto.materia.sur/
+
 Materia Sur es un proyecto de investigación de cátedra (FADU) que reúne las industrias que Latinoamérica ya tiene y que casi nunca se ven, y las pone en un mapa histórico, social, cultural y político. Pensamos el diseño desde los productos que usamos a diario y que construyen nuestra forma de ser y habitar la región.
 
 El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, país por país, instituciones y cámaras sectoriales desde 1950; después se documenta cada producto en su propia ficha; por último se ubica cada producto en su contexto (territorio, época, economía, producción y cultura).
-
-Este repositorio contiene la **versión 16.12 del sitio web** (paleta nueva y fichas de países, productos, empresas y diseñadores).
 
 ---
 
