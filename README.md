@@ -6,7 +6,8 @@ Materia Sur es un proyecto de investigación de cátedra (FADU) que reúne las i
 
 El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, país por país, instituciones y cámaras sectoriales desde 1950; después se documenta cada producto en su propia ficha; por último se ubica cada producto en su contexto (territorio, época, economía, producción y cultura).
 
-Este repositorio contiene la **versión 16.12 del sitio web** (paleta nueva y fichas de países, productos, empresas y diseñadores).
+
+**Sitio web:** https://oyarvideconsueloscript.github.io/proyecto.materia.sur
 
 ---
 
@@ -21,15 +22,6 @@ Este repositorio contiene la **versión 16.12 del sitio web** (paleta nueva y fi
 - El menú móvil y el buscador se resuelven con `input[type=checkbox]` + `label` y `details/summary`.
 - Tipografías desde Google Fonts: Archivo, Source Serif 4 e IBM Plex Mono.
 - El mapa interactivo es un embed de Google My Maps dentro de `mapainteractivo.html`.
-
-## Cómo verlo
-
-No hay nada que instalar. Abrí `index.html` en el navegador o levantá un servidor estático:
-
-```bash
-python3 -m http.server 8000
-# http://localhost:8000
-```
 
 ## Estructura
 
@@ -93,8 +85,6 @@ Toda la paleta vive en el bloque `00` de `stylesheet.css`. **Para cambiar un col
 | `--mar` | `#1758A3` | Línea de tiempo |
 | `--pasto` | `#1F5B42` | Manifiesto y panel "Citas y lecturas" |
 
-El color `--arena` (`#BA774A`) se retiró de la paleta.
-
 Criterios:
 
 - **Accesibilidad:** contrastes verificados contra WCAG AA (texto normal ≥ 4,5; texto grande y gráficos ≥ 3). Los pares que no llegan están marcados en el CSS y se usan solo en texto grande en negrita o en gráficos.
@@ -137,57 +127,14 @@ El título se achica solo si la palabra más larga no entra: el HTML lleva `styl
 
 **Convención de nombres:** minúsculas, sin tildes, palabras separadas con guion.
 
-## Estado
-
-**Hecho**
-
-- Home con paleta y orden nuevos (versión 16.12).
-- Galería y 10 fichas de producto en la lógica visual nueva.
-- 4 fichas de empresa (Unilabor, CIC, YPF, SIAM Di Tella) y 4 de diseñador (Clara Porset, Geraldo de Barros, Joaquim Tenreiro, Lina Bo Bardi).
-- 21 fichas de país, con mapa por país.
-- 404, CSP, CI, `proyecto/seguridad.md`, `proyecto/testing.md` y `proyecto/firewall.py`.
-- Animaciones del sitio anterior conservadas (tiras, parpadeo, aparición al desplazarse, transiciones) y extendidas a las fichas.
-- Línea de tiempo (con anclas `id="1930"` … `id="2020"`).
-- Fichas de acontecimiento en dos archivos: `fichas-acontecimientos.html` (eventos históricos) y `fichas-politicaspublicas.html` (políticas públicas, incluidas las 10 del home).
-- Datos reales en las 21 fichas de país (ver más abajo).
-- Responsive de tablet y celular (bloque 20 del CSS).
-- Mapa interactivo (embed) e ilustración del mapa con 182 sitios en 10 países.
-
-**Pendiente**
-
-- Texto, imagen, cita y fuentes de cada ficha de acontecimiento (hoy entre corchetes; título, país, año y bajada ya están).
-- Dato de industria en el PIB de Venezuela; revisar con la cátedra los de los demás países.
-- Texto editorial del «Estado actual» de cada país (hoy resume los datos).
-- `legales.html`: información legal.
-
-**A reemplazar o completar**
-
-- Las fotos de `img/paises/brasil-0*.jpg` (recortes de la maqueta) y las de los demás países (hoy `[FOTO]`).
-- Las imágenes de `img/empresas/unilabor-0*.jpg`, `img/disenadores/clara-porset-*.jpg` y `img/galeria/porset-chaise.jpg` son recortes provisionales de las maquetas: sustituir por los originales (con créditos).
-- Langenbach & Tenreiro (fabricante de la Chaise longue de balanço, Río de Janeiro): su ficha está guardada aparte, fuera del sitio, hasta definir en el manifiesto si cuenta como empresa o como diseñador. Falta además su foto y sus datos.
-- Todos los textos entre corchetes `[…]` de las fichas nuevas (fechas, citas, contexto).
-- Código de la Porset Chaise: MS-0010 (la maqueta decía MS-0001, que ya es la Cadeira de Três Pés).
-
-**A verificar con la cátedra**
-
-- Titulares, años y textos de las 10 políticas públicas (hoy son contenido de referencia).
-- Nombres de las empresas (salen de los nombres de archivo de las fotos).
-- Texto final del Manifiesto (hoy es un borrador).
-- Orientación del mapa: se decidió dejarlo como está (0°); no hay nada que regenerar.
-- Marco legal: derechos de imagen, contenido original y marco institucional.
-
 ## Contexto institucional
-
 Proyecto de la Facultad de Arquitectura, Diseño y Urbanismo (FADU), que arranca en el ciclo académico 2027 con trabajo de pasantes.
 
 ## Contacto
-
 soporte.materiasur@gmail.com
 
 ## Licencia y derechos
-
 © 2026 Materia Sur. Todos los derechos reservados.
-
 Las imágenes de productos, empresas y archivo pertenecen a sus autores y fuentes. Todavía no hay licencia definida para el código ni para el contenido: queda pendiente junto con el marco legal.
 
 
