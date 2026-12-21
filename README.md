@@ -136,9 +136,3 @@ soporte.materiasur@gmail.com
 ## Licencia y derechos
 © 2026 Materia Sur. Todos los derechos reservados.
 Las imágenes de productos, empresas y archivo pertenecen a sus autores y fuentes. Todavía no hay licencia definida para el código ni para el contenido: queda pendiente junto con el marco legal.
-
-
-## Ícono de la solapa y marca
-- `favicon.svg` (vectorial, el que usan los navegadores actuales), `favicon.ico` (16/32/48 px), y `apple-touch-icon.png` (180). Todas las páginas los enlazan en el `<head>`.
-- El ícono es el diseño de Consuelo (monograma «MS» sobre el dibujo del mapa, fondo barro). `favicon.svg` lleva la textura incrustada (≈220 KB); `favicon.ico` y los PNG se generaron desde ese mismo SVG.
-- `img/marca/`: los tres logos completos (barro, barro con mapa, pasto) para usar en tamaños grandes.
