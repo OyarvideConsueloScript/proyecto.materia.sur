@@ -10,7 +10,7 @@ Sitio web: https://oyarvideconsueloscript.github.io/proyecto.materia.sur
 
 ## Stack
 
-- HTML + CSS puros. Sin frameworks ni build. Único script: `animaciones.js`, archivo central del movimiento que necesita JavaScript (hoy solo lo carga `lineadetiempo.html`, CSP `script-src 'self'`), que cierra cada década al salir de la pantalla.
+- HTML + CSS puros. Único script: `animaciones.js`, archivo central del movimiento que necesita JavaScript (hoy solo lo carga `lineadetiempo.html`, CSP `script-src 'self'`), que cierra cada década al salir de la pantalla.
 - Una sola hoja de estilo (`stylesheet.css`) que llaman todas las páginas.
 - Las tiras en movimiento (galería, décadas, países, políticas públicas, diseñadores, empresas) son animaciones CSS.
 - Flechas de las tiras del home (Productos y objetos, Empresas, Políticas públicas; en esta última, 10 paradas, una por portada): solo CSS, bloque 21. Son círculos (misma estética que el botón de volver arriba del pie) y llevan a la parada anterior o siguiente sin esperar el giro. El traspaso es suave: al primer toque la tira se desliza con una curva de 0,9 s desde el punto donde iba girando hasta la parada, y después se mueve de parada en parada igual. Elegida una parada, la tira queda en manos del usuario hasta recargar la página. Cada estado es una casilla radio (0 = giro automático, h = traspaso, p<a>-<b> = paso entre dos paradas). Productos tiene 6 paradas (columnas de los módulos de 5 y de 3) y Empresas 4 (una por foto). Para sumar un producto o una empresa hay que sumar su parada: casillas, flechas y reglas del bloque 21. Con "menos movimiento" las flechas se ocultan.
@@ -92,7 +92,6 @@ Criterios:
 ## Cómo sumar contenido
 
 Un diseñador, país, década, política o empresa en una tira. Las tiras se duplican para que el movimiento no deje huecos. Hay que agregar el ítem en todos los grupos de la tira, en el mismo lugar:
-
 - Países, galería, políticas y empresas: 2 grupos.
 - Décadas y diseñadores: 4 grupos (para que no queden huecos en pantallas anchas).
 - Países: respetar el orden alfabético.
