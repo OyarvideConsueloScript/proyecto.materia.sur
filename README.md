@@ -121,22 +121,12 @@ El título se achica solo si la palabra más larga no entra: el HTML lleva `styl
 
 **Un diseñador, una empresa o un país nuevos.** Duplicar un `<article>` dentro de `fichas-disenadores.html`, `fichas-empresas.html` o `fichas-paises.html` y cambiar su `id` y `data-slug`; para el diseñador, sumar su nombre en los 4 grupos de la tira `section.disenadores` del home. Cada archivo muestra una sola ficha a la vez (la del ancla de la URL, o la primera si no hay ancla); no hace falta tocar CSS.
 
-Convención de nombres: minúsculas, sin tildes, palabras separadas con guion.
 
 ## Contexto institucional
-
 Proyecto de la Facultad de Arquitectura, Diseño y Urbanismo (FADU), que arranca en el ciclo académico 2027 con trabajo de pasantes.
 
 ## Contacto
-
 soporte.materiasur@gmail.com
 
 ## Licencia y derechos
-
 © 2026 Materia Sur. Todos los derechos reservados. Las imágenes de productos, empresas y archivo pertenecen a sus autores y fuentes. Todavía no hay licencia definida para el código ni para el contenido: queda pendiente junto con el marco legal.
-
-## Ícono de la solapa y marca
-
-- `favicon.svg` (vectorial, el que usan los navegadores actuales), `favicon.ico` (16/32/48 px), y `apple-touch-icon.png` (180). Todas las páginas los enlazan en el `<head>`.
-- El ícono es el diseño de Consuelo (monograma «MS» sobre el dibujo del mapa, fondo barro). `favicon.svg` lleva la textura incrustada (≈220 KB); `favicon.ico` y los PNG se generaron desde ese mismo SVG.
-- `img/marca/`: los tres logos completos (barro, barro con mapa, pasto) para usar en tamaños grandes.
