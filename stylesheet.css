@@ -1892,3 +1892,12 @@ body { overflow-wrap: break-word; -webkit-text-size-adjust: 100%; text-size-adju
 .pais-empresa .ph--mar { background: var(--mar); color: var(--cal); }
 .pais-empresa .ph--cal { background: var(--cal); color: var(--noche); }
 .pais-empresa .ph--granate { background: var(--granate); color: var(--cal); }
+
+/* Hechos sin cargar (marcadores): se ven como ejemplo y no son enlaces */
+.grupo--vacio { cursor: default; }
+.politica--vacia { cursor: default; }
+.politica--vacia:hover .diario { outline: none; }
+.politica--vacia:hover .diario-titular { text-decoration: none; }
+.acon-card--vacia { cursor: default; }
+.acon-card--vacia:hover .diario::after { opacity: 0; }
+.acon-card--vacia:hover .diario-titular { text-decoration: none; }

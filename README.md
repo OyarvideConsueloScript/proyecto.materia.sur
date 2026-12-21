@@ -4,13 +4,13 @@
 
 Materia Sur es un proyecto de investigación de cátedra (FADU) que reúne las industrias que Latinoamérica ya tiene y que casi nunca se ven, y las pone en un mapa histórico, social, cultural y político. Pensamos el diseño desde los productos que usamos a diario y que construyen nuestra forma de ser y habitar la región.
 
-El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, país por país, instituciones y cámaras sectoriales desde 1930; después se documenta cada producto en su propia ficha; por último se ubica cada producto en su contexto (territorio, época, economía, producción y cultura).
+El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, país por país, instituciones y cámaras sectoriales desde 1950; después se documenta cada producto en su propia ficha; por último se ubica cada producto en su contexto (territorio, época, economía, producción y cultura).
 
 Sitio web: https://oyarvideconsueloscript.github.io/proyecto.materia.sur
 
 ## Stack
 
-- HTML + CSS puros. Único script: `animaciones.js`, archivo central del movimiento que necesita JavaScript (hoy solo lo carga `lineadetiempo.html`, CSP `script-src 'self'`), que cierra cada década al salir de la pantalla.
+- HTML + CSS puros. Sin frameworks ni build. Único script: `animaciones.js`, archivo central del movimiento que necesita JavaScript (hoy solo lo carga `lineadetiempo.html`, CSP `script-src 'self'`), que cierra cada década al salir de la pantalla.
 - Una sola hoja de estilo (`stylesheet.css`) que llaman todas las páginas.
 - Las tiras en movimiento (galería, décadas, países, políticas públicas, diseñadores, empresas) son animaciones CSS.
 - Flechas de las tiras del home (Productos y objetos, Empresas, Políticas públicas; en esta última, 10 paradas, una por portada): solo CSS, bloque 21. Son círculos (misma estética que el botón de volver arriba del pie) y llevan a la parada anterior o siguiente sin esperar el giro. El traspaso es suave: al primer toque la tira se desliza con una curva de 0,9 s desde el punto donde iba girando hasta la parada, y después se mueve de parada en parada igual. Elegida una parada, la tira queda en manos del usuario hasta recargar la página. Cada estado es una casilla radio (0 = giro automático, h = traspaso, p<a>-<b> = paso entre dos paradas). Productos tiene 6 paradas (columnas de los módulos de 5 y de 3) y Empresas 4 (una por foto). Para sumar un producto o una empresa hay que sumar su parada: casillas, flechas y reglas del bloque 21. Con "menos movimiento" las flechas se ocultan.
@@ -35,8 +35,8 @@ Sitio web: https://oyarvideconsueloscript.github.io/proyecto.materia.sur
 ├── fichas-productos.html      Las 10 fichas de producto
 ├── fichas-empresas.html         Las 4 fichas de empresa (CIC, SIAM Di Tella, Unilabor, YPF)
 ├── fichas-disenadores.html    Las 4 fichas de diseñador
-├── fichas-acontecimientos.html  137 fichas de eventos históricos (una por ancla, enlazadas desde la línea de tiempo): fichas-acontecimientos.html#<país>-<año>-<título>
-├── fichas-politicaspublicas.html  83 fichas de políticas públicas (73 de la línea de tiempo + las 10 de política industrial): fichas-politicaspublicas.html#corfo-chile
+├── fichas-acontecimientos.html  1 ficha plantilla de evento histórico con marcadores [entre corchetes], lista para cargar a mano desde el relevamiento: fichas-acontecimientos.html#plantilla-evento-historico
+├── fichas-politicaspublicas.html  10 fichas de política industrial (CORFO, Plano de Metas, Ley 19.640, etc.): fichas-politicaspublicas.html#corfo-chile
 ├── animaciones.js             Animaciones con JavaScript, en un solo archivo (equivalente de stylesheet.css para el movimiento)
 ├── stylesheet.css             Única hoja de estilo
 └── img/
@@ -92,6 +92,7 @@ Criterios:
 ## Cómo sumar contenido
 
 Un diseñador, país, década, política o empresa en una tira. Las tiras se duplican para que el movimiento no deje huecos. Hay que agregar el ítem en todos los grupos de la tira, en el mismo lugar:
+
 - Países, galería, políticas y empresas: 2 grupos.
 - Décadas y diseñadores: 4 grupos (para que no queden huecos en pantallas anchas).
 - Países: respetar el orden alfabético.
@@ -107,7 +108,7 @@ Las fichas de producto, empresa y diseñador (y, con variaciones, la de país) c
 
 El título se achica solo si la palabra más larga no entra: el HTML lleva `style="--n:<letras de la palabra más larga>"`. El mosaico tiene variantes según la cantidad de imágenes (`--unica`, `--dos`, `--tres`, `--cuatro-a` para empresas, `--cuatro-b` para diseñadores); con fotos verticales o casi cuadradas se agrega `--contiene`. Los textos entre corchetes […] son placeholders por completar.
 
-**Ficha de acontecimiento** (`.ficha--acontecimiento`, mandarina; bloque 19 del CSS). Maqueta «Hechos relevantes»: portada mandarina con título y bajada + panel noche (país, año, década, tema); imagen principal en mar con pie de imagen; cuerpo con autoría, fecha y relacionados a la izquierda y texto, cita granate y fuentes pasto a la derecha; «Más acontecimientos» con tres tarjetas. Las 10 políticas del home abren su ficha en `fichas-acontecimientos.html#<política>` (los slugs son los de las tarjetas del home). Para sumar un acontecimiento: duplicar un `<article class="ficha ficha--acontecimiento">`, cambiar su `id` y `data-slug`, y agregar la tarjeta en AMBOS grupos de la tira del home y, si corresponde, en la ficha del país.
+**Ficha de acontecimiento** (`.ficha--acontecimiento`, mandarina; bloque 19 del CSS). Maqueta «Hechos relevantes»: portada mandarina con título y bajada + panel noche (país, año, fecha, tema); imagen principal en mar con pie de imagen; cuerpo con autoría, fecha y relacionados a la izquierda y texto, cita granate y fuentes pasto a la derecha; «Más acontecimientos» con tres tarjetas. Las 10 políticas del home abren su ficha en `fichas-politicaspublicas.html#<política>`; `fichas-acontecimientos.html` trae una plantilla con marcadores para cargar eventos históricos (los slugs son los de las tarjetas del home). Para sumar un acontecimiento: duplicar un `<article class="ficha ficha--acontecimiento">`, cambiar su `id` y `data-slug`, y agregar la tarjeta en AMBOS grupos de la tira del home y, si corresponde, en la ficha del país.
 
 **Ficha de país** (`.ficha--pais`, esquema V3, bloque 22 del CSS). Orden de lectura: portada (mapa grande que ocupa todo el panel en noche, con el nombre apoyado sobre su borde inferior, habitantes e idioma y tres fotos) → Datos relevantes (ladrillo) → Citas y lecturas (pasto) junto a Historia (barro; trae el «Estado actual» con datos reales y un marcador para el texto editorial) → Producción (maíz; fila con el movimiento y las flechas redondas del home, una tarjeta por producto: gira sola, se frena con el mouse y las flechas van de a una; se repite hasta 8 tarjetas por grupo, y con una sola ficha queda fija). Los países sin empresas cargadas muestran la misma fila con tarjetas de ejemplo ([FOTO] · [Empresa] · [Industria]) para que se vea cómo queda; al cargar una empresa real reemplaza a esas tarjetas → línea de tiempo del país (mar; las décadas con hechos cargados salen en negrita y subrayadas en maíz; las demás, apagadas; todas enlazan a `lineadetiempo.html#<década>`) → Acontecimientos (portadas de diario con el mismo aspecto de Políticas públicas del home; «Materia Sur» queda solo para lectores de pantalla) → Industrias principales (ladrillo; torta con el % de industria en el PIB, sin torta si el dato está pendiente) junto a Diseñadores/as (granate; título y listado enlazado a sus fichas, sin desplegable) → Empresas (lavanda; misma fila animada que Producción, con las empresas del país y su foto: Argentina CIC, YPF y SIAM Di Tella; Brasil Unilabor) → Producción actual (barro; enlaces a las últimas noticias, fichas de productos y diseñadores). Las 21 fichas se generan igual y traen datos reales (habitantes: ONU, World Population Prospects 2024, 1 de julio de 2023, redondeado al millar; idioma; industria en el PIB: CIA World Factbook, según Wikipedia, 2023–2024, Venezuela pendiente; hechos por década de la línea de tiempo). En celular las columnas se apilan (historia antes que citas) y las filas de Producción y Empresas se deslizan en horizontal; en tablet se mantienen las dos columnas. Para sumar una relación, editar el listado, la tarjeta o el producto correspondiente en esa ficha.
 
@@ -120,12 +121,22 @@ El título se achica solo si la palabra más larga no entra: el HTML lleva `styl
 
 **Un diseñador, una empresa o un país nuevos.** Duplicar un `<article>` dentro de `fichas-disenadores.html`, `fichas-empresas.html` o `fichas-paises.html` y cambiar su `id` y `data-slug`; para el diseñador, sumar su nombre en los 4 grupos de la tira `section.disenadores` del home. Cada archivo muestra una sola ficha a la vez (la del ancla de la URL, o la primera si no hay ancla); no hace falta tocar CSS.
 
+Convención de nombres: minúsculas, sin tildes, palabras separadas con guion.
 
 ## Contexto institucional
+
 Proyecto de la Facultad de Arquitectura, Diseño y Urbanismo (FADU), que arranca en el ciclo académico 2027 con trabajo de pasantes.
 
 ## Contacto
+
 soporte.materiasur@gmail.com
 
 ## Licencia y derechos
+
 © 2026 Materia Sur. Todos los derechos reservados. Las imágenes de productos, empresas y archivo pertenecen a sus autores y fuentes. Todavía no hay licencia definida para el código ni para el contenido: queda pendiente junto con el marco legal.
+
+## Ícono de la solapa y marca
+
+- `favicon.svg` (vectorial, el que usan los navegadores actuales), `favicon.ico` (16/32/48 px), y `apple-touch-icon.png` (180). Todas las páginas los enlazan en el `<head>`.
+- El ícono es el diseño de Consuelo (monograma «MS» sobre el dibujo del mapa, fondo barro). `favicon.svg` lleva la textura incrustada (≈220 KB); `favicon.ico` y los PNG se generaron desde ese mismo SVG.
+- `img/marca/`: los tres logos completos (barro, barro con mapa, pasto) para usar en tamaños grandes.
