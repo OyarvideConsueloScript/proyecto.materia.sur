@@ -6,7 +6,7 @@ Materia Sur es un proyecto de investigación de cátedra (FADU) que reúne las i
 
 El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, país por país, instituciones y cámaras sectoriales desde 1950; después se documenta cada producto en su propia ficha; por último se ubica cada producto en su contexto (territorio, época, economía, producción y cultura)
 
-**Sitio:** https://github.com/OyarvideConsueloScript/proyecto.materia.sur
+**Sitio:** https://oyarvideconsueloscript.github.io/proyecto.materia.sur/
 
 ---
 
