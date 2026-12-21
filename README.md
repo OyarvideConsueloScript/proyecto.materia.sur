@@ -6,17 +6,14 @@ Materia Sur es un proyecto de investigación de cátedra (FADU) que reúne las i
 
 El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, país por país, instituciones y cámaras sectoriales desde 1950; después se documenta cada producto en su propia ficha; por último se ubica cada producto en su contexto (territorio, época, economía, producción y cultura).
 
-
-**Sitio web:** https://oyarvideconsueloscript.github.io/proyecto.materia.sur
-
----
+Sitio web: https://oyarvideconsueloscript.github.io/proyecto.materia.sur
 
 ## Stack
 
-- **HTML + CSS puros.** Sin frameworks ni build. Único script: `animaciones.js`, archivo central del movimiento que necesita JavaScript (hoy solo lo carga `lineadetiempo.html`, CSP `script-src 'self'`), que cierra cada década al salir de la pantalla.
-- Una **sola hoja de estilo** (`stylesheet.css`) que llaman todas las páginas.
+- HTML + CSS puros. Sin frameworks ni build. Único script: `animaciones.js`, archivo central del movimiento que necesita JavaScript (hoy solo lo carga `lineadetiempo.html`, CSP `script-src 'self'`), que cierra cada década al salir de la pantalla.
+- Una sola hoja de estilo (`stylesheet.css`) que llaman todas las páginas.
 - Las tiras en movimiento (galería, décadas, países, políticas públicas, diseñadores, empresas) son animaciones CSS.
-- Flechas de las tiras del home (Productos y objetos, Empresas, Políticas públicas; en esta última, 10 paradas, una por portada): solo CSS, bloque 21. Son círculos (misma estética que el botón de volver arriba del pie) y llevan a la parada anterior o siguiente sin esperar el giro. El traspaso es suave: al primer toque la tira se desliza con una curva de 0,9 s desde el punto donde iba girando hasta la parada, y después se mueve de parada en parada igual. Elegida una parada, la tira queda en manos del usuario hasta recargar la página. Cada estado es una casilla `radio` (0 = giro automático, `h` = traspaso, `p<a>-<b>` = paso entre dos paradas). Productos tiene 6 paradas (columnas de los módulos de 5 y de 3) y Empresas 4 (una por foto). Para sumar un producto o una empresa hay que sumar su parada: casillas, flechas y reglas del bloque 21. Con "menos movimiento" las flechas se ocultan.
+- Flechas de las tiras del home (Productos y objetos, Empresas, Políticas públicas; en esta última, 10 paradas, una por portada): solo CSS, bloque 21. Son círculos (misma estética que el botón de volver arriba del pie) y llevan a la parada anterior o siguiente sin esperar el giro. El traspaso es suave: al primer toque la tira se desliza con una curva de 0,9 s desde el punto donde iba girando hasta la parada, y después se mueve de parada en parada igual. Elegida una parada, la tira queda en manos del usuario hasta recargar la página. Cada estado es una casilla radio (0 = giro automático, h = traspaso, p<a>-<b> = paso entre dos paradas). Productos tiene 6 paradas (columnas de los módulos de 5 y de 3) y Empresas 4 (una por foto). Para sumar un producto o una empresa hay que sumar su parada: casillas, flechas y reglas del bloque 21. Con "menos movimiento" las flechas se ocultan.
 - Decisiones de diseño cerradas el 21/12: tablet con cuerpo de 12 pt y etiquetas de ficha de 9 pt (bloque 20); lupa siempre visible junto a la hamburguesa en celular (el campo baja como franja bajo la barra); en celular las fichas apiladas muestran primero el panel con título y datos y después las fotos. Se mantienen el corte de la barra en 680 px y la lavanda sobre barro sin subrayado.
 - "Galería" de la barra es un botón (no un enlace) que abre un menú desplegable con dos opciones: Productos y objetos (`galeria-productos.html`, maíz) y Empresas (`galeria-empresas.html`, lavanda). Solo CSS: en escritorio y tablet se abre con hover, con clic o con foco; en celular es una fila del menú hamburguesa que se despliega al tocarla (casilla `#sub-galeria`, cerrada de entrada). El enlace "Galería" toma el color de la subsección actual (`data-sec` en el `<li class="ms-sub">`). La barra va igual en todas las páginas; cambia solo `aria-current` de las subopciones y `data-sec`.
 - El menú móvil y el buscador se resuelven con `input[type=checkbox]` + `label` y `details/summary`.
@@ -32,9 +29,8 @@ El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, paí
 ├── galeria-empresas.html      Galería de empresas (lavanda), misma grilla que galeria-productos.html: fotos originales a su proporción (`img/empresas/*-original.jpg`)
 ├── lineadetiempo.html         Línea de tiempo (1930–2020)
 ├── mapainteractivo.html       Mapa interactivo (embed de Google My Maps)
-├── 404.html                   Página de error genérica
-├── proyecto/                  Todo lo que no es una página: seguridad.md (requisitos SEC y LLM, cabeceras, SBOM, runbook), testing.md (pruebas por ID y criterio de publicación), arquitectura.md (componentes, flujo, decisiones, despliegue) y firewall.py (auditoría del sitio + firewall de LLM + corrida adversarial, un solo comando)
-├── .github/                   CI: corre firewall.py en cada push y PR
+├── .github/                   `firewall.py` (auditoría del sitio + firewall de LLM + corrida adversarial, un solo comando: `python3 .github/firewall.py`) y `workflows/verificar.yml` (CI: lo corre en cada push y PR)
+├── .well-known/               `security.txt`: contacto de seguridad (RFC 9116) y, como comentarios, seguridad (requisitos SEC y LLM, cabeceras, SBOM, runbook), testing (pruebas por ID y criterio de publicación) y arquitectura (componentes, flujo, decisiones, despliegue)
 ├── fichas-paises.html         Las 21 fichas de país en un solo archivo (una subpágina por país: fichas-paises.html#chile)
 ├── fichas-productos.html      Las 10 fichas de producto
 ├── fichas-empresas.html         Las 4 fichas de empresa (CIC, SIAM Di Tella, Unilabor, YPF)
@@ -70,7 +66,7 @@ El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, paí
 
 ## Sistema de diseño
 
-Toda la paleta vive en el bloque `00` de `stylesheet.css`. **Para cambiar un color se cambia ahí y nada más**: ninguna otra regla tiene un hex suelto.
+Toda la paleta vive en el bloque 00 de `stylesheet.css`. Para cambiar un color se cambia ahí y nada más: ninguna otra regla tiene un hex suelto.
 
 | Nombre | Hex | Uso |
 |---|---|---|
@@ -87,15 +83,15 @@ Toda la paleta vive en el bloque `00` de `stylesheet.css`. **Para cambiar un col
 
 Criterios:
 
-- **Accesibilidad:** contrastes verificados contra WCAG AA (texto normal ≥ 4,5; texto grande y gráficos ≥ 3). Los pares que no llegan están marcados en el CSS y se usan solo en texto grande en negrita o en gráficos.
-- **Estados (hover, activo, foco):** el color elegido va **al 100 %**, sin tintas, mezclas ni versiones al 50 %.
-- **Barra superior:** siempre en barro con letras en cal, sin estado activo de página; solo cambia de color al tocar.
-- **Encabezados de sector:** siempre sobre barro con el título en cal; el cubo toma el color del sector. Solo el Manifiesto va sobre cal con título en pasto.
-- Incluye enlace "Ir al contenido" (`skip-link`), textos alternativos en las imágenes y `aria-hidden` / `tabindex="-1"` en los grupos duplicados de las tiras.
+- Accesibilidad: contrastes verificados contra WCAG AA (texto normal ≥ 4,5; texto grande y gráficos ≥ 3). Los pares que no llegan están marcados en el CSS y se usan solo en texto grande en negrita o en gráficos.
+- Estados (hover, activo, foco): el color elegido va al 100 %, sin tintas, mezclas ni versiones al 50 %.
+- Barra superior: siempre en barro con letras en cal, sin estado activo de página; solo cambia de color al tocar.
+- Encabezados de sector: siempre sobre barro con el título en cal; el cubo toma el color del sector. Solo el Manifiesto va sobre cal con título en pasto.
+- Incluye enlace "Ir al contenido" (skip-link), textos alternativos en las imágenes y `aria-hidden` / `tabindex="-1"` en los grupos duplicados de las tiras.
 
 ## Cómo sumar contenido
 
-**Un diseñador, país, década, política o empresa en una tira.** Las tiras se duplican para que el movimiento no deje huecos. Hay que agregar el ítem en **todos los grupos de la tira, en el mismo lugar**:
+Un diseñador, país, década, política o empresa en una tira. Las tiras se duplican para que el movimiento no deje huecos. Hay que agregar el ítem en todos los grupos de la tira, en el mismo lugar:
 
 - Países, galería, políticas y empresas: 2 grupos.
 - Décadas y diseñadores: 4 grupos (para que no queden huecos en pantallas anchas).
@@ -105,12 +101,12 @@ Criterios:
 
 Las fichas de producto, empresa y diseñador (y, con variaciones, la de país) comparten estructura y cambian solo el color del sector (`.ficha--producto` maíz, `.ficha--empresa` lavanda, `.ficha--disenador` granate). Cuatro bandas:
 
-1. **Portada**: panel noche con título y datos en mono (38 %) + mosaico de imágenes (62 %).
-2. **Cita destacada** en el color del sector.
-3. **Citas y lecturas**: panel pasto con barras del color del sector (cita, "En Materia Sur", "Para consultar").
-4. **Cuerpo** sobre barro (Historia o Trayectoria, datos, registro).
+1. Portada: panel noche con título y datos en mono (38 %) + mosaico de imágenes (62 %).
+2. Cita destacada en el color del sector.
+3. Citas y lecturas: panel pasto con barras del color del sector (cita, "En Materia Sur", "Para consultar").
+4. Cuerpo sobre barro (Historia o Trayectoria, datos, registro).
 
-El título se achica solo si la palabra más larga no entra: el HTML lleva `style="--n:<letras de la palabra más larga>"`. El mosaico tiene variantes según la cantidad de imágenes (`--unica`, `--dos`, `--tres`, `--cuatro-a` para empresas, `--cuatro-b` para diseñadores); con fotos verticales o casi cuadradas se agrega `--contiene`. Los textos entre corchetes `[…]` son placeholders por completar.
+El título se achica solo si la palabra más larga no entra: el HTML lleva `style="--n:<letras de la palabra más larga>"`. El mosaico tiene variantes según la cantidad de imágenes (`--unica`, `--dos`, `--tres`, `--cuatro-a` para empresas, `--cuatro-b` para diseñadores); con fotos verticales o casi cuadradas se agrega `--contiene`. Los textos entre corchetes […] son placeholders por completar.
 
 **Ficha de acontecimiento** (`.ficha--acontecimiento`, mandarina; bloque 19 del CSS). Maqueta «Hechos relevantes»: portada mandarina con título y bajada + panel noche (país, año, década, tema); imagen principal en mar con pie de imagen; cuerpo con autoría, fecha y relacionados a la izquierda y texto, cita granate y fuentes pasto a la derecha; «Más acontecimientos» con tres tarjetas. Las 10 políticas del home abren su ficha en `fichas-acontecimientos.html#<política>` (los slugs son los de las tarjetas del home). Para sumar un acontecimiento: duplicar un `<article class="ficha ficha--acontecimiento">`, cambiar su `id` y `data-slug`, y agregar la tarjeta en AMBOS grupos de la tira del home y, si corresponde, en la ficha del país.
 
@@ -125,14 +121,22 @@ El título se achica solo si la palabra más larga no entra: el HTML lleva `styl
 
 **Un diseñador, una empresa o un país nuevos.** Duplicar un `<article>` dentro de `fichas-disenadores.html`, `fichas-empresas.html` o `fichas-paises.html` y cambiar su `id` y `data-slug`; para el diseñador, sumar su nombre en los 4 grupos de la tira `section.disenadores` del home. Cada archivo muestra una sola ficha a la vez (la del ancla de la URL, o la primera si no hay ancla); no hace falta tocar CSS.
 
-**Convención de nombres:** minúsculas, sin tildes, palabras separadas con guion.
+Convención de nombres: minúsculas, sin tildes, palabras separadas con guion.
 
 ## Contexto institucional
+
 Proyecto de la Facultad de Arquitectura, Diseño y Urbanismo (FADU), que arranca en el ciclo académico 2027 con trabajo de pasantes.
 
 ## Contacto
+
 soporte.materiasur@gmail.com
 
 ## Licencia y derechos
-© 2026 Materia Sur. Todos los derechos reservados.
-Las imágenes de productos, empresas y archivo pertenecen a sus autores y fuentes. Todavía no hay licencia definida para el código ni para el contenido: queda pendiente junto con el marco legal.
+
+© 2026 Materia Sur. Todos los derechos reservados. Las imágenes de productos, empresas y archivo pertenecen a sus autores y fuentes. Todavía no hay licencia definida para el código ni para el contenido: queda pendiente junto con el marco legal.
+
+## Ícono de la solapa y marca
+
+- `favicon.svg` (vectorial, el que usan los navegadores actuales), `favicon.ico` (16/32/48 px), y `apple-touch-icon.png` (180). Todas las páginas los enlazan en el `<head>`.
+- El ícono es el diseño de Consuelo (monograma «MS» sobre el dibujo del mapa, fondo barro). `favicon.svg` lleva la textura incrustada (≈220 KB); `favicon.ico` y los PNG se generaron desde ese mismo SVG.
+- `img/marca/`: los tres logos completos (barro, barro con mapa, pasto) para usar en tamaños grandes.
