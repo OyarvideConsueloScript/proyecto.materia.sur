@@ -11,7 +11,7 @@ Uso, desde la raíz del repo (todo de un tirón):
     python3 proyecto/firewall.py --solo testing       # solo las 6 categorías de testing
     python3 proyecto/firewall.py --solo redteam       # solo la corrida adversarial
 
-Tiene cuatro partes (ver proyecto/SEGURIDAD.md):
+Tiene cuatro partes (ver proyecto/seguridad.md):
   1. AUDITORÍA DEL SITIO   CSP, scripts, enlaces, alt, secretos, APIs peligrosas (CTL-00 y CTL-09 del sitio estático).
   2. FIREWALL DE LLM       FirewallLLM: entrada, herramientas, salida, PII, límites y bitácora (CTL-01 a CTL-10).
                            Hoy el sitio no usa ningún LLM: es el código de referencia para cuando se sume uno.
@@ -77,7 +77,7 @@ def auditar_sitio(raiz=RAIZ):
                     continue
                 ruta = h.split('#')[0].split('?')[0]
                 if os.path.basename(ruta) in PENDIENTES: continue
-                if (ruta.startswith('fichas-') or ruta == 'fichaempresas.html') and '#' in h and os.path.exists(ruta):
+                if (ruta.startswith('fichas-') or ruta == 'fichas-empresas.html') and '#' in h and os.path.exists(ruta):
                     if f'id="{h.split("#", 1)[1]}"' not in leer(ruta): err(f, f'ficha inexistente: {h}')
                 if ruta and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f), ruta))): err(f, f'recurso inexistente: {h}')
             for pat in SECRETOS:
@@ -93,18 +93,18 @@ def auditar_sitio(raiz=RAIZ):
                 t = leer(f)
                 for pat in PELIGROSAS:
                     if re.search(pat, t): err(f, f'usa una API peligrosa ({pat})')
-        if os.path.exists('proyecto/SEGURIDAD.md'):  # las cabeceras HTTP viven documentadas en la sección 3
-            h = leer('proyecto/SEGURIDAD.md')
+        if os.path.exists('proyecto/seguridad.md'):  # las cabeceras HTTP viven documentadas en la sección 3
+            h = leer('proyecto/seguridad.md')
             for need in ('Content-Security-Policy', 'X-Content-Type-Options', 'Strict-Transport-Security'):
-                if need not in h: err('proyecto/SEGURIDAD.md', f'falta {need} en la sección de cabeceras')
+                if need not in h: err('proyecto/seguridad.md', f'falta {need} en la sección de cabeceras')
         else:
-            err('.', 'falta proyecto/SEGURIDAD.md')
+            err('.', 'falta proyecto/seguridad.md')
         if re.search(r'url\(\s*["\']?https?://(?!fonts\.)', leer('stylesheet.css')): err('stylesheet.css', 'carga recursos de un host no previsto')
         if not os.path.exists('404.html'): err('.', 'falta 404.html')
         if not os.path.exists('.github/workflows/verificar.yml'): err('.', 'falta .github/workflows/verificar.yml')
         if not os.path.exists('.gitignore') or '.env' not in leer('.gitignore'): err('.gitignore', 'no excluye archivos .env')
         for dep in ('package.json', 'package-lock.json', 'requirements.txt'):  # CTL-00: hoy no hay dependencias
-            if os.path.exists(dep): avisos.append(f'{dep}: hay dependencias nuevas; sumarlas al inventario (sección 5 de SEGURIDAD.md)')
+            if os.path.exists(dep): avisos.append(f'{dep}: hay dependencias nuevas; sumarlas al inventario (sección 5 de seguridad.md)')
         return errores, avisos, len(paginas)
     finally:
         os.chdir(cwd)
@@ -464,7 +464,7 @@ CATEGORIAS = {1: 'Estado vacío', 2: 'Entradas inválidas', 3: 'Flujos interrump
 
 def pruebas_testing(raiz=RAIZ, semilla=0):
     """Corre las 6 categorías. Devuelve {categoría: (fallos, total)}. Lo que depende de mirar la pantalla (diseño,
-    lectores de pantalla) sigue siendo manual y está en proyecto/PRUEBAS.md."""
+    lectores de pantalla) sigue siendo manual y está en proyecto/testing.md."""
     cwd = os.getcwd(); os.chdir(raiz)
     resultado = {c: ([], [0]) for c in CATEGORIAS}
     def prueba(cat, nombre, cond):
@@ -473,7 +473,7 @@ def pruebas_testing(raiz=RAIZ, semilla=0):
     leer = lambda f: open(f, encoding='utf8', errors='ignore').read()
     try:
         paginas = sorted(glob.glob('*.html')); html_js = paginas + glob.glob('*.js'); rng = random.Random(semilla)
-        fichas = [p for p in paginas if p.startswith('fichas-') or p == 'fichaempresas.html']
+        fichas = [p for p in paginas if p.startswith('fichas-') or p == 'fichas-empresas.html']
         css = leer('stylesheet.css')
         nuevo = lambda: FirewallLLM(limite=LimiteUso(pedidos_min=10 ** 9, tokens_dia=10 ** 12))
         def lanza(f, codigo=None):
@@ -539,7 +539,7 @@ def pruebas_testing(raiz=RAIZ, semilla=0):
         # 5 · ESTADOS DESACTUALIZADOS — ¿se comporta bien con datos viejos?
         prueba(5, 'animaciones por scroll con alternativa (@supports)', '@supports' in css)
         prueba(5, 'respeta "reducir movimiento"', 'prefers-reduced-motion' in css)
-        seg = leer('proyecto/SEGURIDAD.md')
+        seg = leer('proyecto/seguridad.md')
         prueba(5, 'cabeceras de caché documentadas (HTML se revalida siempre)', 'Cache-Control: no-cache' in seg)
         fw = nuevo(); permisos = {'ok': True}; prop = lambda u, a: permisos['ok']
         llamada = {'name': 'search_docs', 'args': {'q': 'x'}}

@@ -23,7 +23,7 @@ docs/
 # Code coverage
 *.lst
 
-# Secretos y credenciales: nunca al repositorio (ver proyecto/SEGURIDAD.md)
+# Secretos y credenciales: nunca al repositorio (ver proyecto/seguridad.md)
 .env
 .env.*
 *.pem

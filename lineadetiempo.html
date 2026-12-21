@@ -11,7 +11,7 @@
   ==========================================================================
   -->
   <meta charset="utf-8">
-  <!-- Seguridad (ver proyecto/SEGURIDAD.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
+  <!-- Seguridad (ver proyecto/seguridad.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,7 +42,14 @@
 
       <nav class="ms-nav" aria-label="Secciones">
         <ul>
-          <li><a href="galeria.html">Galería</a></li>
+          <li class="ms-sub">
+            <input type="checkbox" id="sub-galeria" class="screen-reader-text">
+            <label class="ms-sub-toggle" for="sub-galeria">Galería</label>
+            <ul class="ms-sub-lista">
+              <li><a href="galeria-productos.html">Productos y objetos</a></li>
+              <li><a href="galeria-empresas.html">Empresas</a></li>
+            </ul>
+          </li>
           <li><a href="lineadetiempo.html" aria-current="page">Línea de tiempo</a></li>
           <li><a href="mapainteractivo.html">Mapa interactivo</a></li>
         </ul>

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Seguridad (ver proyecto/seguridad.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#3A2216">
+  <title>Acontecimientos — fichas — Materia Sur</title>
+  <meta name="description" content="Fichas de acontecimientos históricos: políticas públicas e industria en América Latina, país por país.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Serif+4:ital,wght@0,400;0,600;0,900;1,400;1,600&amp;display=swap">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+<!-- ==========================================================================
+  BARRA SUPERIOR FIJA — pegar igual en TODAS las páginas (index.html, galeria-productos.html, etc.)
+  Solo HTML + CSS. Estilos: stylesheet.css, bloque 02.
+  Marcar la página actual con aria-current="page" en su enlace (en las fichas de producto, "Galería";
+  en las de empresa, diseñador y acontecimiento no se marca ninguno: cuelgan de secciones del home).
+  ========================================================================== -->
+  <header id="masthead" class="ms-barra">
+    <div class="ms-barra-inner">
+      <a class="ms-inicio" href="index.html" aria-label="Ir al inicio">
+        <svg class="ms-icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="ms-nombre">Materia Sur</p>
+
+      <!-- Menú móvil: casilla oculta + label (van antes de la navegación) -->
+      <input type="checkbox" id="menu-check" class="screen-reader-text">
+      <label class="ms-menu-toggle" for="menu-check">Menú</label>
+
+      <nav class="ms-nav" aria-label="Secciones">
+        <ul>
+          <li class="ms-sub">
+            <input type="checkbox" id="sub-galeria" class="screen-reader-text">
+            <label class="ms-sub-toggle" for="sub-galeria">Galería</label>
+            <ul class="ms-sub-lista">
+              <li><a href="galeria-productos.html">Productos y objetos</a></li>
+              <li><a href="galeria-empresas.html">Empresas</a></li>
+            </ul>
+          </li>
+          <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
+          <li><a href="mapainteractivo.html">Mapa interactivo</a></li>
+        </ul>
+      </nav>
+
+      <!-- Buscador: lupa que despliega el campo de escritura (details/summary) -->
+      <details class="ms-buscar">
+        <summary aria-label="Buscar"><svg class="ms-icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <form role="search" action="index.html" method="get">
+          <label class="screen-reader-text" for="s">Buscar</label>
+          <input id="s" type="search" name="s" placeholder="Buscar…" minlength="2" maxlength="80" autocomplete="off" spellcheck="false">
+        </form>
+      </details>
+    </div>
+  </header>
+
+  <main id="contenido" class="ficha-main ficha-main--grupo">
+    <article class="ficha ficha--acontecimiento" id="plano-de-metas-brasil" data-slug="plano-de-metas-brasil">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Plano de Metas: cincuenta años de progreso en cinco</h1>
+          <p class="acon-subtitulo">Programa de gobierno de Juscelino Kubitschek que impulsó la industria automotriz y la de bienes de capital.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt="">Brasil</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1956</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1950">1950s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#brasil">Ficha de Brasil</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-plano-de-metas-brasil">
+            <h2 id="fuentes-plano-de-metas-brasil">Fuentes</h2>
+            <ul>
+              <li><a href="#plano-de-metas-brasil">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#plano-de-metas-brasil">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-plano-de-metas-brasil">
+        <h2 id="mas-plano-de-metas-brasil">Más acontecimientos de Brasil</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#zona-franca-manaus-brasil"><p>Brasil · 1967</p><h3>Zona Franca de Manaus: la industria llega a la Amazonía</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#brasil">← Ficha de Brasil</a>
+          <a href="lineadetiempo.html#1950">Noticias de la década de 1950s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="ley-19640-argentina" data-slug="ley-19640-argentina">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Ley 19.640: Tierra del Fuego será polo electrónico</h1>
+          <p class="acon-subtitulo">Régimen de promoción que llevó a Tierra del Fuego el ensamblado de productos electrónicos.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/argentina.svg" width="28" height="21" alt="">Argentina</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1972</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1970">1970s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#argentina">Ficha de Argentina</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-ley-19640-argentina">
+            <h2 id="fuentes-ley-19640-argentina">Fuentes</h2>
+            <ul>
+              <li><a href="#ley-19640-argentina">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#ley-19640-argentina">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-ley-19640-argentina">
+        <h2 id="mas-ley-19640-argentina">Más acontecimientos</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#corfo-chile"><p>Chile · 1939</p><h3>Se crea la CORFO para fomentar la producción nacional</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#argentina">← Ficha de Argentina</a>
+          <a href="lineadetiempo.html#1970">Noticias de la década de 1970s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="industrializacion-fronteriza-mexico" data-slug="industrializacion-fronteriza-mexico">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Nace el Programa de Industrialización Fronteriza</h1>
+          <p class="acon-subtitulo">Permitió instalar plantas de ensamblado en la frontera norte, base del sistema maquilador.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/mexico.svg" width="28" height="21" alt="">México</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1965</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1960">1960s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#mexico">Ficha de México</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-industrializacion-fronteriza-mexico">
+            <h2 id="fuentes-industrializacion-fronteriza-mexico">Fuentes</h2>
+            <ul>
+              <li><a href="#industrializacion-fronteriza-mexico">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#industrializacion-fronteriza-mexico">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-industrializacion-fronteriza-mexico">
+        <h2 id="mas-industrializacion-fronteriza-mexico">Más acontecimientos</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#corfo-chile"><p>Chile · 1939</p><h3>Se crea la CORFO para fomentar la producción nacional</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#mexico">← Ficha de México</a>
+          <a href="lineadetiempo.html#1960">Noticias de la década de 1960s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="corfo-chile" data-slug="corfo-chile">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Se crea la CORFO para fomentar la producción nacional</h1>
+          <p class="acon-subtitulo">La Corporación de Fomento de la Producción financió y puso en marcha industrias estratégicas.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/chile.svg" width="28" height="21" alt="">Chile</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1939</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1930">1930s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#chile">Ficha de Chile</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-corfo-chile">
+            <h2 id="fuentes-corfo-chile">Fuentes</h2>
+            <ul>
+              <li><a href="#corfo-chile">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#corfo-chile">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-corfo-chile">
+        <h2 id="mas-corfo-chile">Más acontecimientos</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#chile">← Ficha de Chile</a>
+          <a href="lineadetiempo.html#1930">Noticias de la década de 1930s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="plan-vallejo-colombia" data-slug="plan-vallejo-colombia">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Plan Vallejo: insumos sin aranceles para exportar</h1>
+          <p class="acon-subtitulo">Régimen que exime de aranceles las importaciones destinadas a producir para la exportación.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/colombia.svg" width="28" height="21" alt="">Colombia</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1967</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1960">1960s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#colombia">Ficha de Colombia</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-plan-vallejo-colombia">
+            <h2 id="fuentes-plan-vallejo-colombia">Fuentes</h2>
+            <ul>
+              <li><a href="#plan-vallejo-colombia">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#plan-vallejo-colombia">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-plan-vallejo-colombia">
+        <h2 id="mas-plan-vallejo-colombia">Más acontecimientos</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#colombia">← Ficha de Colombia</a>
+          <a href="lineadetiempo.html#1960">Noticias de la década de 1960s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="promocion-industrial-peru" data-slug="promocion-industrial-peru">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Perú promueve su industria con beneficios tributarios</h1>
+          <p class="acon-subtitulo">Ley que otorgó beneficios impositivos para instalar y ampliar establecimientos industriales.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/peru.svg" width="28" height="21" alt="">Perú</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1959</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1950">1950s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#peru">Ficha de Perú</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-promocion-industrial-peru">
+            <h2 id="fuentes-promocion-industrial-peru">Fuentes</h2>
+            <ul>
+              <li><a href="#promocion-industrial-peru">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#promocion-industrial-peru">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-promocion-industrial-peru">
+        <h2 id="mas-promocion-industrial-peru">Más acontecimientos</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#peru">← Ficha de Perú</a>
+          <a href="lineadetiempo.html#1950">Noticias de la década de 1950s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="promocion-industrial-uruguay" data-slug="promocion-industrial-uruguay">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Uruguay lanza su ley de promoción industrial</h1>
+          <p class="acon-subtitulo">Régimen de incentivos y exoneraciones para proyectos industriales, con foco en la exportación.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/uruguay.svg" width="28" height="21" alt="">Uruguay</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1974</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1970">1970s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#uruguay">Ficha de Uruguay</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-promocion-industrial-uruguay">
+            <h2 id="fuentes-promocion-industrial-uruguay">Fuentes</h2>
+            <ul>
+              <li><a href="#promocion-industrial-uruguay">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#promocion-industrial-uruguay">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-promocion-industrial-uruguay">
+        <h2 id="mas-promocion-industrial-uruguay">Más acontecimientos</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#uruguay">← Ficha de Uruguay</a>
+          <a href="lineadetiempo.html#1970">Noticias de la década de 1970s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="zona-franca-manaus-brasil" data-slug="zona-franca-manaus-brasil">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Zona Franca de Manaus: la industria llega a la Amazonía</h1>
+          <p class="acon-subtitulo">Área de incentivos fiscales creada para instalar un polo industrial en plena selva amazónica.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt="">Brasil</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1967</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1960">1960s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#brasil">Ficha de Brasil</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-zona-franca-manaus-brasil">
+            <h2 id="fuentes-zona-franca-manaus-brasil">Fuentes</h2>
+            <ul>
+              <li><a href="#zona-franca-manaus-brasil">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#zona-franca-manaus-brasil">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-zona-franca-manaus-brasil">
+        <h2 id="mas-zona-franca-manaus-brasil">Más acontecimientos de Brasil</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#brasil">← Ficha de Brasil</a>
+          <a href="lineadetiempo.html#1960">Noticias de la década de 1960s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="cvf-venezuela" data-slug="cvf-venezuela">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Nace la Corporación Venezolana de Fomento</h1>
+          <p class="acon-subtitulo">Organismo estatal creado para financiar y promover el desarrollo de la industria nacional.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/venezuela.svg" width="28" height="21" alt="">Venezuela</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1946</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1940">1940s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#venezuela">Ficha de Venezuela</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-cvf-venezuela">
+            <h2 id="fuentes-cvf-venezuela">Fuentes</h2>
+            <ul>
+              <li><a href="#cvf-venezuela">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#cvf-venezuela">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-cvf-venezuela">
+        <h2 id="mas-cvf-venezuela">Más acontecimientos</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#venezuela">← Ficha de Venezuela</a>
+          <a href="lineadetiempo.html#1940">Noticias de la década de 1940s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+
+    <article class="ficha ficha--acontecimiento" id="ley-de-maquila-paraguay" data-slug="ley-de-maquila-paraguay">
+
+      <!-- 1 · Portada: título y subtítulo sobre mandarina | panel noche con país, año, década y tema -->
+      <header class="acon-hero">
+        <div class="acon-hero-texto">
+          <p class="acon-tipo">Acontecimiento</p>
+          <h1 class="acon-titulo">Paraguay aprueba la Ley de Maquila</h1>
+          <p class="acon-subtitulo">Régimen que permite ensamblar y producir en el país para exportar, con un tributo único.</p>
+        </div>
+        <aside class="acon-panel" aria-label="Datos del acontecimiento">
+          <p class="acon-etiqueta">País</p>
+          <p class="acon-pais"><img class="acon-bandera" src="img/banderas/paraguay.svg" width="28" height="21" alt="">Paraguay</p>
+          <p class="acon-etiqueta">Año</p>
+          <p class="acon-anio">1997</p>
+          <p class="acon-meta">Década: <a href="lineadetiempo.html#1990">1990s</a></p>
+          <p class="acon-meta">Tema: [POLÍTICA · INDUSTRIA · DISEÑO]</p>
+        </aside>
+      </header>
+
+      <!-- 2 · Imagen principal (mar) y pie de imagen (noche) -->
+      <figure class="acon-imagen">
+        <div class="acon-imagen-ph" role="img" aria-label="Imagen principal del acontecimiento, por completar"><p>[IMAGEN PRINCIPAL DEL ACONTECIMIENTO]<br>[Archivo histórico, prensa o fotografía]</p></div>
+        <figcaption>[Pie de imagen]. Fuente: [ARCHIVO], [AÑO]. Licencia: [DATOS].</figcaption>
+      </figure>
+
+      <!-- 3 · Cuerpo: datos a la izquierda, texto a la derecha -->
+      <div class="acon-cols">
+        <aside class="acon-datos" aria-label="Autoría y relaciones">
+          <div class="acon-dato"><p class="acon-etiqueta">Autoría</p><p>[Nombre]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Publicado</p><p>[Fecha]</p></div>
+          <div class="acon-dato"><p class="acon-etiqueta">Relacionado</p>
+            <ul>
+              <li><a href="fichas-paises.html#paraguay">Ficha de Paraguay</a></li>
+              <li><a href="fichas-disenadores.html">[Diseñador o empresa]</a></li>
+              <li><a href="galeria-productos.html">[Producto]</a></li>
+              <li><a href="index.html#politicas">[Política pública]</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="acon-texto">
+          <p>[Primer párrafo: qué ocurrió, dónde y cuándo. Abrir con el hecho y su contexto.]</p>
+          <p>[Desarrollo: quiénes participaron, qué políticas o condiciones de producción estaban en juego, qué objetos o empresas se vieron afectados.]</p>
+          <figure class="acon-cita">
+            <blockquote><p>«[Cita destacada del texto o de una fuente de la época.]»</p></blockquote>
+            <figcaption>[Autoría, título, año, p.]</figcaption>
+          </figure>
+          <p>[Consecuencias: qué cambió después y cómo llega hasta hoy.]</p>
+          <section class="acon-fuentes" aria-labelledby="fuentes-ley-de-maquila-paraguay">
+            <h2 id="fuentes-ley-de-maquila-paraguay">Fuentes</h2>
+            <ul>
+              <li><a href="#ley-de-maquila-paraguay">[Fuente 1: autoría, título, año]</a></li>
+              <li><a href="#ley-de-maquila-paraguay">[Fuente 2: archivo o hemeroteca]</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4 · Más acontecimientos y salidas -->
+      <section class="acon-mas" aria-labelledby="mas-ley-de-maquila-paraguay">
+        <h2 id="mas-ley-de-maquila-paraguay">Más acontecimientos</h2>
+        <ul class="acon-cards">
+          <li><a class="acon-card" href="fichas-acontecimientos.html#plano-de-metas-brasil"><p>Brasil · 1956</p><h3>Plano de Metas: cincuenta años de progreso en cinco</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#ley-19640-argentina"><p>Argentina · 1972</p><h3>Ley 19.640: Tierra del Fuego será polo electrónico</h3></a></li>
+          <li><a class="acon-card" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico"><p>México · 1965</p><h3>Nace el Programa de Industrialización Fronteriza</h3></a></li>
+        </ul>
+        <nav class="acon-salidas" aria-label="Seguir leyendo">
+          <a href="fichas-paises.html#paraguay">← Ficha de Paraguay</a>
+          <a href="lineadetiempo.html#1990">Noticias de la década de 1990s</a>
+          <a href="lineadetiempo.html">Línea de tiempo</a>
+        </nav>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="ms-pie">
+    <div class="ms-pie-inner">
+      <div>
+        <h2 class="ms-pie-titulo">Contacto</h2>
+        <p class="ms-pie-texto"><a href="mailto:soporte.materiasur@gmail.com">soporte.materiasur@gmail.com</a></p>
+      </div>
+      <div>
+        <h2 class="ms-pie-titulo">Legales</h2>
+        <p class="ms-pie-texto">Información legal</p>
+      </div>
+    </div>
+    <p class="ms-pie-copy">© 2026 Materia Sur.</p>
+  </footer>
+</body>
+</html>

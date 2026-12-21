@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <!-- Seguridad (ver proyecto/SEGURIDAD.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
+  <!-- Seguridad (ver proyecto/seguridad.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,7 +36,14 @@
 
     <nav class="ms-nav" aria-label="Secciones">
       <ul>
-        <li><a href="galeria.html">Galería</a></li>
+        <li class="ms-sub">
+            <input type="checkbox" id="sub-galeria" class="screen-reader-text">
+            <label class="ms-sub-toggle" for="sub-galeria">Galería</label>
+            <ul class="ms-sub-lista">
+              <li><a href="galeria-productos.html">Productos y objetos</a></li>
+              <li><a href="galeria-empresas.html">Empresas</a></li>
+            </ul>
+          </li>
         <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
         <li><a href="mapainteractivo.html">Mapa interactivo</a></li>
       </ul>
@@ -46,7 +53,7 @@
       <summary aria-label="Buscar">
         <svg class="ms-icono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </summary>
-      <form role="search" action="galeria.html" method="get">
+      <form role="search" action="galeria-productos.html" method="get">
         <label class="screen-reader-text" for="s">Buscar</label>
         <input id="s" type="search" name="s" placeholder="Buscar…" minlength="2" maxlength="80" autocomplete="off" spellcheck="false">
       </form>
@@ -84,12 +91,31 @@
     <header class="sec-cab">
       <span class="sec-cubo" aria-hidden="true"></span>
       <div class="sec-cab-in">
-        <h2 id="t-galeria" class="sec-titulo">Galería</h2>
+        <h2 id="t-galeria" class="sec-titulo">Productos y objetos</h2>
       </div>
     </header>
     <div class="sec-cuerpo">
-      <div class="galeria" role="group" aria-label="Galería de productos en movimiento">
-        <div class="galeria-pista">
+      <div class="galeria" role="group" aria-label="Productos y objetos en movimiento">
+        <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-0" aria-label="Productos y objetos: movimiento automático" checked>
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-h1" aria-label="Productos y objetos: parada 1 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-h2" aria-label="Productos y objetos: parada 2 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-h3" aria-label="Productos y objetos: parada 3 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-h4" aria-label="Productos y objetos: parada 4 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-h5" aria-label="Productos y objetos: parada 5 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-h6" aria-label="Productos y objetos: parada 6 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p1-2" aria-label="Productos y objetos: parada 2 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p1-6" aria-label="Productos y objetos: parada 6 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p2-3" aria-label="Productos y objetos: parada 3 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p2-1" aria-label="Productos y objetos: parada 1 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p3-4" aria-label="Productos y objetos: parada 4 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p3-2" aria-label="Productos y objetos: parada 2 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p4-5" aria-label="Productos y objetos: parada 5 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p4-3" aria-label="Productos y objetos: parada 3 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p5-6" aria-label="Productos y objetos: parada 6 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p5-4" aria-label="Productos y objetos: parada 4 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p6-1" aria-label="Productos y objetos: parada 1 de 6">
+          <input type="radio" class="screen-reader-text tira-radio" name="gal" id="gal-p6-5" aria-label="Productos y objetos: parada 5 de 6">
+          <div class="galeria-pista">
         <div class="galeria-grupo">
           <ul class="galeria-modulo">
             <li class="p01"><a class="producto" href="fichas-productos.html#bowl-chair"><img src="img/galeria/bowl-chair.jpg" width="316" height="391" alt="Sillón negro redondo frente a una fotografía en blanco y negro de una mujer de pie"><span class="galeria-nombre"><span class="galeria-titulo">Bowl Chair</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
@@ -119,6 +145,27 @@
           </ul>
         </div>
         </div>
+          <div class="tira-nav" aria-hidden="true">
+            <label class="tira-prev s0" for="gal-h6" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next s0" for="gal-h1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh1" for="gal-p1-6" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh1" for="gal-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh2" for="gal-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh2" for="gal-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh3" for="gal-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh3" for="gal-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh4" for="gal-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh4" for="gal-p4-5" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh5" for="gal-p5-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh5" for="gal-p5-6" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh6" for="gal-p6-5" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh6" for="gal-p6-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp1-2" for="gal-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp1-2" for="gal-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp1-6" for="gal-p6-5" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp1-6" for="gal-p6-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp2-3" for="gal-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp2-3" for="gal-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp2-1" for="gal-p1-6" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp2-1" for="gal-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp3-4" for="gal-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp3-4" for="gal-p4-5" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp3-2" for="gal-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp3-2" for="gal-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp4-5" for="gal-p5-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp4-5" for="gal-p5-6" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp4-3" for="gal-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp4-3" for="gal-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp5-6" for="gal-p6-5" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp5-6" for="gal-p6-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp5-4" for="gal-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp5-4" for="gal-p4-5" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp6-1" for="gal-p1-6" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp6-1" for="gal-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp6-5" for="gal-p5-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp6-5" for="gal-p5-6" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          </div>
       </div>
     </div>
   </section>
@@ -281,7 +328,7 @@
        POLÍTICAS PÚBLICAS (mandarina): tira de portadas de diario en
        movimiento. Cada portada lleva, en una misma línea, la bandera del país, su nombre y el
        año; debajo, la política pública como titular y un texto introductorio. Cada una es un
-       botón a su ficha (politicas.html?p=…, página por crear). CONTENIDO DE REFERENCIA
+       botón a su ficha (fichas-acontecimientos.html#<política>). CONTENIDO DE REFERENCIA
        (10 políticas): verificar titulares, años y textos con la cátedra. Para sumar una:
        agregarla en AMBOS grupos, en el mismo lugar.
        ==================================================================== -->
@@ -294,72 +341,103 @@
     </header>
     <div class="sec-cuerpo">
       <div class="politicas" role="group" aria-label="Políticas públicas en movimiento">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-0" aria-label="Políticas públicas: movimiento automático" checked>
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h1" aria-label="Políticas públicas: parada 1 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h2" aria-label="Políticas públicas: parada 2 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h3" aria-label="Políticas públicas: parada 3 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h4" aria-label="Políticas públicas: parada 4 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h5" aria-label="Políticas públicas: parada 5 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h6" aria-label="Políticas públicas: parada 6 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h7" aria-label="Políticas públicas: parada 7 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h8" aria-label="Políticas públicas: parada 8 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h9" aria-label="Políticas públicas: parada 9 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-h10" aria-label="Políticas públicas: parada 10 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p1-2" aria-label="Políticas públicas: parada 2 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p1-10" aria-label="Políticas públicas: parada 10 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p2-3" aria-label="Políticas públicas: parada 3 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p2-1" aria-label="Políticas públicas: parada 1 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p3-4" aria-label="Políticas públicas: parada 4 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p3-2" aria-label="Políticas públicas: parada 2 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p4-5" aria-label="Políticas públicas: parada 5 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p4-3" aria-label="Políticas públicas: parada 3 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p5-6" aria-label="Políticas públicas: parada 6 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p5-4" aria-label="Políticas públicas: parada 4 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p6-7" aria-label="Políticas públicas: parada 7 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p6-5" aria-label="Políticas públicas: parada 5 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p7-8" aria-label="Políticas públicas: parada 8 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p7-6" aria-label="Políticas públicas: parada 6 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p8-9" aria-label="Políticas públicas: parada 9 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p8-7" aria-label="Políticas públicas: parada 7 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p9-10" aria-label="Políticas públicas: parada 10 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p9-8" aria-label="Políticas públicas: parada 8 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p10-1" aria-label="Políticas públicas: parada 1 de 10">
+        <input type="radio" class="screen-reader-text tira-radio" name="pol" id="pol-p10-9" aria-label="Políticas públicas: parada 9 de 10">
         <div class="politicas-pista">
           <ul class="politicas-grupo">
-            <li><a class="politica" href="politicas.html?p=plano-de-metas-brasil">
+            <li><a class="politica" href="fichas-acontecimientos.html#plano-de-metas-brasil">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt=""><span>Brasil</span><span>1956</span></p>
                 <h3 class="diario-titular">Plano de Metas: cincuenta años de progreso en cinco</h3>
                 <p class="diario-texto">Programa de gobierno de Juscelino Kubitschek que impulsó la industria automotriz y la de bienes de capital.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=ley-19640-argentina">
+            <li><a class="politica" href="fichas-acontecimientos.html#ley-19640-argentina">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/argentina.svg" width="28" height="21" alt=""><span>Argentina</span><span>1972</span></p>
                 <h3 class="diario-titular">Ley 19.640: Tierra del Fuego será polo electrónico</h3>
                 <p class="diario-texto">Régimen de promoción que llevó a Tierra del Fuego el ensamblado de productos electrónicos.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=industrializacion-fronteriza-mexico">
+            <li><a class="politica" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/mexico.svg" width="28" height="21" alt=""><span>México</span><span>1965</span></p>
                 <h3 class="diario-titular">Nace el Programa de Industrialización Fronteriza</h3>
                 <p class="diario-texto">Permitió instalar plantas de ensamblado en la frontera norte, base del sistema maquilador.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=corfo-chile">
+            <li><a class="politica" href="fichas-acontecimientos.html#corfo-chile">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/chile.svg" width="28" height="21" alt=""><span>Chile</span><span>1939</span></p>
                 <h3 class="diario-titular">Se crea la CORFO para fomentar la producción nacional</h3>
                 <p class="diario-texto">La Corporación de Fomento de la Producción financió y puso en marcha industrias estratégicas.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=plan-vallejo-colombia">
+            <li><a class="politica" href="fichas-acontecimientos.html#plan-vallejo-colombia">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/colombia.svg" width="28" height="21" alt=""><span>Colombia</span><span>1967</span></p>
                 <h3 class="diario-titular">Plan Vallejo: insumos sin aranceles para exportar</h3>
                 <p class="diario-texto">Régimen que exime de aranceles las importaciones destinadas a producir para la exportación.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=promocion-industrial-peru">
+            <li><a class="politica" href="fichas-acontecimientos.html#promocion-industrial-peru">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/peru.svg" width="28" height="21" alt=""><span>Perú</span><span>1959</span></p>
                 <h3 class="diario-titular">Perú promueve su industria con beneficios tributarios</h3>
                 <p class="diario-texto">Ley que otorgó beneficios impositivos para instalar y ampliar establecimientos industriales.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=promocion-industrial-uruguay">
+            <li><a class="politica" href="fichas-acontecimientos.html#promocion-industrial-uruguay">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/uruguay.svg" width="28" height="21" alt=""><span>Uruguay</span><span>1974</span></p>
                 <h3 class="diario-titular">Uruguay lanza su ley de promoción industrial</h3>
                 <p class="diario-texto">Régimen de incentivos y exoneraciones para proyectos industriales, con foco en la exportación.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=zona-franca-manaus-brasil">
+            <li><a class="politica" href="fichas-acontecimientos.html#zona-franca-manaus-brasil">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt=""><span>Brasil</span><span>1967</span></p>
                 <h3 class="diario-titular">Zona Franca de Manaus: la industria llega a la Amazonía</h3>
                 <p class="diario-texto">Área de incentivos fiscales creada para instalar un polo industrial en plena selva amazónica.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=cvf-venezuela">
+            <li><a class="politica" href="fichas-acontecimientos.html#cvf-venezuela">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/venezuela.svg" width="28" height="21" alt=""><span>Venezuela</span><span>1946</span></p>
                 <h3 class="diario-titular">Nace la Corporación Venezolana de Fomento</h3>
                 <p class="diario-texto">Organismo estatal creado para financiar y promover el desarrollo de la industria nacional.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=ley-de-maquila-paraguay">
+            <li><a class="politica" href="fichas-acontecimientos.html#ley-de-maquila-paraguay">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/paraguay.svg" width="28" height="21" alt=""><span>Paraguay</span><span>1997</span></p>
                 <h3 class="diario-titular">Paraguay aprueba la Ley de Maquila</h3>
@@ -368,70 +446,70 @@
             </a></li>
           </ul>
           <ul class="politicas-grupo" aria-hidden="true">
-            <li><a class="politica" href="politicas.html?p=plano-de-metas-brasil" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#plano-de-metas-brasil" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt=""><span>Brasil</span><span>1956</span></p>
                 <h3 class="diario-titular">Plano de Metas: cincuenta años de progreso en cinco</h3>
                 <p class="diario-texto">Programa de gobierno de Juscelino Kubitschek que impulsó la industria automotriz y la de bienes de capital.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=ley-19640-argentina" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#ley-19640-argentina" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/argentina.svg" width="28" height="21" alt=""><span>Argentina</span><span>1972</span></p>
                 <h3 class="diario-titular">Ley 19.640: Tierra del Fuego será polo electrónico</h3>
                 <p class="diario-texto">Régimen de promoción que llevó a Tierra del Fuego el ensamblado de productos electrónicos.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=industrializacion-fronteriza-mexico" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#industrializacion-fronteriza-mexico" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/mexico.svg" width="28" height="21" alt=""><span>México</span><span>1965</span></p>
                 <h3 class="diario-titular">Nace el Programa de Industrialización Fronteriza</h3>
                 <p class="diario-texto">Permitió instalar plantas de ensamblado en la frontera norte, base del sistema maquilador.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=corfo-chile" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#corfo-chile" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/chile.svg" width="28" height="21" alt=""><span>Chile</span><span>1939</span></p>
                 <h3 class="diario-titular">Se crea la CORFO para fomentar la producción nacional</h3>
                 <p class="diario-texto">La Corporación de Fomento de la Producción financió y puso en marcha industrias estratégicas.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=plan-vallejo-colombia" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#plan-vallejo-colombia" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/colombia.svg" width="28" height="21" alt=""><span>Colombia</span><span>1967</span></p>
                 <h3 class="diario-titular">Plan Vallejo: insumos sin aranceles para exportar</h3>
                 <p class="diario-texto">Régimen que exime de aranceles las importaciones destinadas a producir para la exportación.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=promocion-industrial-peru" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#promocion-industrial-peru" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/peru.svg" width="28" height="21" alt=""><span>Perú</span><span>1959</span></p>
                 <h3 class="diario-titular">Perú promueve su industria con beneficios tributarios</h3>
                 <p class="diario-texto">Ley que otorgó beneficios impositivos para instalar y ampliar establecimientos industriales.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=promocion-industrial-uruguay" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#promocion-industrial-uruguay" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/uruguay.svg" width="28" height="21" alt=""><span>Uruguay</span><span>1974</span></p>
                 <h3 class="diario-titular">Uruguay lanza su ley de promoción industrial</h3>
                 <p class="diario-texto">Régimen de incentivos y exoneraciones para proyectos industriales, con foco en la exportación.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=zona-franca-manaus-brasil" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#zona-franca-manaus-brasil" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/brasil.svg" width="28" height="21" alt=""><span>Brasil</span><span>1967</span></p>
                 <h3 class="diario-titular">Zona Franca de Manaus: la industria llega a la Amazonía</h3>
                 <p class="diario-texto">Área de incentivos fiscales creada para instalar un polo industrial en plena selva amazónica.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=cvf-venezuela" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#cvf-venezuela" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/venezuela.svg" width="28" height="21" alt=""><span>Venezuela</span><span>1946</span></p>
                 <h3 class="diario-titular">Nace la Corporación Venezolana de Fomento</h3>
                 <p class="diario-texto">Organismo estatal creado para financiar y promover el desarrollo de la industria nacional.</p>
               </div>
             </a></li>
-            <li><a class="politica" href="politicas.html?p=ley-de-maquila-paraguay" tabindex="-1">
+            <li><a class="politica" href="fichas-acontecimientos.html#ley-de-maquila-paraguay" tabindex="-1">
               <div class="diario">
                 <p class="diario-cab"><img class="diario-bandera" src="img/banderas/paraguay.svg" width="28" height="21" alt=""><span>Paraguay</span><span>1997</span></p>
                 <h3 class="diario-titular">Paraguay aprueba la Ley de Maquila</h3>
@@ -439,6 +517,39 @@
               </div>
             </a></li>
           </ul>
+        </div>
+        <div class="tira-nav" aria-hidden="true">
+          <label class="tira-prev s0" for="pol-h10" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next s0" for="pol-h1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh1" for="pol-p1-10" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh1" for="pol-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh2" for="pol-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh2" for="pol-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh3" for="pol-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh3" for="pol-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh4" for="pol-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh4" for="pol-p4-5" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh5" for="pol-p5-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh5" for="pol-p5-6" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh6" for="pol-p6-5" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh6" for="pol-p6-7" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh7" for="pol-p7-6" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh7" for="pol-p7-8" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh8" for="pol-p8-7" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh8" for="pol-p8-9" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh9" for="pol-p9-8" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh9" for="pol-p9-10" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sh10" for="pol-p10-9" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh10" for="pol-p10-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp1-2" for="pol-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp1-2" for="pol-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp1-10" for="pol-p10-9" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp1-10" for="pol-p10-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp2-3" for="pol-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp2-3" for="pol-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp2-1" for="pol-p1-10" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp2-1" for="pol-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp3-4" for="pol-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp3-4" for="pol-p4-5" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp3-2" for="pol-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp3-2" for="pol-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp4-5" for="pol-p5-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp4-5" for="pol-p5-6" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp4-3" for="pol-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp4-3" for="pol-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp5-6" for="pol-p6-5" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp5-6" for="pol-p6-7" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp5-4" for="pol-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp5-4" for="pol-p4-5" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp6-7" for="pol-p7-6" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp6-7" for="pol-p7-8" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp6-5" for="pol-p5-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp6-5" for="pol-p5-6" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp7-8" for="pol-p8-7" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp7-8" for="pol-p8-9" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp7-6" for="pol-p6-5" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp7-6" for="pol-p6-7" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp8-9" for="pol-p9-8" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp8-9" for="pol-p9-10" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp8-7" for="pol-p7-6" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp8-7" for="pol-p7-8" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp9-10" for="pol-p10-9" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp9-10" for="pol-p10-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp9-8" for="pol-p8-7" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp9-8" for="pol-p8-9" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp10-1" for="pol-p1-10" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp10-1" for="pol-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          <label class="tira-prev sp10-9" for="pol-p9-8" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp10-9" for="pol-p9-10" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
         </div>
       </div>
     </div>
@@ -496,24 +607,56 @@
     </header>
     <div class="sec-cuerpo">
       <div class="empresas" role="group" aria-label="Empresas en movimiento">
-        <div class="empresas-pista">
+        <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-0" aria-label="Empresas: movimiento automático" checked>
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-h1" aria-label="Empresas: parada 1 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-h2" aria-label="Empresas: parada 2 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-h3" aria-label="Empresas: parada 3 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-h4" aria-label="Empresas: parada 4 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-p1-2" aria-label="Empresas: parada 2 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-p1-4" aria-label="Empresas: parada 4 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-p2-3" aria-label="Empresas: parada 3 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-p2-1" aria-label="Empresas: parada 1 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-p3-4" aria-label="Empresas: parada 4 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-p3-2" aria-label="Empresas: parada 2 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-p4-1" aria-label="Empresas: parada 1 de 4">
+          <input type="radio" class="screen-reader-text tira-radio" name="emp" id="emp-p4-3" aria-label="Empresas: parada 3 de 4">
+          <div class="empresas-pista">
           <ul class="empresas-grupo">
-            <li><a class="empresa" href="fichaempresas.html#cic"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="Fotografía histórica en blanco y negro de un taller industrial: obreros posando entre grandes estructuras metálicas apiladas, junto a un vehículo de madera"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#ypf"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="Camión cisterna de kerosene con el logo YPF, estacionado frente a dos portones con el mismo logo"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#siam-di-tella"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="Vista aérea de la fábrica S.I.A.M. Di Tella, con su techo de galpones en diente de sierra y el nombre en el frente"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#cic"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="Fotografía histórica en blanco y negro de un taller industrial: obreros posando entre grandes estructuras metálicas apiladas, junto a un vehículo de madera."><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#ypf"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="Camión cisterna de kerosene con el logo YPF, estacionado frente a dos portones con el mismo logo."><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#siam-di-tella"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="Vista aérea de la fábrica S.I.A.M. Di Tella, con su techo de galpones en diente de sierra y el nombre en el frente."><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#unilabor"><img src="img/empresas/unilabor-portada.jpg" width="900" height="675" alt="Taller de Unilabor en blanco y negro: un obrero trabaja en un banco de carpintero entre tablas apiladas y cajones de madera, bajo el cartel «unilabor»."><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">Unilabor</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#unilabor" tabindex="-1"><img src="img/empresas/unilabor-portada.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">Unilabor</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
           </ul>
           <ul class="empresas-grupo" aria-hidden="true">
-            <li><a class="empresa" href="fichaempresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
-            <li><a class="empresa" href="fichaempresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#unilabor" tabindex="-1"><img src="img/empresas/unilabor-portada.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">Unilabor</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#cic" tabindex="-1"><img src="img/empresas/empresa-01.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">CIC</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#ypf" tabindex="-1"><img src="img/empresas/empresa-02.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">YPF</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#siam-di-tella" tabindex="-1"><img src="img/empresas/empresa-03.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">SIAM Di Tella</span><span class="galeria-industria">Industria argentina</span></span></a></li>
+            <li><a class="empresa" href="fichas-empresas.html#unilabor" tabindex="-1"><img src="img/empresas/unilabor-portada.jpg" width="900" height="675" alt="" loading="lazy"><span class="galeria-nombre galeria-nombre--empresa"><span class="galeria-titulo">Unilabor</span><span class="galeria-industria">Industria brasileña</span></span></a></li>
           </ul>
         </div>
+          <div class="tira-nav" aria-hidden="true">
+            <label class="tira-prev s0" for="emp-h4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next s0" for="emp-h1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh1" for="emp-p1-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh1" for="emp-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh2" for="emp-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh2" for="emp-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh3" for="emp-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh3" for="emp-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sh4" for="emp-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sh4" for="emp-p4-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp1-2" for="emp-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp1-2" for="emp-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp1-4" for="emp-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp1-4" for="emp-p4-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp2-3" for="emp-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp2-3" for="emp-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp2-1" for="emp-p1-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp2-1" for="emp-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp3-4" for="emp-p4-3" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp3-4" for="emp-p4-1" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp3-2" for="emp-p2-1" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp3-2" for="emp-p2-3" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp4-1" for="emp-p1-4" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp4-1" for="emp-p1-2" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+            <label class="tira-prev sp4-3" for="emp-p3-2" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></label><label class="tira-next sp4-3" for="emp-p3-4" title="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></label>
+          </div>
       </div>
     </div>
   </section>

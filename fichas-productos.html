@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <!-- Seguridad (ver proyecto/SEGURIDAD.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
+  <!-- Seguridad (ver proyecto/seguridad.md): sin JavaScript, sin objetos, formularios solo a este sitio, sin pasar el referrer -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
 </head>
 <body>
 <!-- ==========================================================================
-  BARRA SUPERIOR FIJA — pegar igual en TODAS las páginas (index.html, galeria.html, etc.)
+  BARRA SUPERIOR FIJA — pegar igual en TODAS las páginas (index.html, galeria-productos.html, etc.)
   Solo HTML + CSS. Estilos: stylesheet.css, bloque 02.
   Marcar la página actual con aria-current="page" en su enlace (en las fichas de producto, "Galería";
   en las de empresa y diseñador no se marca ninguno: cuelgan de secciones del home).
@@ -37,7 +37,14 @@
 
       <nav class="ms-nav" aria-label="Secciones">
         <ul>
-          <li><a href="galeria.html" aria-current="page">Galería</a></li>
+          <li class="ms-sub" data-sec="productos">
+            <input type="checkbox" id="sub-galeria" class="screen-reader-text">
+            <label class="ms-sub-toggle" for="sub-galeria">Galería</label>
+            <ul class="ms-sub-lista">
+              <li><a href="galeria-productos.html" aria-current="true">Productos y objetos</a></li>
+              <li><a href="galeria-empresas.html">Empresas</a></li>
+            </ul>
+          </li>
           <li><a href="lineadetiempo.html">Línea de tiempo</a></li>
           <li><a href="mapainteractivo.html">Mapa interactivo</a></li>
         </ul>
@@ -60,7 +67,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:8">Banco de teléfono</h1>
             <p class="ficha-meta">
@@ -97,7 +104,7 @@
           <p class="ficha-etiqueta">En Materia Sur</p>
           <ul class="ficha-enlaces">
             <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
-            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="fichas-empresas.html#unilabor">Empresa: Unilabor</a></li>
             <li><a href="#">[Otra entrada relacionada]</a></li>
           </ul>
         </div>
@@ -141,7 +148,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:5">Bowl Chair</h1>
             <p class="ficha-meta">
@@ -222,7 +229,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:7">Cadeira MTF 600</h1>
             <p class="ficha-meta">
@@ -259,7 +266,7 @@
           <p class="ficha-etiqueta">En Materia Sur</p>
           <ul class="ficha-enlaces">
             <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
-            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="fichas-empresas.html#unilabor">Empresa: Unilabor</a></li>
             <li><a href="#">[Otra entrada relacionada]</a></li>
           </ul>
         </div>
@@ -303,7 +310,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:7">Cadeira de Três Pés</h1>
             <p class="ficha-meta">
@@ -382,7 +389,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:4">Cama MF 2013</h1>
             <p class="ficha-meta">
@@ -419,7 +426,7 @@
           <p class="ficha-etiqueta">En Materia Sur</p>
           <ul class="ficha-enlaces">
             <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
-            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="fichas-empresas.html#unilabor">Empresa: Unilabor</a></li>
             <li><a href="#">[Otra entrada relacionada]</a></li>
           </ul>
         </div>
@@ -463,7 +470,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:7">Chaise longue de balanço</h1>
             <p class="ficha-meta">
@@ -543,7 +550,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:10">Escritorio con silla</h1>
             <p class="ficha-meta">
@@ -580,7 +587,7 @@
           <p class="ficha-etiqueta">En Materia Sur</p>
           <ul class="ficha-enlaces">
             <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
-            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="fichas-empresas.html#unilabor">Empresa: Unilabor</a></li>
             <li><a href="#">[Otra entrada relacionada]</a></li>
           </ul>
         </div>
@@ -624,7 +631,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:10">Estantería MF-710</h1>
             <p class="ficha-meta">
@@ -661,7 +668,7 @@
           <p class="ficha-etiqueta">En Materia Sur</p>
           <ul class="ficha-enlaces">
             <li><a href="fichas-disenadores.html#geraldo-de-barros">Diseñador: Geraldo de Barros</a></li>
-            <li><a href="fichaempresas.html#unilabor">Empresa: Unilabor</a></li>
+            <li><a href="fichas-empresas.html#unilabor">Empresa: Unilabor</a></li>
             <li><a href="#">[Otra entrada relacionada]</a></li>
           </ul>
         </div>
@@ -705,7 +712,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:6">Porset Chaise</h1>
             <p class="ficha-meta">
@@ -782,7 +789,7 @@
       <!-- 1 · Portada: título y datos clave sobre noche (38 %), mosaico de imágenes (62 %) -->
       <header class="ficha-hero">
         <div class="ficha-hero-texto">
-          <p class="ficha-volver"><a href="galeria.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
+          <p class="ficha-volver"><a href="galeria-productos.html" aria-label="Volver a la galería" title="Volver a la galería">←</a></p>
           <div>
             <h1 class="ficha-titulo" style="--n:9">Sillas de jacarandá y caña</h1>
             <p class="ficha-meta">
