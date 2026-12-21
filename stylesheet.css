@@ -59,6 +59,7 @@
   /* Velo de los sectores al 35 % (valor fijo: el color del sector con 35 % de opacidad) */
   --velo-maiz:      rgba(242, 180, 57, 0.35);
   --velo-lavanda:   rgba(98, 74, 186, 0.35);
+  --velo-ladrillo:  rgba(149, 58, 33, 0.35);
   --velo-mandarina: rgba(242, 109, 57, 0.35);
   --activo-barra: var(--granate);  /* letra de la barra al activarse, en granate al 100 %. OJO: granate sobre barro da 1,9 (AA pide 4,5). */
   --activo-paises: var(--barro); /* países al activarse: marrón (barro) al 100 %. OJO: barro sobre ladrillo da 2,1 (AA pide 4,5). */
@@ -176,7 +177,12 @@ a { color: inherit; }
 .ms-pie-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
 .ms-pie a { color: inherit; }
 .ms-pie a:hover { color: var(--hover); }
-.ms-pie-copy { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter) 24px; color: var(--letras-suave); font-size: 13px; }
+/* Barra inferior del pie con "volver arriba": mismo círculo que el del home (borde cal, hover granate al 100 %), a la derecha del copyright; ancla a #masthead, sin JavaScript */
+.ms-pie-base { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: var(--max-width); margin: 0 auto; padding: 20px var(--gutter) 28px; border-top: 1px solid var(--linea); }
+.ms-pie-copy { margin: 0; color: var(--letras-suave); font-size: 13px; }
+.ms-pie .ms-pie-subir { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 2px solid var(--cal); border-radius: 50%; color: var(--cal); text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.ms-pie .ms-pie-subir:hover, .ms-pie .ms-pie-subir:focus-visible { background: var(--hover); border-color: var(--hover); color: var(--cal); }
+@media (prefers-reduced-motion: reduce) { .ms-pie .ms-pie-subir { transition: none; } }
 @media (max-width: 800px) { .ms-pie-inner { grid-template-columns: 1fr; } }
 
 /* 03 · SECCIONES POR SECTOR ------------------------------------------------
@@ -985,15 +991,30 @@ a { color: inherit; }
 .grupo-pais { color: var(--ladrillo); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .grupo-pais:hover, .grupo-pais:focus-visible { color: var(--ladrillo); text-decoration-thickness: 3px; }
 .bandera { display: inline-block; width: 36px; height: 27px; margin-right: 6px; vertical-align: -3px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(58, 34, 22, 0.25); }
-.grupo-cerrar { display: inline-block; margin-top: 6px; color: var(--barro); font-size: 13px; text-decoration: underline; cursor: pointer; }
-.grupo-cerrar:hover { color: var(--ladrillo); }
 
 .entradas { list-style: none; margin: 0; padding: 0; }
-.entrada { margin-top: 24px; padding-left: 20px; border-left: 1px solid var(--barro); }
+.entrada { margin-top: 24px; }
 .entrada-meta { margin: 0; color: var(--barro); font: 500 12px var(--f-meta); letter-spacing: 0.08em; text-transform: uppercase; }
 .entrada-titulo { margin: 2px 0 6px; color: var(--barro); font: 800 22px/1.2 var(--f-linea); }
 .entrada p:last-child { margin: 0; max-width: 56ch; font-size: 14px; color: var(--barro); }
 .entrada--vacia p { font-style: italic; }
+
+/* Recuadro botón: toda la tarjeta (bandera, país, año y hecho) lleva a la ficha del acontecimiento; el nombre del país sigue llevando a la ficha del país */
+.grupo { position: relative; padding: 16px 22px 22px; border: 1px solid var(--barro); background: var(--cal); cursor: pointer; }
+.grupo-titulo { padding-bottom: 12px; border-bottom: 1px solid var(--barro); }
+.entrada-enlace { color: inherit; text-decoration: none; }
+.entrada-enlace::after { content: ""; position: absolute; inset: 0; z-index: 1; } /* el enlace del hecho cubre todo el recuadro */
+.grupo-pais { position: relative; z-index: 2; }
+/* Tipo del acontecimiento, debajo del país y año, en un recuadro que no es botón */
+.grupo-tipo { display: inline-block; margin: 12px 0 0; padding: 4px 10px; border: 1px solid var(--barro); color: var(--barro); font: 500 12px var(--f-meta); letter-spacing: 0.08em; text-transform: uppercase; }
+/* separación entre un recuadro y otro */
+.grupo { margin-bottom: 20px; }
+/* Respuesta al pasar o enfocar: velo ladrillo al 35 %, el mismo porcentaje que el velo de las fotos de la galería; todo el recuadro es el botón */
+.grupo { overflow: hidden; }
+.grupo::after { content: ""; position: absolute; inset: 0; background: var(--velo-ladrillo); opacity: 0; transition: opacity 0.3s linear; pointer-events: none; z-index: 3; }
+.grupo:has(.entrada-enlace:hover)::after, .grupo:has(.entrada-enlace:focus-visible)::after { opacity: 1; }
+.grupo:has(.entrada-enlace:focus-visible) { outline: 3px solid var(--barro); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .grupo::after { transition: none; } }
 
 /* ---- Lógica por país (una línea por país, igual para todas las décadas) ---- */
 /* país elegido → su nombre se marca en ladrillo */

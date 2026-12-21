@@ -4,9 +4,9 @@
 
 Materia Sur es un proyecto de investigación de cátedra (FADU) que reúne las industrias que Latinoamérica ya tiene y que casi nunca se ven, y las pone en un mapa histórico, social, cultural y político. Pensamos el diseño desde los productos que usamos a diario y que construyen nuestra forma de ser y habitar la región.
 
-El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, país por país, instituciones y cámaras sectoriales desde 1950; después se documenta cada producto en su propia ficha; por último se ubica cada producto en su contexto (territorio, época, economía, producción y cultura)
+El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, país por país, instituciones y cámaras sectoriales desde 1950; después se documenta cada producto en su propia ficha; por último se ubica cada producto en su contexto (territorio, época, economía, producción y cultura).
 
-**Sitio:** https://oyarvideconsueloscript.github.io/proyecto.materia.sur/
+Este repositorio contiene la **versión 16.12 del sitio web** (paleta nueva y fichas de países, productos, empresas y diseñadores).
 
 ---
 
@@ -22,7 +22,14 @@ El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, paí
 - Tipografías desde Google Fonts: Archivo, Source Serif 4 e IBM Plex Mono.
 - El mapa interactivo es un embed de Google My Maps dentro de `mapainteractivo.html`.
 
----
+## Cómo verlo
+
+No hay nada que instalar. Abrí `index.html` en el navegador o levantá un servidor estático:
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
 
 ## Estructura
 
@@ -40,7 +47,8 @@ El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, paí
 ├── fichas-productos.html      Las 10 fichas de producto
 ├── fichas-empresas.html         Las 4 fichas de empresa (CIC, SIAM Di Tella, Unilabor, YPF)
 ├── fichas-disenadores.html    Las 4 fichas de diseñador
-├── fichas-acontecimientos.html  Las 10 fichas de acontecimiento (políticas públicas), una subpágina por ancla: fichas-acontecimientos.html#corfo-chile
+├── fichas-acontecimientos.html  137 fichas de eventos históricos (una por ancla, enlazadas desde la línea de tiempo): fichas-acontecimientos.html#<país>-<año>-<título>
+├── fichas-politicaspublicas.html  83 fichas de políticas públicas (73 de la línea de tiempo + las 10 de política industrial): fichas-politicaspublicas.html#corfo-chile
 ├── animaciones.js             Animaciones con JavaScript, en un solo archivo (equivalente de stylesheet.css para el movimiento)
 ├── stylesheet.css             Única hoja de estilo
 └── img/
@@ -56,7 +64,7 @@ El trabajo es secuencial, entre estudiantes y docentes: primero se relevan, paí
 ## Secciones del home
 
 | Sección | Color | Qué hace |
-
+|---|---|---|
 | Portada | — | Ilustración en tres tintas con título y bajada como texto real |
 | Productos y objetos | maíz | Tira de productos; cada foto abre su ficha; flechas para elegir sin esperar el giro (bloque 21) |
 | Línea de tiempo | mar | Tira de décadas, de 1930 a 2020; cada una abre la línea en ese punto (`lineadetiempo.html#1950`) |
@@ -98,6 +106,7 @@ Criterios:
 ## Cómo sumar contenido
 
 **Un diseñador, país, década, política o empresa en una tira.** Las tiras se duplican para que el movimiento no deje huecos. Hay que agregar el ítem en **todos los grupos de la tira, en el mismo lugar**:
+
 - Países, galería, políticas y empresas: 2 grupos.
 - Décadas y diseñadores: 4 grupos (para que no queden huecos en pantallas anchas).
 - Países: respetar el orden alfabético.
@@ -128,14 +137,57 @@ El título se achica solo si la palabra más larga no entra: el HTML lleva `styl
 
 **Convención de nombres:** minúsculas, sin tildes, palabras separadas con guion.
 
+## Estado
+
+**Hecho**
+
+- Home con paleta y orden nuevos (versión 16.12).
+- Galería y 10 fichas de producto en la lógica visual nueva.
+- 4 fichas de empresa (Unilabor, CIC, YPF, SIAM Di Tella) y 4 de diseñador (Clara Porset, Geraldo de Barros, Joaquim Tenreiro, Lina Bo Bardi).
+- 21 fichas de país, con mapa por país.
+- 404, CSP, CI, `proyecto/seguridad.md`, `proyecto/testing.md` y `proyecto/firewall.py`.
+- Animaciones del sitio anterior conservadas (tiras, parpadeo, aparición al desplazarse, transiciones) y extendidas a las fichas.
+- Línea de tiempo (con anclas `id="1930"` … `id="2020"`).
+- Fichas de acontecimiento en dos archivos: `fichas-acontecimientos.html` (eventos históricos) y `fichas-politicaspublicas.html` (políticas públicas, incluidas las 10 del home).
+- Datos reales en las 21 fichas de país (ver más abajo).
+- Responsive de tablet y celular (bloque 20 del CSS).
+- Mapa interactivo (embed) e ilustración del mapa con 182 sitios en 10 países.
+
+**Pendiente**
+
+- Texto, imagen, cita y fuentes de cada ficha de acontecimiento (hoy entre corchetes; título, país, año y bajada ya están).
+- Dato de industria en el PIB de Venezuela; revisar con la cátedra los de los demás países.
+- Texto editorial del «Estado actual» de cada país (hoy resume los datos).
+- `legales.html`: información legal.
+
+**A reemplazar o completar**
+
+- Las fotos de `img/paises/brasil-0*.jpg` (recortes de la maqueta) y las de los demás países (hoy `[FOTO]`).
+- Las imágenes de `img/empresas/unilabor-0*.jpg`, `img/disenadores/clara-porset-*.jpg` y `img/galeria/porset-chaise.jpg` son recortes provisionales de las maquetas: sustituir por los originales (con créditos).
+- Langenbach & Tenreiro (fabricante de la Chaise longue de balanço, Río de Janeiro): su ficha está guardada aparte, fuera del sitio, hasta definir en el manifiesto si cuenta como empresa o como diseñador. Falta además su foto y sus datos.
+- Todos los textos entre corchetes `[…]` de las fichas nuevas (fechas, citas, contexto).
+- Código de la Porset Chaise: MS-0010 (la maqueta decía MS-0001, que ya es la Cadeira de Três Pés).
+
+**A verificar con la cátedra**
+
+- Titulares, años y textos de las 10 políticas públicas (hoy son contenido de referencia).
+- Nombres de las empresas (salen de los nombres de archivo de las fotos).
+- Texto final del Manifiesto (hoy es un borrador).
+- Orientación del mapa: se decidió dejarlo como está (0°); no hay nada que regenerar.
+- Marco legal: derechos de imagen, contenido original y marco institucional.
+
 ## Contexto institucional
+
 Proyecto de la Facultad de Arquitectura, Diseño y Urbanismo (FADU), que arranca en el ciclo académico 2027 con trabajo de pasantes.
 
 ## Contacto
+
 soporte.materiasur@gmail.com
 
 ## Licencia y derechos
+
 © 2026 Materia Sur. Todos los derechos reservados.
+
 Las imágenes de productos, empresas y archivo pertenecen a sus autores y fuentes. Todavía no hay licencia definida para el código ni para el contenido: queda pendiente junto con el marco legal.
 
 

@@ -14,7 +14,7 @@ Materia Sur es un **sitio estático**: HTML + CSS escritos a mano, sin servidor 
 
 | Componente | Responsabilidad | Se comunica con |
 |---|---|---|
-| Páginas HTML (`index`, `fichas-paises`, `fichas-productos`, `fichas-empresas`, `fichas-disenadores`, `fichas-acontecimientos`, `galeria-productos`, `galeria-empresas`, `lineadetiempo`, `mapainteractivo`, `404`) | Contenido y estructura de cada sección; cada ficha es una URL con ancla (`#brasil`, `#cic`) | `stylesheet.css`, `img/`, entre sí por enlaces relativos |
+| Páginas HTML (`index`, `fichas-paises`, `fichas-productos`, `fichas-empresas`, `fichas-disenadores`, `fichas-acontecimientos`, `fichas-politicaspublicas`, `galeria-productos`, `galeria-empresas`, `lineadetiempo`, `mapainteractivo`, `404`) | Contenido y estructura de cada sección; cada ficha es una URL con ancla (`#brasil`, `#cic`) | `stylesheet.css`, `img/`, entre sí por enlaces relativos |
 | `stylesheet.css` | Único estilo del sitio: paleta y tipografía (design system), responsive de escritorio, tablet y celular, animaciones de las tiras y del menú en CSS puro | Todas las páginas |
 | `animaciones.js` | Único script: cierra la década de la línea de tiempo al salir de la pantalla. Sin red ni almacenamiento | Solo `lineadetiempo.html` |
 | `img/` | Almacenamiento de archivos: banderas, mapas por país, fotos de productos, empresas y diseñadores, marca | Páginas HTML |
